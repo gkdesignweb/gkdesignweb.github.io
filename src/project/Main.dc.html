@@ -590,9 +590,13 @@ footer#contact{padding-bottom:118px!important}
    theme; on this near-white ground it would vanish, so the hover state is
    carried by shape -- ring plus dot -- which reads on the page ground and on
    the black nav pill alike.
-   Pointer devices wider than 1024px only. A touch screen has no cursor to
-   replace, and hiding the real one there would leave nothing at all. */
-@media (hover:hover) and (pointer:fine) and (min-width:1025px){
+   Gated on the pointer, not the window width. The reference site hides this
+   below 1024px, but that is a stand-in for "is this a touch device" from
+   before pointer queries were dependable -- and it throws away every laptop
+   whose window is not maximised. hover + pointer:fine asks the real question,
+   so a touch screen, which has no cursor to replace, is excluded on its own
+   merits and a narrow mouse-driven window is not. */
+@media (hover:hover) and (pointer:fine){
 html.gkcur,html.gkcur *{cursor:none}
 .gkcursor{position:fixed;top:-15px;left:-15px;width:30px;height:30px;border-radius:50%;
   border:1px solid rgba(100,100,100,0);pointer-events:none;z-index:10000;opacity:0;

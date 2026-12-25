@@ -192,7 +192,7 @@
      only applied once this element exists to replace it. */
   (function () {
     if (!window.matchMedia) return;
-    if (!matchMedia('(hover:hover) and (pointer:fine) and (min-width:1025px)').matches) return;
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     var el = document.createElement('div');
