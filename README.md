@@ -39,6 +39,7 @@ studies rather than a copy.
 | `assets/site.css` | Generated. Scroll reveals use CSS scroll-driven animations, guarded by `@supports`. |
 | `assets/app.js` | Generated. Case-study drawer (open, prev/next, Esc, swipe) and the copy-email button. |
 | `assets/*.jpg,*.png` | **Not generated.** Referenced by the `BLOB` map in `build.py`, which asserts each one exists. |
+| `assets/figure.webm`, `.mov`, `figure-body.jpg` | **Not generated,** and not in the `BLOB` map — the hero loop and its still. See below before re-cutting any of them. |
 | `sitemap.xml`, `robots.txt` | Generated. `lastmod` is stamped at build time. |
 | `google*.html` | Generated. Google Search Console verification — it must keep being served, or the property un-verifies. |
 | `.nojekyll` | Tells Pages to serve the files as-is rather than running Jekyll. |
@@ -49,6 +50,71 @@ studies rather than a copy.
 2. Add its artboard blob id to the `BLOB` map in `src/build.py`.
 3. Rebuild. The build fails loudly on an unmapped blob or a missing file, so a
    half-finished swap cannot reach the live site.
+
+## Re-cutting the hero loop
+
+Three files, all from one source clip: `figure.webm` for Chrome and Firefox,
+`figure.mov` (HEVC with alpha) for Safari and iOS, and `figure-body.jpg`, the
+still that shows until the video is ready.
+
+Needs `ffmpeg` (`brew install ffmpeg`). Three things will bite you:
+
+**Name `libvpx-vp9` before `-i`, every time.** ffmpeg's *native* vp9 decoder
+silently discards the alpha channel — no warning, it just hands back the figure
+on solid black. `ffprobe` reports the stream as `yuv420p` and looks fine. With
+`-c:v libvpx-vp9` it decodes as `rgba`. Every command below depends on this.
+
+**The source has a dark rim** left on the alpha edge by whatever keyed its
+background out. It is invisible against the hair and the navy sweater and
+obvious against the white shoes, so check there, not on the face. Two passes of
+`erosion` on the alpha plane remove it.
+
+**`alpha_quality` drives the HEVC size, not `-b:v`,** which is near enough
+ignored. At `0.9` the output came out larger than the source.
+
+```bash
+DEFRINGE='[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2];[v2][al]alphamerge[out]'
+
+# Chrome and Firefox
+ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -filter_complex "$DEFRINGE" -map '[out]' -an \
+  -c:v libvpx-vp9 -pix_fmt yuva420p -crf 40 -b:v 0 -row-mt 1 -cpu-used 4 assets/figure.webm
+
+# Safari and iOS. hvc1 is what makes Safari accept it.
+ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -filter_complex "$DEFRINGE" -map '[out]' -an \
+  -c:v hevc_videotoolbox -alpha_quality 0.4 -tag:v hvc1 -pix_fmt bgra -q:v 45 assets/figure.mov
+
+# The still MUST be frame 0 of the finished clip, flattened onto the page
+# ground. Any other image and you see it swap when the video fades in.
+# Two numbers here are measured, not taste -- see the note below.
+ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -vframes 1 -filter_complex \
+  "[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2];[v2][al]alphamerge[fg];color=c=0xF5F3F0:s=896x1344[bg];[bg][fg]overlay=format=auto,scale=768:1152" \
+  -pix_fmt yuvj444p -q:v 2 assets/figure-body.jpg
+```
+
+Encode from the original each time, not from the copy in `assets/`, or you are
+compressing twice.
+
+The video is fetched after the load event, so it never delays first paint — the
+still is the LCP element and should stay that way. `app.js` also checks that the
+browser really composited the alpha, by drawing a frame to a canvas and reading
+a corner pixel, and keeps the still if it did not.
+
+**Why `-q:v 2` and why `0xF5F3F0` rather than the page's own `#F4F3F0`.**
+JPEG rings around a hard edge, and the figure sits against a large flat field
+where the eye catches any wobble as a bright outline round the character. At
+`-q:v 4` there were 2868 near-contour ground pixels more than 6 levels
+brighter than the ground; lossless is 1148, and `-q:v 2` is 1391 — so it buys
+back nearly all of it for 49 KB, while a lossless PNG costs 565 KB and
+measures no better. Separately, the lossy round trip drifts the flat colour:
+flattening onto the page's real `#F4F3F0` decoded to `243,244,239`, inverting
+red and green against the CSS. Flattening onto `0xF5F3F0` decodes to
+`244,243,239`, which matches on red and green and is one level low on blue —
+the nearest the chroma quantiser can land. Re-measure if you change the
+quality; do not just copy a number.
+
+Some bright edge is real and not worth chasing: the shoes, the pot and the
+table are near-white, so their anti-aliased pixels genuinely blend bright
+against the ground. That is the 1148.
 
 ## Deploying
 
