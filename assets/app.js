@@ -151,6 +151,14 @@
     var conn = navigator.connection || navigator.webkitConnection;
     if (conn && conn.saveData) return;
 
+    /* WebKit decodes VP9 but discards its alpha, so the clip is unusable there.
+       The canvas check below would catch that, but only after the whole 2.6 MB
+       had already been pulled down and thrown away -- which on a phone is
+       somebody's mobile data spent on nothing. Every browser on iOS is WebKit
+       underneath, and all of them report Apple as the vendor, so this skips the
+       download outright rather than discovering the problem afterwards. */
+    if (navigator.vendor === 'Apple Computer, Inc.') return;
+
     function alphaSurvives() {
       try {
         var c = document.createElement('canvas');
