@@ -55,7 +55,10 @@ assert len(projects) == 5, 'expected 5 projects, got %d' % len(projects)
 
 # ---------------------------------------------------------------- assets
 BLOB = {
-    'f72236d600ab7733132733a42dd014e0': 'figure-body.png',
+    # bottom layer, always sits on the flat page ground, so it needs no alpha:
+    # flattened onto #F4F3F0 and shipped as JPEG, 831 KB -> 161 KB. The head,
+    # eyes and hand stay PNG; they overlay this and animate.
+    'f72236d600ab7733132733a42dd014e0': 'figure-body.jpg',
     'a8b093bd7479390565bfd4c16e087aab': 'figure-head.png',
     '74d5a0d562d11dffb1892df868302cea': 'figure-eyes.png',
     'e0548ceecb11f9fbfb6903f7912ea8a9': 'figure-hand.png',
