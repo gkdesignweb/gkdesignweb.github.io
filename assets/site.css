@@ -535,5 +535,14 @@ h1,h2,h3,p{margin:0}
 .navpill a,.navpill button,.navpill a{padding:0 9px;font-size:10px;letter-spacing:.03em;flex:none}
 }
 
+/* the floating nav is fixed at every width, so the page must end above it */
+footer#contact{padding-bottom:118px!important}
+@media (max-width:560px){
+.disc.wrap{padding-left:22px!important;padding-right:22px!important}
+.drawer{width:100%!important}
+.escHint{display:none}
+.gkchar{width:78vw!important;height:117vw!important;margin-left:auto!important;margin-right:auto!important}
+}
+
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html{scroll-padding-top:96px}

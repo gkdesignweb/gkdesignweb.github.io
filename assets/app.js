@@ -37,7 +37,7 @@
       +     '<div style="display:flex;align-items:center;gap:8px">'
       +       '<button type="button" data-step="-1" aria-label="Previous project" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:999px;border:1.5px solid ' + c.line + ';font-size:14px">&#8592;</button>'
       +       '<button type="button" data-step="1" aria-label="Next project" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:999px;border:1.5px solid ' + c.line + ';font-size:14px">&#8594;</button>'
-      +       '<button type="button" data-close style="display:inline-flex;align-items:center;min-height:44px;margin-left:6px;padding:0 20px;border-radius:999px;border:1.5px solid ' + c.line + ';font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500">Close &middot; Esc</button>'
+      +       '<button type="button" data-close style="display:inline-flex;align-items:center;min-height:44px;margin-left:6px;padding:0 20px;border-radius:999px;border:1.5px solid ' + c.line + ';font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500">Close<span class="escHint"> &middot; Esc</span></button>'
       +     '</div>'
       +   '</div>'
       +   '<div class="drawerPad" style="padding:52px 44px 88px">'
@@ -112,4 +112,24 @@
     else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
   });
+
+  /* Swiping sideways moves between cases. The guards matter: the drawer
+     scrolls vertically, so only a clearly horizontal gesture counts. */
+  (function () {
+    var x0 = null, y0 = 0, t0 = 0;
+    document.addEventListener('touchstart', function (e) {
+      if (open === null || e.touches.length !== 1) { x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (open === null || x0 === null) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - x0, dy = t.clientY - y0;
+      x0 = null;
+      if (Date.now() - t0 > 700) return;              /* a slow drag is not a swipe */
+      if (Math.abs(dx) < 60) return;                  /* too short to be deliberate */
+      if (Math.abs(dx) < Math.abs(dy) * 1.6) return;  /* mostly vertical: let it scroll */
+      step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  })();
 })();
