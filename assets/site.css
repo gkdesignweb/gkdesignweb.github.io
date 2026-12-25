@@ -48,6 +48,8 @@ h1,h2,h3,p{margin:0}
 .disc,.two,.heroPad{flex-direction:column!important;display:block!important}
 .dLeft,.dRight{width:100%!important}
 .dLeft{margin-bottom:32px}
+.two>div{width:100%!important}
+.two>div:first-child{margin-bottom:32px}
 .gridlines{display:none}
 .drawerPad{padding:40px 22px 72px!important}
 .drawerHead{padding:12px 20px!important}
