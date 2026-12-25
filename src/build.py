@@ -246,6 +246,7 @@ html = '''<!DOCTYPE html>
 <meta name="twitter:description" content="%(desc)s">
 <meta name="twitter:image" content="%(url)sassets/og.jpg">
 <meta name="twitter:image:alt" content="%(ogalt)s">
+<link rel="preload" as="image" href="assets/figure-body.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
