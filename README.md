@@ -87,7 +87,7 @@ ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -filter_complex "$DEFRINGE" -map '[out]' -
 # ground. Any other image and you see it swap when the video fades in.
 # Two numbers here are measured, not taste -- see the note below.
 ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -vframes 1 -filter_complex \
-  "[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2];[v2][al]alphamerge[fg];color=c=0xF5F3F0:s=896x1344[bg];[bg][fg]overlay=format=auto,scale=768:1152" \
+  "[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2];[v2][al]alphamerge[fg];color=c=0xF5F3F0:s=896x1344[bg];[bg][fg]overlay=format=auto,scale=768:1152:flags=area" \
   -pix_fmt yuvj444p -q:v 2 assets/figure-body.jpg
 ```
 
@@ -98,6 +98,23 @@ The video is fetched after the load event, so it never delays first paint — th
 still is the LCP element and should stay that way. `app.js` also checks that the
 browser really composited the alpha, by drawing a frame to a canvas and reading
 a corner pixel, and keeps the still if it did not.
+
+**Why `flags=area` on the downscale.** This one caused a visible white line
+round the whole character and took three wrong diagnoses to find. ffmpeg's
+default scaler is bicubic, whose kernel has negative lobes: at a hard edge it
+overshoots, and on the light side of a dark figure that overshoot is a bright
+rim following the entire silhouette. Measured over the near-contour ground,
+pixels more than 4 levels too bright: bicubic 3406, lanczos 3948 (worse, more
+lobes), bilinear 1204, area 1232. `area` is a box average with no negative
+lobes, so it cannot overshoot by construction; it also came out smaller than
+bicubic. Encoding at native 896x1344 with no resample at all is *worse*
+(1824 of 46009, peak +15) because nothing then averages down the source's own
+anti-aliased edge.
+
+The tell was that the video never showed the rim: it is handed to the browser
+at native size and only ever resampled by the browser, which does not
+overshoot. Anything that makes the still but not the clip is a clue about the
+still's own pipeline.
 
 **Why `-q:v 2` and why `0xF5F3F0` rather than the page's own `#F4F3F0`.**
 JPEG rings around a hard edge, and the figure sits against a large flat field

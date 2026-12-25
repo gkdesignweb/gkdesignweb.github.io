@@ -219,9 +219,56 @@
     document.addEventListener('mousedown', function () { el.classList.add('down'); }, { passive: true });
     document.addEventListener('mouseup', function () { el.classList.remove('down'); }, { passive: true });
 
+    /* Pick the disc colour by contrast, the same test the palette uses to
+       decide between white and ink text on a discipline fill. Brightness
+       alone gets the orange and lime chips wrong: they are dark enough to
+       trip a luminance threshold but still read as light surfaces. */
+    function chan(c) {
+      c /= 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+    function relLum(c) {
+      return 0.2126 * chan(c[0]) + 0.7152 * chan(c[1]) + 0.0722 * chan(c[2]);
+    }
+    function ratio(a, b) {
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    }
+    var L_WHITE = 1, L_GREY = relLum([100, 100, 100]), GROUND = [244, 243, 240];
+
+    /* Composite every translucent background down to the page colour. The nav
+       pill is half-transparent dark over the page, so its painted colour is
+       nothing like its own backgroundColor. */
+    function paintedBg(node) {
+      var stack = [], n = node, m, s;
+      while (n && n.nodeType === 1 && n !== document.documentElement) {
+        s = getComputedStyle(n).backgroundColor;
+        m = s && s.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/);
+        if (m) {
+          var a = m[4] === undefined ? 1 : parseFloat(m[4]);
+          if (a > 0) {
+            stack.push([+m[1], +m[2], +m[3], a]);
+            if (a === 1) break;
+          }
+        }
+        n = n.parentElement;
+      }
+      var out = GROUND.slice();
+      for (var i = stack.length - 1; i >= 0; i--) {
+        var t = stack[i], a = t[3];
+        out = [t[0]*a + out[0]*(1-a), t[1]*a + out[1]*(1-a), t[2]*a + out[2]*(1-a)];
+      }
+      return out;
+    }
+
+    function retint(target) {
+      var L = relLum(paintedBg(target));
+      el.classList.toggle('ondark', ratio(L_WHITE, L) > ratio(L_GREY, L));
+    }
+
     var SEL = 'a,button,[role="button"],input,textarea,select,summary,label';
     document.addEventListener('mouseover', function (e) {
       if (e.target.closest && e.target.closest(SEL)) el.classList.add('link');
+      retint(e.target);
     }, { passive: true });
     document.addEventListener('mouseout', function (e) {
       if (e.target.closest && e.target.closest(SEL)) el.classList.remove('link');

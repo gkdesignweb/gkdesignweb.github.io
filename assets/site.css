@@ -595,6 +595,12 @@ html.gkcur,html.gkcur *{cursor:none}
 .gkcursor.link{border-color:rgba(100,100,100,.55)}
 .gkcursor.link i{transform:scale(.32);background:rgba(100,100,100,.85)}
 .gkcursor.down i{transform:scale(.78)}
+/* over a dark or saturated surface -- the nav pill, the black buttons, a
+   discipline chip -- the grey disc disappears, so it flips to white. Which
+   way round is decided by contrast in script, not by a list of selectors. */
+.gkcursor.ondark i{background:rgba(255,255,255,.6)}
+.gkcursor.ondark.link{border-color:rgba(255,255,255,.65)}
+.gkcursor.ondark.link i{background:rgba(255,255,255,.9)}
 }
 @media (prefers-reduced-motion:reduce){.gkcursor{display:none}}
 
