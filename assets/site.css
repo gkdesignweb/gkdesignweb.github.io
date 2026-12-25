@@ -549,8 +549,8 @@ footer#contact{padding-bottom:118px!important}
    The cap is written as the space genuinely left over rather than as a
    percentage, because a percentage has to be guessed per device and gets it
    wrong on the next one. 360px is the furniture above and below the figure:
-   56 header lead-in, 24 row gap, 106 down to the name's baseline, 82 for the
-   pill and its offset, and ~92 of clear air under the name. Whatever remains
+   76 header lead-in, 32 row gap, 106 down to the name's baseline, 82 for the
+   pill and its offset, and ~64 of clear air under the name. Whatever remains
    is the figure's, so it only shrinks when there is genuinely no room.
    svh, not vh, so the browser's own chrome is counted from the start. */
 .gkchar{width:min(78vw,calc((100svh - 360px) * .6667))!important;height:min(117vw,calc(100svh - 360px))!important;margin-left:auto!important;margin-right:auto!important}
@@ -562,8 +562,8 @@ footer#contact{padding-bottom:118px!important}
    name still finishes only ~50px above the pill. Tightening the header and
    the row gap lifts the name without shrinking the artwork at all. */
 @media (max-width:560px){
-#top{padding-top:56px!important}
-.herorow{row-gap:24px}
+#top{padding-top:76px!important}
+.herorow{row-gap:32px}
 }
 
 /* Experience rail: make it obvious the photos continue sideways */
