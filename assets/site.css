@@ -544,5 +544,16 @@ footer#contact{padding-bottom:118px!important}
 .gkchar{width:78vw!important;height:117vw!important;margin-left:auto!important;margin-right:auto!important}
 }
 
+/* Experience rail: make it obvious the photos continue sideways */
+.railWrap{position:relative}
+.railWrap::after{content:"";position:absolute;top:0;right:0;bottom:18px;width:48px;pointer-events:none;background:linear-gradient(to right,rgba(244,243,240,0),#F4F3F0)}
+@keyframes railNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:no-preference){
+.railArrow{display:inline-block;animation:railNudge 1.9s ease-in-out infinite}
+}
+@media (max-width:560px){
+.rail{padding-left:22px!important;padding-right:22px!important}
+}
+
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html{scroll-padding-top:96px}
