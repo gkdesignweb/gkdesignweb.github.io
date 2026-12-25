@@ -142,9 +142,9 @@ app = io.open(os.path.join(SRC, 'app_template.js'), encoding='utf-8').read().rep
 
 # ---------------------------------------------------------------- page
 TITLE = 'Gerrard Kok \u2014 Supply Chain, Operations &amp; Digital Commerce'
-DESC = ('Gerrard Kok is a supply chain and global operations professional based in '
-        'Kuala Lumpur, Malaysia, working across sourcing, digital transformation, '
-        'operations management, design and e-commerce.')
+DESC = ('Gerrard Kok \u2014 supply chain and global operations professional in '
+        'Kuala Lumpur, Malaysia. Sourcing, digital transformation, operations, '
+        'design, e-commerce.')
 LASTMOD = __import__('datetime').date.today().isoformat()
 OG_ALT = ('Gerrard Kok\u2019s name and disciplines beside a 3D illustration of him '
           'working at a laptop at a round table')
