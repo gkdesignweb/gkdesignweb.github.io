@@ -146,8 +146,8 @@ DESC = ('Gerrard Kok is a supply chain and global operations professional based 
         'Kuala Lumpur, Malaysia, working across sourcing, digital transformation, '
         'operations management, design and e-commerce.')
 LASTMOD = __import__('datetime').date.today().isoformat()
-OG_ALT = ('Workers in hi-vis vests walking down the central aisle of a warehouse '
-          'lined with tall orange pallet racking')
+OG_ALT = ('Gerrard Kok\u2019s name and disciplines beside a 3D illustration of him '
+          'working at a laptop at a round table')
 
 # A ProfilePage wrapping a Person is the shape Google documents for a profile,
 # and the one answer engines reliably pick the entity out of. The @id values
