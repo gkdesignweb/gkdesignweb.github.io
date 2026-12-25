@@ -13,7 +13,7 @@ hand edits to index.html or assets/site.css are lost on the next build.
 Images under assets/ are NOT generated. They are referenced by the BLOB map
 below, which maps each artboard blob id to a file that must already be there.
 """
-import io, os, re, json, subprocess, tempfile
+import io, os, re, json, subprocess, tempfile, hashlib
 
 SRC  = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
@@ -212,6 +212,9 @@ ld = {
     ],
 }
 
+def _ver(text):
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()[:8]
+
 html = '''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -247,17 +250,24 @@ html = '''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=%(cssv)s">
 <script type="application/ld+json">%(ld)s</script>
 </head>
 <body>
 %(body)s
-<script src="assets/app.js" defer></script>
+<script src="assets/app.js?v=%(appv)s" defer></script>
 </body>
 </html>
 ''' % {'title': TITLE, 'desc': esc(DESC), 'url': SITE_URL,
        'ld': json.dumps(ld, ensure_ascii=False), 'body': markup.strip(),
-       'ogalt': esc(OG_ALT)}
+       'ogalt': esc(OG_ALT),
+       # GitHub Pages serves these with cache-control: max-age=600 and the
+       # filenames never change, so a browser that has the page will keep
+       # serving yesterday's stylesheet for ten minutes and a phone can hold
+       # it far longer. Stamping the link with a hash of the bytes actually
+       # written makes the URL change whenever the file does, so a deploy
+       # lands immediately instead of needing a hard refresh.
+       'cssv': _ver(css.strip() + '\n'), 'appv': _ver(app)}
 
 # Answer engines are named explicitly rather than left to the wildcard: being
 # citable in an AI answer is the point, and an unnamed crawler is one policy
