@@ -555,5 +555,13 @@ footer#contact{padding-bottom:118px!important}
 .rail{padding-left:22px!important;padding-right:22px!important}
 }
 
+/* On a phone the name leads: the bio only makes sense once you know whose it
+   is. Tablet keeps the stacked composition as designed, desktop is two
+   columns, and neither is touched. */
+@media (max-width:560px){
+.herotext{display:flex;flex-direction:column-reverse}
+.herotext .heroname{margin-bottom:22px}
+}
+
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html{scroll-padding-top:96px}

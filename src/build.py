@@ -145,21 +145,71 @@ TITLE = 'Gerrard Kok \u2014 Supply Chain, Operations &amp; Digital Commerce'
 DESC = ('Gerrard Kok is a supply chain and global operations professional based in '
         'Kuala Lumpur, Malaysia, working across sourcing, digital transformation, '
         'operations management, design and e-commerce.')
+LASTMOD = __import__('datetime').date.today().isoformat()
+OG_ALT = ('Workers in hi-vis vests walking down the central aisle of a warehouse '
+          'lined with tall orange pallet racking')
+
+# A ProfilePage wrapping a Person is the shape Google documents for a profile,
+# and the one answer engines reliably pick the entity out of. The @id values
+# let the three nodes reference each other instead of repeating themselves.
+PERSON_ID = SITE_URL + '#gerrard-kok'
+SITE_ID = SITE_URL + '#website'
 ld = {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    'name': 'Gerrard Kok',
-    'url': SITE_URL,
-    'email': 'mailto:kok_gerrard@hotmail.com',
-    'jobTitle': 'Project & Digital Commerce Executive',
-    'description': DESC,
-    'address': {'@type': 'PostalAddress', 'addressLocality': 'Kuala Lumpur',
-                'addressCountry': 'MY'},
-    'worksFor': {'@type': 'Organization', 'name': 'Cranberry International'},
-    'knowsAbout': ['Supply chain management', 'Strategic sourcing',
-                   'Digital transformation', 'Operations management',
-                   'Design and creative direction', 'E-commerce'],
-    'sameAs': ['https://www.linkedin.com/in/gerrardkok/'],
+    '@graph': [
+        {
+            '@type': 'ProfilePage',
+            '@id': SITE_URL,
+            'url': SITE_URL,
+            'name': 'Gerrard Kok',
+            'inLanguage': 'en',
+            'dateModified': LASTMOD,
+            'isPartOf': {'@id': SITE_ID},
+            'mainEntity': {'@id': PERSON_ID},
+            'primaryImageOfPage': {'@id': SITE_URL + '#og'},
+        },
+        {
+            '@type': 'WebSite',
+            '@id': SITE_ID,
+            'url': SITE_URL,
+            'name': 'Gerrard Kok',
+            'description': DESC,
+            'inLanguage': 'en',
+            'publisher': {'@id': PERSON_ID},
+        },
+        {
+            '@type': 'ImageObject',
+            '@id': SITE_URL + '#og',
+            'url': SITE_URL + 'assets/og.jpg',
+            'width': 1200,
+            'height': 630,
+            'caption': OG_ALT,
+        },
+        {
+            '@type': 'Person',
+            '@id': PERSON_ID,
+            'name': 'Gerrard Kok',
+            'givenName': 'Gerrard',
+            'familyName': 'Kok',
+            'url': SITE_URL,
+            'mainEntityOfPage': {'@id': SITE_URL},
+            'email': 'mailto:kok_gerrard@hotmail.com',
+            'jobTitle': 'Project & Digital Commerce Executive',
+            'description': DESC,
+            'address': {'@type': 'PostalAddress', 'addressLocality': 'Kuala Lumpur',
+                        'addressCountry': 'MY'},
+            'worksFor': {'@type': 'Organization', 'name': 'Cranberry International'},
+            'hasOccupation': {
+                '@type': 'Occupation',
+                'name': 'Project & Digital Commerce Executive',
+                'occupationLocation': {'@type': 'City', 'name': 'Kuala Lumpur'},
+            },
+            'knowsAbout': ['Supply chain management', 'Strategic sourcing',
+                           'Digital transformation', 'Operations management',
+                           'Design and creative direction', 'E-commerce'],
+            'sameAs': ['https://www.linkedin.com/in/gerrardkok/'],
+        },
+    ],
 }
 
 html = '''<!DOCTYPE html>
@@ -172,16 +222,27 @@ html = '''<!DOCTYPE html>
 <link rel="canonical" href="%(url)s">
 <meta name="author" content="Gerrard Kok">
 <meta name="theme-color" content="#F4F3F0">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-64.png" sizes="any" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="profile">
+<meta property="og:site_name" content="Gerrard Kok">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
 <meta property="og:url" content="%(url)s">
 <meta property="og:image" content="%(url)sassets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="%(ogalt)s">
 <meta property="og:locale" content="en_MY">
+<meta property="profile:first_name" content="Gerrard">
+<meta property="profile:last_name" content="Kok">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="%(title)s">
 <meta name="twitter:description" content="%(desc)s">
 <meta name="twitter:image" content="%(url)sassets/og.jpg">
+<meta name="twitter:image:alt" content="%(ogalt)s">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
@@ -194,25 +255,104 @@ html = '''<!DOCTYPE html>
 </body>
 </html>
 ''' % {'title': TITLE, 'desc': esc(DESC), 'url': SITE_URL,
-       'ld': json.dumps(ld, ensure_ascii=False), 'body': markup.strip()}
+       'ld': json.dumps(ld, ensure_ascii=False), 'body': markup.strip(),
+       'ogalt': esc(OG_ALT)}
 
-# src/ holds the design source and the build; it is served but not worth crawling
-robots = ('User-agent: *\nAllow: /\nDisallow: /src/\n\n'
-          'Sitemap: %ssitemap.xml\n') % SITE_URL
+# Answer engines are named explicitly rather than left to the wildcard: being
+# citable in an AI answer is the point, and an unnamed crawler is one policy
+# change away from being excluded by somebody's default.
+AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User',
+           'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Google-Extended',
+           'Applebot-Extended', 'CCBot', 'Bytespider', 'Amazonbot', 'meta-externalagent']
+robots = 'User-agent: *\nAllow: /\nDisallow: /src/\n\n'
+for _bot in AI_BOTS:
+    robots += 'User-agent: %s\nAllow: /\n\n' % _bot
+robots += 'Sitemap: %ssitemap.xml\n' % SITE_URL
 # lastmod tells Google when the page actually changed, so a recrawl is
 # worth its while. Taken from the build, not hardcoded.
-_lastmod = __import__('datetime').date.today().isoformat()
+_lastmod = LASTMOD
 sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
            '  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n'
            '    <changefreq>monthly</changefreq>\n'
            '    <priority>1.0</priority>\n  </url>\n</urlset>\n') % (SITE_URL, _lastmod)
 
+# ---------------------------------------------------------------- llms.txt
+# A plain-text brief for answer engines, built from the same markup the page
+# ships, so it cannot quietly drift out of step with what the site says. It
+# repeats nothing that is not already on the page.
+def _text(fragment):
+    t = re.sub(r'(?i)<br[^>]*>', ' ', fragment)
+    t = re.sub(r'<[^>]+>', ' ', t)
+    for a, b_ in (('&amp;', '&'), ('&lt;', '<'), ('&gt;', '>'),
+                  ('&#39;', "'"), ('&quot;', '"'), ('&nbsp;', ' ')):
+        t = t.replace(a, b_)
+    return re.sub(r'\s+', ' ', t).strip()
+
+def _blocks(fragment):
+    # split on block-level closers so separate paragraphs do not run together
+    f = re.sub(r'(?i)</(p|h[1-6]|li|td|th|div|span)\s*>', '\x01', fragment)
+    return [x for x in (_text(part) for part in f.split('\x01')) if x]
+
+def _section(sid, drop=()):
+    i = html.index('id="%s"' % sid)
+    start = html.rindex('<section', 0, i)
+    blocks = _blocks(html[start:html.index('</section>', start)])
+    return '\n\n'.join(x for x in blocks if x not in drop)
+
+# the hero's own line. Not "the first </p> after the h1" -- that one is whole
+# sections away, and swept up the marquee and case 01 on the way.
+_header = re.search(r'<header.*?</header>', html, re.S).group(0)
+_hero = max(_blocks(_header), key=len)
+_rows = []
+for _r in re.findall(r'<tr>(.*?)</tr>', re.search(r'<table.*?</table>', html, re.S).group(0), re.S)[1:]:
+    _c = [_text(c) for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', _r, re.S)]
+    if len(_c) == 3:
+        _rows.append('- %s — %s, %s' % (_c[0], _c[1], _c[2]))
+
+L = []
+L.append('# Gerrard Kok')
+L.append('')
+L.append('> %s' % DESC)
+L.append('')
+L.append(_hero)
+L.append('')
+L.append('Portfolio: %s' % SITE_URL)
+L.append('Last updated: %s' % LASTMOD)
+L.append('')
+L.append('## Disciplines')
+L.append('')
+for _p in projects:
+    L.append('### %s — %s' % (_p['no'], _p['title']))
+    L.append('')
+    L.append('%s. %s' % (_p['cat'], _p['short']))
+    L.append('')
+L.append('## GK Design')
+L.append('')
+L.append(_section('studio', drop=('Studio', 'GK Design')))
+L.append('')
+L.append('## EcoSaver')
+L.append('')
+L.append(_section('ecosaver', drop=('Brand', 'EcoSaver')))
+L.append('')
+L.append('## Experience')
+L.append('')
+L.extend(_rows)
+L.append('')
+L.append('## Contact')
+L.append('')
+L.append('- Email: kok_gerrard@hotmail.com')
+L.append('- LinkedIn: https://www.linkedin.com/in/gerrardkok/')
+L.append('- Based in: Kuala Lumpur, Malaysia')
+L.append('')
+llms = '\n'.join(L)
+
 print('index.html   %6d bytes' % wr('index.html', html))
 print('site.css     %6d bytes' % wr('assets/site.css', css.strip() + '\n'))
 print('app.js       %6d bytes' % wr('assets/app.js', app))
 print('robots.txt   %6d bytes' % wr('robots.txt', robots))
 print('sitemap.xml  %6d bytes' % wr('sitemap.xml', sitemap))
+print('llms.txt     %6d bytes' % wr('llms.txt', llms))
 # Google Search Console verification. Google re-checks this file
 # periodically, so it has to keep being served; emitting it from the build
 # means a clean rebuild cannot silently drop it and un-verify the property.
