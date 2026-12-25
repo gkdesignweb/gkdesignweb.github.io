@@ -79,8 +79,11 @@ DEFRINGE='[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2]
 ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -filter_complex "$DEFRINGE" -map '[out]' -an \
   -c:v libvpx-vp9 -pix_fmt yuva420p -crf 40 -b:v 0 -row-mt 1 -cpu-used 4 assets/figure.webm
 
-# Safari and iOS. hvc1 is what makes Safari accept it.
-ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -filter_complex "$DEFRINGE" -map '[out]' -an \
+# Safari and iOS. hvc1 is what makes Safari accept it, and the premultiply
+# is not optional -- see the note below.
+ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -filter_complex \
+  "[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2];[v2][al]alphamerge[m];[m]premultiply=inplace=1[out]" \
+  -map '[out]' -an \
   -c:v hevc_videotoolbox -alpha_quality 0.4 -tag:v hvc1 -pix_fmt bgra -q:v 45 assets/figure.mov
 
 # The still MUST be frame 0 of the finished clip, flattened onto the page
@@ -132,6 +135,24 @@ quality; do not just copy a number.
 Some bright edge is real and not worth chasing: the shoes, the pot and the
 table are near-white, so their anti-aliased pixels genuinely blend bright
 against the ground. That is the 1148.
+
+**Premultiply the MOV, and only the MOV.** Without it Safari draws a white
+outline round the figure while Chrome looks perfect, which is a confusing
+thing to debug because the still and the WebM are both fine.
+
+VideoToolbox's HEVC-with-alpha assumes premultiplied alpha. ffmpeg writes no
+`apma` atom to say otherwise -- check with a byte search, it is simply absent
+-- so there is nothing in the file to correct the assumption. Hand it
+straight RGBA and AVFoundation un-premultiplies on decode, dividing colour by
+alpha, which saturates every soft edge pixel to 255. Decoding the straight
+build through macOS returns things like `rgb=255,249,238 a=120`: pure white
+at 47% opacity. Composite that over the page and it is a white rim.
+
+Measured by rendering each build through AVFoundation and counting edge
+pixels blown to white: straight 11400, premultiplied 1672.
+
+The WebM must NOT be premultiplied. Chrome composites VP9 alpha straight, so
+premultiplying that one would darken the edges instead.
 
 ## Deploying
 
