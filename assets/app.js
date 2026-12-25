@@ -1,0 +1,115 @@
+/* Gerrard Kok — portfolio. Case-study drawer, keyboard navigation, copy email. */
+(function () {
+  'use strict';
+
+  var PROJECTS = [{"id": "p1", "no": "01", "fill": "#2F4DD0", "on": "#FFFFFF", "ink": "#2F4DD0", "tint": "#E6EAFB", "line": "rgba(255,255,255,.6)", "lineA": "Supply Chain", "lineB": "& Sourcing", "cat": "Sourcing strategy", "title": "Strategic Supplier Network & Cost Optimization", "discipline": "Supply Chain · Sourcing", "short": "Suppliers chosen on landed cost and lead time, not list price.", "desc": "Connecting global suppliers, commercial strategy and logistics into a more efficient and resilient supply chain. From supplier evaluation and price negotiation to landed cost, lead time and shipment planning, every decision contributes to a stronger procurement strategy.", "img": "assets/case1-a.jpg", "alt": "Cargo containers stacked in rows at a port", "img2": "assets/case1-b.jpg", "alt2": "Cardboard boxes shelved on white metal warehouse racking", "role": "Sourcing & vendor strategy", "summary": "Building reliable supplier partnerships through strategic sourcing, commercial negotiation and supplier evaluation. Balancing landed cost, production capabilities, quality requirements and delivery lead times to create a sourcing network that supports sustainable business growth.", "problem": "", "bullets": [{"n": "i", "text": "Global Supplier Sourcing & Evaluation"}, {"n": "ii", "text": "Cost Analysis & Commercial Negotiation"}, {"n": "iii", "text": "Supplier Relationship Management"}, {"n": "iv", "text": "Product Development & Specification Alignment"}, {"n": "v", "text": "Supply Continuity & Risk Mitigation"}, {"n": "vi", "text": "Import & Export Operations"}]}, {"id": "p2", "no": "02", "fill": "#C3E560", "on": "#141414", "ink": "#4F6B0C", "tint": "#EEF6D8", "line": "rgba(20,20,20,.45)", "lineA": "Digital", "lineB": "Transformation", "cat": "Digital innovation", "title": "Building Smarter Systems & Digital Workflows", "discipline": "Digital Transformation", "short": "Integration, automation and AI, pointed at the work still done by hand.", "desc": "Turning operational challenges into digital opportunities. Exploring how AI, automation and connected systems can simplify complex workflows, improve data visibility and empower teams to work smarter. Bridging business requirements with technology to create practical solutions that drive efficiency and scalability.", "img": "assets/case2-a.jpg", "alt": "A wall of monitors showing live operational dashboards", "img2": "assets/case2-b.jpg", "alt2": "Printed sticky notes grouped across a planning board", "role": "Programme lead", "summary": "Transforming traditional business processes through system integration, workflow automation and AI-powered solutions. From ERP and warehouse management concepts to intelligent document processing and operational dashboards, focusing on building connected systems that reduce manual work and enable better decision-making.", "problem": "", "bullets": [{"n": "i", "text": "Business Process Optimization"}, {"n": "ii", "text": "AI & Intelligent Automation"}, {"n": "iii", "text": "ERP, WMS & System Integration"}, {"n": "iv", "text": "Data Analytics & Business Intelligence"}, {"n": "v", "text": "Digital Workflow & Solution Development"}]}, {"id": "p3", "no": "03", "fill": "#F2B33D", "on": "#141414", "ink": "#8A5A00", "tint": "#FBEBCB", "line": "rgba(20,20,20,.45)", "lineA": "Operation", "lineB": "Management", "cat": "Operational excellence", "title": "Driving Efficiency Through Operational Excellence", "discipline": "Operation Management", "short": "Daily operations held steady while the long-term improvements land.", "desc": "Turning business objectives into coordinated execution. Managing people, processes and resources across multiple functions to ensure operational efficiency, service reliability and business continuity. Balancing daily operations with long-term improvements to keep the business moving forward.", "img": "assets/case3-a.jpg", "alt": "Workers moving through the aisles of a high-racked distribution centre", "img2": "assets/case3-b.jpg", "alt2": "A forklift parked in an aisle between tall pallet racking in a warehouse", "role": "Senior Operations", "summary": "Overseeing day-to-day operations across logistics, procurement, administration and cross-functional teams. Identifying operational gaps, improving workflows and strengthening coordination between departments to enhance productivity, control costs and deliver consistent results.", "problem": "", "bullets": [{"n": "i", "text": "End-to-End Operations Management"}, {"n": "ii", "text": "Import & Export Logistics Coordination"}, {"n": "iii", "text": "Cross-Functional Team Leadership"}, {"n": "iv", "text": "Process Improvement & SOP Development"}, {"n": "v", "text": "Cost Control & Operational Efficiency"}, {"n": "vi", "text": "Project Planning & Execution"}]}, {"id": "p4", "no": "04", "fill": "#E85C3F", "on": "#141414", "ink": "#B23A20", "tint": "#FCE7E1", "line": "rgba(20,20,20,.45)", "lineA": "Creative Design", "lineB": "& Innovation", "cat": "Design & creative innovation", "title": "Turning Ideas Into Creative Experiences", "discipline": "Creative Design & Innovation", "short": "Ideas made visible, from packaging through to interface.", "desc": "Exploring the intersection of creativity, design and technology. Transforming ideas into meaningful visual experiences through innovative thinking, design experimentation and digital creativity. Combining aesthetics with functionality to create solutions that are engaging, intuitive and purposeful.", "img": "assets/case4-a.jpg", "alt": "Material and finish samples in stone, textile and laminate laid out on a white surface", "img2": "assets/case4-b.jpg", "alt2": "A photography studio set with a pink backdrop and a yellow chair", "role": "Creative direction & design", "summary": "Bringing concepts to life through visual design, product presentation and digital experiences. From packaging and product design to website interfaces, interactive elements and creative content, exploring new ways to communicate ideas, solve problems and enhance user experiences.", "problem": "", "bullets": [{"n": "i", "text": "Visual & Graphic Design"}, {"n": "ii", "text": "UI/UX & Digital Experience Design"}, {"n": "iii", "text": "Creative Concept Development"}, {"n": "iv", "text": "Product & Packaging Design"}, {"n": "v", "text": "E-commerce Design & Interaction"}, {"n": "vi", "text": "AI-Assisted Design & Creative Exploration"}]}, {"id": "p5", "no": "05", "fill": "#BFB4E8", "on": "#141414", "ink": "#5A42A8", "tint": "#EAE5F8", "line": "rgba(20,20,20,.45)", "lineA": "Digital", "lineB": "Commerce", "cat": "E-commerce & digital business", "title": "Creating Smarter Digital Commerce Experiences", "discipline": "Digital Commerce", "short": "Storefronts built to convert, and to run without hand-work.", "desc": "Connecting technology, commerce and customer experience to create better digital buying journeys. Exploring how e-commerce platforms, digital tools and customer-centric experiences can transform traditional business models, streamline online operations and unlock new growth opportunities.", "img": "assets/case5-a.jpg", "alt": "A point-of-sale terminal on a marble counter", "img2": "assets/case5-b.jpg", "alt2": "Interior of a store with a wooden arched ceiling", "role": "Commerce & project lead", "summary": "Developing and optimizing e-commerce platforms through thoughtful website architecture, product organization, user experience design and digital commerce strategies. Combining platform capabilities, automation and customer insights to build seamless shopping experiences and more efficient online business operations.", "problem": "", "bullets": [{"n": "i", "text": "E-commerce Platform Development & Optimization"}, {"n": "ii", "text": "Website Architecture & User Experience"}, {"n": "iii", "text": "Product Catalog & Collection Management"}, {"n": "iv", "text": "Online Merchandising & Conversion Optimization"}, {"n": "v", "text": "E-commerce Automation & Platform Integration"}, {"n": "vi", "text": "Digital Sales & Customer Experience"}]}];
+  var EMAIL = 'kok_gerrard@hotmail.com';
+  var mount = document.getElementById('drawerMount');
+  var open = null;
+  var lastFocus = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function drawerHTML(i) {
+    var c = PROJECTS[i];
+    var n = PROJECTS.length;
+    var prev = PROJECTS[(i - 1 + n) % n];
+    var next = PROJECTS[(i + 1) % n];
+    var label = c.problemLabel || 'Key focus areas';
+    var bullets = (c.bullets || []).map(function (b) {
+      return '<div style="display:grid;grid-template-columns:36px 1fr;gap:16px;border-top:1px solid rgba(20,20,20,.14);padding:16px 0">'
+           +   '<span class="mono" style="font-size:11px;color:' + c.ink + '">' + esc(b.n) + '</span>'
+           +   '<span style="font-size:16px;line-height:1.65;color:#3A3832">' + esc(b.text) + '</span>'
+           + '</div>';
+    }).join('');
+    var prose = c.problem
+      ? '<p style="font-size:17px;line-height:1.7;max-width:54ch">' + esc(c.problem) + '</p>' : '';
+
+    return '<div style="position:fixed;inset:0;z-index:70">'
+      + '<button class="scrim" type="button" aria-label="Close case study" data-close style="position:absolute;inset:0;width:100%;height:100%;background:rgba(20,20,20,.38);cursor:default"></button>'
+      + '<div class="drawer" role="dialog" aria-modal="true" aria-label="' + esc(c.title) + '" tabindex="-1" style="position:absolute;top:0;right:0;height:100%;width:min(780px,95vw);background:#F4F3F0;overflow-y:auto;outline:none">'
+      +   '<div class="drawerHead" style="position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;background:' + c.fill + ';color:' + c.on + ';padding:14px 44px">'
+      +     '<span class="mono" style="font-size:11px;letter-spacing:.14em">' + esc(c.no) + ' / ' + n + '</span>'
+      +     '<div style="display:flex;align-items:center;gap:8px">'
+      +       '<button type="button" data-step="-1" aria-label="Previous project" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:999px;border:1.5px solid ' + c.line + ';font-size:14px">&#8592;</button>'
+      +       '<button type="button" data-step="1" aria-label="Next project" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:999px;border:1.5px solid ' + c.line + ';font-size:14px">&#8594;</button>'
+      +       '<button type="button" data-close style="display:inline-flex;align-items:center;min-height:44px;margin-left:6px;padding:0 20px;border-radius:999px;border:1.5px solid ' + c.line + ';font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500">Close &middot; Esc</button>'
+      +     '</div>'
+      +   '</div>'
+      +   '<div class="drawerPad" style="padding:52px 44px 88px">'
+      +     '<p class="meta" style="color:' + c.ink + '">' + esc(c.discipline) + '</p>'
+      +     '<h3 class="ar" style="margin-top:18px;font-size:clamp(30px,4vw,50px);line-height:.98">' + esc(c.title) + '</h3>'
+      +     '<p style="margin-top:22px;font-size:16px;line-height:1.75;color:#3A3832;max-width:54ch">' + esc(c.summary) + '</p>'
+      +     '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 40px">'
+      +       '<span class="badge" style="background:' + c.tint + ';color:' + c.ink + '">' + esc(c.role) + '</span>'
+      +     '</div>'
+      +     '<div class="fr" style="height:330px"><img class="ph" src="' + esc(c.img) + '" alt="' + esc(c.alt) + '"></div>'
+      +     '<p class="meta" style="margin:48px 0 12px;color:' + c.ink + '">' + esc(label) + '</p>'
+      +     prose + bullets
+      +     '<div class="fr" style="height:290px;margin-top:46px"><img class="ph" src="' + esc(c.img2) + '" alt="' + esc(c.alt2) + '"></div>'
+      +     '<div style="display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(20,20,20,.14);margin-top:56px;padding-top:20px">'
+      +       '<button class="meta" type="button" data-step="-1" style="min-height:44px;max-width:45%">&#8592; ' + esc(prev.title) + '</button>'
+      +       '<button class="meta" type="button" data-step="1" style="min-height:44px;max-width:45%;text-align:right">' + esc(next.title) + ' &#8594;</button>'
+      +     '</div>'
+      +   '</div>'
+      + '</div></div>';
+  }
+
+  function render() {
+    if (open === null) {
+      mount.innerHTML = '';
+      document.body.style.overflow = '';
+      if (lastFocus) { lastFocus.focus(); lastFocus = null; }
+      return;
+    }
+    mount.innerHTML = drawerHTML(open);
+    document.body.style.overflow = 'hidden';
+    var d = mount.querySelector('.drawer');
+    if (d) { d.scrollTop = 0; d.focus(); }
+  }
+
+  function show(i) {
+    if (open === null) lastFocus = document.activeElement;
+    open = i;
+    render();
+  }
+  function close() { open = null; render(); }
+  function step(d) {
+    if (open === null) return;
+    show((open + d + PROJECTS.length) % PROJECTS.length);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-case],[data-close],[data-step],#copyBtn') : null;
+    if (!t) return;
+    if (t.id === 'copyBtn') {
+      e.preventDefault();
+      var done = function () {
+        t.textContent = 'Email copied';
+        setTimeout(function () { t.textContent = 'Contact me'; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL).then(done, function () {
+          window.location.href = 'mailto:' + EMAIL;
+        });
+      } else {
+        window.location.href = 'mailto:' + EMAIL;
+      }
+      return;
+    }
+    if (t.hasAttribute('data-case')) { e.preventDefault(); show(parseInt(t.getAttribute('data-case'), 10)); return; }
+    if (t.hasAttribute('data-close')) { e.preventDefault(); close(); return; }
+    if (t.hasAttribute('data-step')) { e.preventDefault(); step(parseInt(t.getAttribute('data-step'), 10)); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (open === null) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  });
+})();

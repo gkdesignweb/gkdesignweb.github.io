@@ -1,0 +1,531 @@
+*{box-sizing:border-box}
+body{margin:0;background:#F4F3F0;color:#141414;font-family:"Inter",system-ui,sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
+a{color:#141414;text-decoration:none}
+h1,h2,h3,p{margin:0}
+.ar{font-family:"Archivo","Inter",system-ui,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.86}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.meta{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B6861}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px;position:relative}
+.ph{display:block;width:100%;height:100%;object-fit:cover}
+.fr{overflow:hidden;border-radius:18px;background:#E6E4DF}
+.fr .ph{transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.proj:hover .fr .ph{transform:scale(1.04)}
+.pill{display:inline-flex;align-items:center;gap:9px;border-radius:999px;min-height:44px;padding:11px 22px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.dark{background:#141414;color:#F4F3F0;transition:background .5s cubic-bezier(.22,1,.36,1)}
+.dark:hover{background:#2F4DD0}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:#141414;color:#F4F3F0;transition:background .5s cubic-bezier(.22,1,.36,1)}
+.ico:hover{background:#2F4DD0}
+.topscrim{position:fixed;top:0;left:0;right:0;height:92px;z-index:59;pointer-events:none;background:linear-gradient(180deg,#F4F3F0 0%,#F4F3F0 72%,rgba(244,243,240,.8) 84%,rgba(244,243,240,0) 100%)}
+.navpill{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:2px;padding:6px;border-radius:999px;background:rgba(58,56,50,.5);border:1px solid rgba(244,243,240,.16);backdrop-filter:blur(12px) brightness(.55)}
+.navpill a,.navpill button,.navpill a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-size:11px;letter-spacing:.1em;color:#F4F3F0;font-weight:500;transition:background .45s cubic-bezier(.22,1,.36,1)}
+.navpill a:hover,.navpill button,.navpill a:hover{background:rgba(244,243,240,.18)}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:30px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:500;font-family:"JetBrains Mono",ui-monospace,monospace}
+.scat{position:absolute;display:inline-flex;align-items:center;border-radius:999px;padding:13px 28px;font-family:"Archivo",sans-serif;font-weight:600;font-size:clamp(15px,1.5vw,22px);letter-spacing:-.01em;white-space:nowrap;z-index:4}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;text-align:left}
+.t th,.t td{padding:20px 16px 20px 0;vertical-align:top;border-top:1px solid rgba(20,20,20,.14)}
+.t thead th{border-top:0;border-bottom:1px solid rgba(20,20,20,.3);padding-bottom:12px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 40px 18px;-webkit-overflow-scrolling:touch}
+.rail div.fr{flex:none;width:400px;scroll-snap-align:center}
+.lnk{border-bottom:1px solid rgba(20,20,20,.26);transition:border-color .45s cubic-bezier(.22,1,.36,1)}
+.lnk:hover{border-color:#2F4DD0;color:#2F4DD0}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes drift{from{opacity:0;transform:translateY(46px) rotate(0deg)}}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes zoomout{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes slidein{from{transform:translateX(100%)}}
+@keyframes fadein{from{opacity:0}}
+.drawer{animation:slidein .62s cubic-bezier(.22,1,.36,1) both}
+.scrim{animation:fadein .4s ease both}
+@supports (animation-timeline:view()){
+.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 2% entry 42%}
+.scat{animation:drift linear both;animation-timeline:view();animation-range:entry 0% entry 56%}
+.zoom{animation:zoomout linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+}
+@supports (animation-timeline:scroll()){.marq{animation:marq linear both;animation-timeline:scroll(root block)}}
+@media (max-width:900px){
+.wrap{padding:0 22px}
+.disc,.two,.heroPad{flex-direction:column!important;display:block!important}
+.dLeft,.dRight{width:100%!important}
+.dLeft{margin-bottom:32px}
+.gridlines{display:none}
+.drawerPad{padding:40px 22px 72px!important}
+.drawerHead{padding:12px 20px!important}
+.rail div.fr{width:260px}
+}
+.gkhand{position:absolute;inset:0;transform-origin:58.85% 41.49%;animation:gkTap 13.0s linear infinite;will-change:transform}
+@keyframes gkTap{
+0.0%{transform:rotate(0.000deg) translateY(-0.00px)}
+0.7846%{transform:rotate(0.338deg) translateY(-0.06px)}
+1.3077%{transform:rotate(-0.450deg) translateY(0.08px)}
+2.0923%{transform:rotate(2.780deg) translateY(-0.50px)}
+2.6154%{transform:rotate(-0.649deg) translateY(0.12px)}
+3.4%{transform:rotate(2.188deg) translateY(-0.39px)}
+3.9231%{transform:rotate(-0.961deg) translateY(0.17px)}
+4.7077%{transform:rotate(3.045deg) translateY(-0.55px)}
+5.2308%{transform:rotate(-0.862deg) translateY(0.16px)}
+6.0154%{transform:rotate(2.729deg) translateY(-0.49px)}
+6.5385%{transform:rotate(-0.905deg) translateY(0.16px)}
+7.3231%{transform:rotate(2.865deg) translateY(-0.52px)}
+7.8462%{transform:rotate(-0.998deg) translateY(0.18px)}
+8.6308%{transform:rotate(3.161deg) translateY(-0.57px)}
+9.1538%{transform:rotate(-0.749deg) translateY(0.13px)}
+9.9385%{transform:rotate(2.373deg) translateY(-0.43px)}
+10.4615%{transform:rotate(-0.838deg) translateY(0.15px)}
+11.2462%{transform:rotate(2.653deg) translateY(-0.48px)}
+11.7692%{transform:rotate(-0.951deg) translateY(0.17px)}
+12.5538%{transform:rotate(3.013deg) translateY(-0.54px)}
+13.0769%{transform:rotate(-1.185deg) translateY(0.21px)}
+13.8615%{transform:rotate(3.751deg) translateY(-0.68px)}
+14.3846%{transform:rotate(-1.103deg) translateY(0.20px)}
+15.1692%{transform:rotate(3.494deg) translateY(-0.63px)}
+15.6923%{transform:rotate(-0.757deg) translateY(0.14px)}
+16.4769%{transform:rotate(2.396deg) translateY(-0.43px)}
+17.0%{transform:rotate(-1.197deg) translateY(0.22px)}
+17.7846%{transform:rotate(3.792deg) translateY(-0.68px)}
+18.3077%{transform:rotate(-1.101deg) translateY(0.20px)}
+19.0923%{transform:rotate(3.485deg) translateY(-0.63px)}
+19.6154%{transform:rotate(-0.899deg) translateY(0.16px)}
+20.4%{transform:rotate(2.846deg) translateY(-0.51px)}
+20.9231%{transform:rotate(-1.161deg) translateY(0.21px)}
+21.7077%{transform:rotate(3.675deg) translateY(-0.66px)}
+22.2308%{transform:rotate(-0.894deg) translateY(0.16px)}
+23.0154%{transform:rotate(2.832deg) translateY(-0.51px)}
+23.5385%{transform:rotate(-1.008deg) translateY(0.18px)}
+24.3231%{transform:rotate(3.192deg) translateY(-0.57px)}
+24.8462%{transform:rotate(-0.834deg) translateY(0.15px)}
+25.6308%{transform:rotate(2.642deg) translateY(-0.48px)}
+26.1538%{transform:rotate(-1.071deg) translateY(0.19px)}
+26.9385%{transform:rotate(3.390deg) translateY(-0.61px)}
+27.4615%{transform:rotate(-0.960deg) translateY(0.17px)}
+28.2462%{transform:rotate(3.041deg) translateY(-0.55px)}
+28.7692%{transform:rotate(-1.017deg) translateY(0.18px)}
+29.5538%{transform:rotate(3.220deg) translateY(-0.58px)}
+30.0769%{transform:rotate(-0.886deg) translateY(0.16px)}
+30.8615%{transform:rotate(2.807deg) translateY(-0.51px)}
+31.3846%{transform:rotate(-0.733deg) translateY(0.13px)}
+32.1692%{transform:rotate(2.322deg) translateY(-0.42px)}
+32.6923%{transform:rotate(-0.838deg) translateY(0.15px)}
+33.4769%{transform:rotate(2.655deg) translateY(-0.48px)}
+34.0%{transform:rotate(-0.927deg) translateY(0.17px)}
+34.7846%{transform:rotate(2.937deg) translateY(-0.53px)}
+35.3077%{transform:rotate(-0.660deg) translateY(0.12px)}
+36.0923%{transform:rotate(2.091deg) translateY(-0.38px)}
+36.6154%{transform:rotate(-0.747deg) translateY(0.13px)}
+37.4%{transform:rotate(2.367deg) translateY(-0.43px)}
+37.9231%{transform:rotate(-0.887deg) translateY(0.16px)}
+38.7077%{transform:rotate(2.809deg) translateY(-0.51px)}
+39.2308%{transform:rotate(-1.192deg) translateY(0.21px)}
+40.0154%{transform:rotate(3.774deg) translateY(-0.68px)}
+40.5385%{transform:rotate(-1.051deg) translateY(0.19px)}
+41.3231%{transform:rotate(3.327deg) translateY(-0.60px)}
+41.8462%{transform:rotate(-0.814deg) translateY(0.15px)}
+42.6308%{transform:rotate(2.579deg) translateY(-0.46px)}
+43.1538%{transform:rotate(-0.886deg) translateY(0.16px)}
+43.9385%{transform:rotate(2.805deg) translateY(-0.50px)}
+44.4615%{transform:rotate(-0.768deg) translateY(0.14px)}
+45.2462%{transform:rotate(2.433deg) translateY(-0.44px)}
+45.7692%{transform:rotate(-0.971deg) translateY(0.17px)}
+46.5538%{transform:rotate(3.075deg) translateY(-0.55px)}
+47.0769%{transform:rotate(-1.190deg) translateY(0.21px)}
+47.8615%{transform:rotate(3.768deg) translateY(-0.68px)}
+48.3846%{transform:rotate(-1.157deg) translateY(0.21px)}
+49.1692%{transform:rotate(3.664deg) translateY(-0.66px)}
+49.6923%{transform:rotate(-0.914deg) translateY(0.16px)}
+50.4769%{transform:rotate(2.894deg) translateY(-0.52px)}
+51.0%{transform:rotate(-1.075deg) translateY(0.19px)}
+51.7846%{transform:rotate(3.404deg) translateY(-0.61px)}
+52.3077%{transform:rotate(-0.982deg) translateY(0.18px)}
+53.0923%{transform:rotate(3.110deg) translateY(-0.56px)}
+53.6154%{transform:rotate(-1.165deg) translateY(0.21px)}
+54.4%{transform:rotate(3.688deg) translateY(-0.66px)}
+54.9231%{transform:rotate(-0.905deg) translateY(0.16px)}
+55.7077%{transform:rotate(2.865deg) translateY(-0.52px)}
+56.2308%{transform:rotate(-0.776deg) translateY(0.14px)}
+57.0154%{transform:rotate(2.458deg) translateY(-0.44px)}
+57.5385%{transform:rotate(-1.035deg) translateY(0.19px)}
+58.3231%{transform:rotate(3.278deg) translateY(-0.59px)}
+58.8462%{transform:rotate(-1.090deg) translateY(0.20px)}
+59.6308%{transform:rotate(3.451deg) translateY(-0.62px)}
+60.1538%{transform:rotate(-0.813deg) translateY(0.15px)}
+60.9385%{transform:rotate(2.574deg) translateY(-0.46px)}
+61.4615%{transform:rotate(-0.938deg) translateY(0.17px)}
+62.2462%{transform:rotate(2.969deg) translateY(-0.53px)}
+62.7692%{transform:rotate(-0.737deg) translateY(0.13px)}
+63.5538%{transform:rotate(2.334deg) translateY(-0.42px)}
+64.0769%{transform:rotate(-0.722deg) translateY(0.13px)}
+64.8615%{transform:rotate(2.286deg) translateY(-0.41px)}
+65.3846%{transform:rotate(-0.823deg) translateY(0.15px)}
+66.1692%{transform:rotate(2.607deg) translateY(-0.47px)}
+66.6923%{transform:rotate(-0.723deg) translateY(0.13px)}
+67.4769%{transform:rotate(2.288deg) translateY(-0.41px)}
+68.0%{transform:rotate(-1.098deg) translateY(0.20px)}
+68.7846%{transform:rotate(3.479deg) translateY(-0.63px)}
+69.3077%{transform:rotate(-0.959deg) translateY(0.17px)}
+70.0923%{transform:rotate(3.037deg) translateY(-0.55px)}
+70.6154%{transform:rotate(-0.879deg) translateY(0.16px)}
+71.4%{transform:rotate(2.782deg) translateY(-0.50px)}
+71.9231%{transform:rotate(-1.131deg) translateY(0.20px)}
+72.7077%{transform:rotate(3.583deg) translateY(-0.64px)}
+73.2308%{transform:rotate(-0.916deg) translateY(0.16px)}
+74.0154%{transform:rotate(2.902deg) translateY(-0.52px)}
+74.5385%{transform:rotate(-0.781deg) translateY(0.14px)}
+75.3231%{transform:rotate(2.475deg) translateY(-0.45px)}
+75.8462%{transform:rotate(-0.827deg) translateY(0.15px)}
+76.6308%{transform:rotate(2.619deg) translateY(-0.47px)}
+77.1538%{transform:rotate(-0.748deg) translateY(0.13px)}
+77.9385%{transform:rotate(2.042deg) translateY(-0.37px)}
+78.4615%{transform:rotate(-0.526deg) translateY(0.09px)}
+79.2462%{transform:rotate(1.015deg) translateY(-0.18px)}
+79.7692%{transform:rotate(-0.177deg) translateY(0.03px)}
+80.5538%{transform:rotate(0.122deg) translateY(-0.02px)}
+81.0769%{transform:rotate(-0.001deg) translateY(0.00px)}
+81.1538%{transform:rotate(0.000deg) translateY(-0.00px)}
+81.8615%{transform:rotate(0.000deg) translateY(-0.00px)}
+100.0%{transform:rotate(0.000deg) translateY(-0.00px)}
+}
+.gkhead{position:absolute;inset:0;transform-origin:55.99% 21.27%;animation:gkHead 13.0s linear infinite;will-change:transform;backface-visibility:hidden}
+@keyframes gkHead{
+0.0%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+0.6154%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+1.2308%{transform:translate(-0.07px,0.18px) scale(0.9983) rotate(-0.093deg) perspective(820px) rotateX(-0.704deg)}
+1.8462%{transform:translate(-0.54px,1.39px) scale(0.9870) rotate(-0.713deg) perspective(820px) rotateX(-5.390deg)}
+2.4615%{transform:translate(-1.25px,3.22px) scale(0.9700) rotate(-1.640deg) perspective(820px) rotateX(-12.397deg)}
+3.0769%{transform:translate(-1.96px,5.04px) scale(0.9530) rotate(-2.555deg) perspective(820px) rotateX(-19.326deg)}
+3.6923%{transform:translate(-2.43px,6.23px) scale(0.9417) rotate(-3.150deg) perspective(820px) rotateX(-23.836deg)}
+4.3077%{transform:translate(-2.50px,6.38px) scale(0.9400) rotate(-3.226deg) perspective(820px) rotateX(-24.415deg)}
+4.9231%{transform:translate(-2.50px,6.35px) scale(0.9400) rotate(-3.215deg) perspective(820px) rotateX(-24.329deg)}
+5.5385%{transform:translate(-2.50px,6.32px) scale(0.9400) rotate(-3.206deg) perspective(820px) rotateX(-24.266deg)}
+6.1538%{transform:translate(-2.50px,6.28px) scale(0.9400) rotate(-3.202deg) perspective(820px) rotateX(-24.227deg)}
+6.7692%{transform:translate(-2.50px,6.24px) scale(0.9400) rotate(-3.200deg) perspective(820px) rotateX(-24.213deg)}
+7.3846%{transform:translate(-2.50px,6.19px) scale(0.9400) rotate(-3.202deg) perspective(820px) rotateX(-24.224deg)}
+8.0%{transform:translate(-2.50px,6.14px) scale(0.9400) rotate(-3.207deg) perspective(820px) rotateX(-24.260deg)}
+8.6154%{transform:translate(-2.50px,6.09px) scale(0.9400) rotate(-3.216deg) perspective(820px) rotateX(-24.321deg)}
+9.2308%{transform:translate(-2.50px,6.04px) scale(0.9400) rotate(-3.228deg) perspective(820px) rotateX(-24.406deg)}
+9.8462%{transform:translate(-2.50px,5.99px) scale(0.9400) rotate(-3.243deg) perspective(820px) rotateX(-24.513deg)}
+10.4615%{transform:translate(-2.50px,5.93px) scale(0.9400) rotate(-3.261deg) perspective(820px) rotateX(-24.641deg)}
+11.0769%{transform:translate(-2.50px,5.88px) scale(0.9400) rotate(-3.281deg) perspective(820px) rotateX(-24.788deg)}
+11.6923%{transform:translate(-2.50px,5.83px) scale(0.9400) rotate(-3.305deg) perspective(820px) rotateX(-24.952deg)}
+12.3077%{transform:translate(-2.50px,5.79px) scale(0.9400) rotate(-3.330deg) perspective(820px) rotateX(-25.130deg)}
+12.9231%{transform:translate(-2.50px,5.74px) scale(0.9400) rotate(-3.357deg) perspective(820px) rotateX(-25.319deg)}
+13.5385%{transform:translate(-2.50px,5.70px) scale(0.9400) rotate(-3.386deg) perspective(820px) rotateX(-25.517deg)}
+14.1538%{transform:translate(-2.50px,5.66px) scale(0.9400) rotate(-3.417deg) perspective(820px) rotateX(-25.720deg)}
+14.7692%{transform:translate(-2.50px,5.63px) scale(0.9400) rotate(-3.448deg) perspective(820px) rotateX(-25.926deg)}
+15.3846%{transform:translate(-2.50px,5.60px) scale(0.9400) rotate(-3.480deg) perspective(820px) rotateX(-26.130deg)}
+16.0%{transform:translate(-2.50px,5.58px) scale(0.9400) rotate(-3.512deg) perspective(820px) rotateX(-26.330deg)}
+16.6154%{transform:translate(-2.50px,5.56px) scale(0.9400) rotate(-3.544deg) perspective(820px) rotateX(-26.524deg)}
+17.2308%{transform:translate(-2.50px,5.55px) scale(0.9400) rotate(-3.575deg) perspective(820px) rotateX(-26.707deg)}
+17.8462%{transform:translate(-2.50px,5.55px) scale(0.9400) rotate(-3.606deg) perspective(820px) rotateX(-26.878deg)}
+18.4615%{transform:translate(-2.50px,5.55px) scale(0.9400) rotate(-3.635deg) perspective(820px) rotateX(-27.033deg)}
+19.0769%{transform:translate(-2.50px,5.56px) scale(0.9400) rotate(-3.663deg) perspective(820px) rotateX(-27.171deg)}
+19.6923%{transform:translate(-2.50px,5.57px) scale(0.9400) rotate(-3.689deg) perspective(820px) rotateX(-27.290deg)}
+20.3077%{transform:translate(-2.50px,5.59px) scale(0.9400) rotate(-3.713deg) perspective(820px) rotateX(-27.388deg)}
+20.9231%{transform:translate(-2.50px,5.62px) scale(0.9400) rotate(-3.734deg) perspective(820px) rotateX(-27.464deg)}
+21.5385%{transform:translate(-2.50px,5.65px) scale(0.9400) rotate(-3.753deg) perspective(820px) rotateX(-27.517deg)}
+22.1538%{transform:translate(-2.50px,5.69px) scale(0.9400) rotate(-3.769deg) perspective(820px) rotateX(-27.547deg)}
+22.7692%{transform:translate(-2.50px,5.72px) scale(0.9400) rotate(-3.781deg) perspective(820px) rotateX(-27.553deg)}
+23.3846%{transform:translate(-2.50px,5.77px) scale(0.9400) rotate(-3.791deg) perspective(820px) rotateX(-27.537deg)}
+24.0%{transform:translate(-2.50px,5.81px) scale(0.9400) rotate(-3.797deg) perspective(820px) rotateX(-27.498deg)}
+24.6154%{transform:translate(-2.50px,5.86px) scale(0.9400) rotate(-3.800deg) perspective(820px) rotateX(-27.439deg)}
+25.2308%{transform:translate(-2.50px,5.91px) scale(0.9400) rotate(-3.799deg) perspective(820px) rotateX(-27.359deg)}
+25.8462%{transform:translate(-2.50px,5.97px) scale(0.9400) rotate(-3.795deg) perspective(820px) rotateX(-27.262deg)}
+26.4615%{transform:translate(-2.50px,6.02px) scale(0.9400) rotate(-3.788deg) perspective(820px) rotateX(-27.148deg)}
+27.0769%{transform:translate(-2.50px,6.07px) scale(0.9400) rotate(-3.777deg) perspective(820px) rotateX(-27.022deg)}
+27.6923%{transform:translate(-2.50px,6.12px) scale(0.9400) rotate(-3.763deg) perspective(820px) rotateX(-26.884deg)}
+28.3077%{transform:translate(-2.50px,6.17px) scale(0.9400) rotate(-3.746deg) perspective(820px) rotateX(-26.737deg)}
+28.9231%{transform:translate(-2.50px,6.22px) scale(0.9400) rotate(-3.727deg) perspective(820px) rotateX(-26.585deg)}
+29.5385%{transform:translate(-2.50px,6.26px) scale(0.9400) rotate(-3.704deg) perspective(820px) rotateX(-26.430deg)}
+30.1538%{transform:translate(-2.50px,6.31px) scale(0.9400) rotate(-3.680deg) perspective(820px) rotateX(-26.275deg)}
+30.7692%{transform:translate(-2.50px,6.34px) scale(0.9400) rotate(-3.653deg) perspective(820px) rotateX(-26.122deg)}
+31.3846%{transform:translate(-2.50px,6.37px) scale(0.9400) rotate(-3.625deg) perspective(820px) rotateX(-25.974deg)}
+32.0%{transform:translate(-2.50px,6.40px) scale(0.9400) rotate(-3.595deg) perspective(820px) rotateX(-25.834deg)}
+32.6154%{transform:translate(-2.50px,6.42px) scale(0.9400) rotate(-3.564deg) perspective(820px) rotateX(-25.703deg)}
+33.2308%{transform:translate(-2.50px,6.44px) scale(0.9400) rotate(-3.532deg) perspective(820px) rotateX(-25.585deg)}
+33.8462%{transform:translate(-2.50px,6.45px) scale(0.9400) rotate(-3.500deg) perspective(820px) rotateX(-25.480deg)}
+34.4615%{transform:translate(-2.50px,6.45px) scale(0.9400) rotate(-3.468deg) perspective(820px) rotateX(-25.391deg)}
+35.0769%{transform:translate(-2.50px,6.45px) scale(0.9400) rotate(-3.437deg) perspective(820px) rotateX(-25.317deg)}
+35.6923%{transform:translate(-2.50px,6.44px) scale(0.9400) rotate(-3.406deg) perspective(820px) rotateX(-25.261deg)}
+36.3077%{transform:translate(-2.50px,6.42px) scale(0.9400) rotate(-3.376deg) perspective(820px) rotateX(-25.223deg)}
+36.9231%{transform:translate(-2.50px,6.40px) scale(0.9400) rotate(-3.347deg) perspective(820px) rotateX(-25.202deg)}
+37.5385%{transform:translate(-2.50px,6.38px) scale(0.9400) rotate(-3.321deg) perspective(820px) rotateX(-25.199deg)}
+38.1538%{transform:translate(-2.50px,6.35px) scale(0.9400) rotate(-3.296deg) perspective(820px) rotateX(-25.213deg)}
+38.7692%{transform:translate(-2.50px,6.31px) scale(0.9400) rotate(-3.274deg) perspective(820px) rotateX(-25.243deg)}
+39.3846%{transform:translate(-2.50px,6.27px) scale(0.9400) rotate(-3.254deg) perspective(820px) rotateX(-25.288deg)}
+40.0%{transform:translate(-2.50px,6.23px) scale(0.9400) rotate(-3.237deg) perspective(820px) rotateX(-25.346deg)}
+40.6154%{transform:translate(-2.50px,6.18px) scale(0.9400) rotate(-3.223deg) perspective(820px) rotateX(-25.416deg)}
+41.2308%{transform:translate(-2.50px,6.13px) scale(0.9400) rotate(-3.212deg) perspective(820px) rotateX(-25.495deg)}
+41.8462%{transform:translate(-2.50px,6.08px) scale(0.9400) rotate(-3.205deg) perspective(820px) rotateX(-25.582deg)}
+42.4615%{transform:translate(-2.50px,6.03px) scale(0.9400) rotate(-3.201deg) perspective(820px) rotateX(-25.674deg)}
+43.0769%{transform:translate(-2.50px,5.97px) scale(0.9400) rotate(-3.200deg) perspective(820px) rotateX(-25.770deg)}
+43.6923%{transform:translate(-2.50px,5.92px) scale(0.9400) rotate(-3.203deg) perspective(820px) rotateX(-25.866deg)}
+44.3077%{transform:translate(-2.50px,5.87px) scale(0.9400) rotate(-3.209deg) perspective(820px) rotateX(-25.960deg)}
+44.9231%{transform:translate(-2.50px,5.82px) scale(0.9400) rotate(-3.219deg) perspective(820px) rotateX(-26.050deg)}
+45.5385%{transform:translate(-2.50px,5.77px) scale(0.9400) rotate(-3.231deg) perspective(820px) rotateX(-26.134deg)}
+46.1538%{transform:translate(-2.50px,5.73px) scale(0.9400) rotate(-3.247deg) perspective(820px) rotateX(-26.210deg)}
+46.7692%{transform:translate(-2.50px,5.69px) scale(0.9400) rotate(-3.266deg) perspective(820px) rotateX(-26.276deg)}
+47.3846%{transform:translate(-2.50px,5.65px) scale(0.9400) rotate(-3.287deg) perspective(820px) rotateX(-26.330deg)}
+48.0%{transform:translate(-2.50px,5.62px) scale(0.9400) rotate(-3.311deg) perspective(820px) rotateX(-26.371deg)}
+48.6154%{transform:translate(-2.50px,5.60px) scale(0.9400) rotate(-3.337deg) perspective(820px) rotateX(-26.398deg)}
+49.2308%{transform:translate(-2.50px,5.58px) scale(0.9400) rotate(-3.364deg) perspective(820px) rotateX(-26.411deg)}
+49.8462%{transform:translate(-2.50px,5.56px) scale(0.9400) rotate(-3.394deg) perspective(820px) rotateX(-26.408deg)}
+50.4615%{transform:translate(-2.50px,5.55px) scale(0.9400) rotate(-3.424deg) perspective(820px) rotateX(-26.390deg)}
+51.0769%{transform:translate(-2.50px,5.55px) scale(0.9400) rotate(-3.456deg) perspective(820px) rotateX(-26.357deg)}
+51.6923%{transform:translate(-2.50px,5.55px) scale(0.9400) rotate(-3.488deg) perspective(820px) rotateX(-26.310deg)}
+52.3077%{transform:translate(-2.50px,5.56px) scale(0.9400) rotate(-3.520deg) perspective(820px) rotateX(-26.249deg)}
+52.9231%{transform:translate(-2.50px,5.58px) scale(0.9400) rotate(-3.552deg) perspective(820px) rotateX(-26.176deg)}
+53.5385%{transform:translate(-2.50px,5.60px) scale(0.9400) rotate(-3.583deg) perspective(820px) rotateX(-26.092deg)}
+54.1538%{transform:translate(-2.50px,5.63px) scale(0.9400) rotate(-3.613deg) perspective(820px) rotateX(-25.999deg)}
+54.7692%{transform:translate(-2.50px,5.66px) scale(0.9400) rotate(-3.642deg) perspective(820px) rotateX(-25.899deg)}
+55.3846%{transform:translate(-2.50px,5.69px) scale(0.9400) rotate(-3.670deg) perspective(820px) rotateX(-25.794deg)}
+56.0%{transform:translate(-2.50px,5.74px) scale(0.9400) rotate(-3.695deg) perspective(820px) rotateX(-25.687deg)}
+56.6154%{transform:translate(-2.50px,5.78px) scale(0.9400) rotate(-3.718deg) perspective(820px) rotateX(-25.579deg)}
+57.2308%{transform:translate(-2.50px,5.83px) scale(0.9400) rotate(-3.739deg) perspective(820px) rotateX(-25.474deg)}
+57.8462%{transform:translate(-2.50px,5.88px) scale(0.9400) rotate(-3.757deg) perspective(820px) rotateX(-25.373deg)}
+58.4615%{transform:translate(-2.50px,5.93px) scale(0.9400) rotate(-3.772deg) perspective(820px) rotateX(-25.279deg)}
+59.0769%{transform:translate(-2.50px,5.98px) scale(0.9400) rotate(-3.784deg) perspective(820px) rotateX(-25.195deg)}
+59.6923%{transform:translate(-2.50px,6.03px) scale(0.9400) rotate(-3.793deg) perspective(820px) rotateX(-25.122deg)}
+60.3077%{transform:translate(-2.50px,6.08px) scale(0.9400) rotate(-3.798deg) perspective(820px) rotateX(-25.062deg)}
+60.9231%{transform:translate(-2.50px,6.14px) scale(0.9400) rotate(-3.800deg) perspective(820px) rotateX(-25.018deg)}
+61.5385%{transform:translate(-2.50px,6.18px) scale(0.9400) rotate(-3.799deg) perspective(820px) rotateX(-24.990deg)}
+62.1538%{transform:translate(-2.50px,6.23px) scale(0.9400) rotate(-3.794deg) perspective(820px) rotateX(-24.980deg)}
+62.7692%{transform:translate(-2.50px,6.27px) scale(0.9400) rotate(-3.785deg) perspective(820px) rotateX(-24.988deg)}
+63.3846%{transform:translate(-2.50px,6.31px) scale(0.9400) rotate(-3.774deg) perspective(820px) rotateX(-25.016deg)}
+64.0%{transform:translate(-2.50px,6.35px) scale(0.9400) rotate(-3.759deg) perspective(820px) rotateX(-25.063deg)}
+64.6154%{transform:translate(-2.50px,6.38px) scale(0.9400) rotate(-3.742deg) perspective(820px) rotateX(-25.130deg)}
+65.2308%{transform:translate(-2.50px,6.41px) scale(0.9400) rotate(-3.721deg) perspective(820px) rotateX(-25.214deg)}
+65.8462%{transform:translate(-2.50px,6.43px) scale(0.9400) rotate(-3.698deg) perspective(820px) rotateX(-25.317deg)}
+66.4615%{transform:translate(-2.50px,6.44px) scale(0.9400) rotate(-3.673deg) perspective(820px) rotateX(-25.435deg)}
+67.0769%{transform:translate(-2.50px,6.45px) scale(0.9400) rotate(-3.646deg) perspective(820px) rotateX(-25.568deg)}
+67.6923%{transform:translate(-2.50px,6.45px) scale(0.9400) rotate(-3.617deg) perspective(820px) rotateX(-25.714deg)}
+68.3077%{transform:translate(-2.50px,6.45px) scale(0.9400) rotate(-3.587deg) perspective(820px) rotateX(-25.871deg)}
+68.9231%{transform:translate(-2.50px,6.44px) scale(0.9400) rotate(-3.556deg) perspective(820px) rotateX(-26.036deg)}
+69.5385%{transform:translate(-2.50px,6.42px) scale(0.9400) rotate(-3.524deg) perspective(820px) rotateX(-26.206deg)}
+70.1538%{transform:translate(-2.50px,6.40px) scale(0.9400) rotate(-3.492deg) perspective(820px) rotateX(-26.379deg)}
+70.7692%{transform:translate(-2.50px,6.37px) scale(0.9400) rotate(-3.460deg) perspective(820px) rotateX(-26.552deg)}
+71.3846%{transform:translate(-2.50px,6.34px) scale(0.9400) rotate(-3.429deg) perspective(820px) rotateX(-26.722deg)}
+72.0%{transform:translate(-2.50px,6.30px) scale(0.9400) rotate(-3.398deg) perspective(820px) rotateX(-26.886deg)}
+72.6154%{transform:translate(-2.50px,6.26px) scale(0.9400) rotate(-3.369deg) perspective(820px) rotateX(-27.042deg)}
+73.2308%{transform:translate(-2.50px,6.21px) scale(0.9400) rotate(-3.341deg) perspective(820px) rotateX(-27.186deg)}
+73.8462%{transform:translate(-2.50px,6.17px) scale(0.9400) rotate(-3.314deg) perspective(820px) rotateX(-27.316deg)}
+74.4615%{transform:translate(-2.50px,6.12px) scale(0.9400) rotate(-3.290deg) perspective(820px) rotateX(-27.429deg)}
+75.0769%{transform:translate(-2.50px,6.07px) scale(0.9400) rotate(-3.269deg) perspective(820px) rotateX(-27.524deg)}
+75.6923%{transform:translate(-2.50px,6.01px) scale(0.9400) rotate(-3.249deg) perspective(820px) rotateX(-27.599deg)}
+76.3077%{transform:translate(-2.50px,5.96px) scale(0.9400) rotate(-3.233deg) perspective(820px) rotateX(-27.651deg)}
+76.9231%{transform:translate(-2.50px,5.91px) scale(0.9400) rotate(-3.220deg) perspective(820px) rotateX(-27.681deg)}
+77.5385%{transform:translate(-2.50px,5.86px) scale(0.9400) rotate(-3.210deg) perspective(820px) rotateX(-27.686deg)}
+78.1538%{transform:translate(-2.46px,5.72px) scale(0.9409) rotate(-3.155deg) perspective(820px) rotateX(-27.250deg)}
+78.7692%{transform:translate(-2.19px,5.06px) scale(0.9473) rotate(-2.810deg) perspective(820px) rotateX(-24.253deg)}
+79.3846%{transform:translate(-1.75px,4.00px) scale(0.9580) rotate(-2.239deg) perspective(820px) rotateX(-19.276deg)}
+80.0%{transform:translate(-1.22px,2.76px) scale(0.9708) rotate(-1.558deg) perspective(820px) rotateX(-13.359deg)}
+80.6154%{transform:translate(-0.69px,1.56px) scale(0.9835) rotate(-0.885deg) perspective(820px) rotateX(-7.538deg)}
+81.2308%{transform:translate(-0.26px,0.58px) scale(0.9938) rotate(-0.335deg) perspective(820px) rotateX(-2.831deg)}
+81.8462%{transform:translate(-0.02px,0.05px) scale(0.9995) rotate(-0.028deg) perspective(820px) rotateX(-0.233deg)}
+82.4615%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+83.0769%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+83.6923%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+84.3077%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+84.9231%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+85.5385%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+86.1538%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+86.7692%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+87.3846%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+88.0%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+88.6154%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+89.2308%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+89.8462%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+90.4615%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+91.0769%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+91.6923%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+92.3077%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+92.9231%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+93.5385%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+94.1538%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+94.7692%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+95.3846%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+96.0%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+96.6154%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+97.2308%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+97.8462%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+98.4615%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+99.0769%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+99.6923%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+100.0%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+}
+.gkeyes{position:absolute;inset:0;animation:gkEyes 13.0s linear infinite;will-change:transform}
+@keyframes gkEyes{
+0.0%{transform:translate(-0.00px,0.00px)}
+0.6154%{transform:translate(-0.00px,0.00px)}
+1.2308%{transform:translate(-0.01px,0.06px)}
+1.8462%{transform:translate(-0.09px,0.48px)}
+2.4615%{transform:translate(-0.21px,1.11px)}
+3.0769%{transform:translate(-0.33px,1.73px)}
+3.6923%{transform:translate(-0.41px,2.14px)}
+4.3077%{transform:translate(-0.42px,2.19px)}
+4.9231%{transform:translate(-0.42px,2.18px)}
+5.5385%{transform:translate(-0.42px,2.17px)}
+6.1538%{transform:translate(-0.42px,2.17px)}
+6.7692%{transform:translate(-0.42px,2.17px)}
+7.3846%{transform:translate(-0.42px,2.17px)}
+8.0%{transform:translate(-0.42px,2.17px)}
+8.6154%{transform:translate(-0.42px,2.18px)}
+9.2308%{transform:translate(-0.42px,2.19px)}
+9.8462%{transform:translate(-0.42px,2.20px)}
+10.4615%{transform:translate(-0.43px,2.21px)}
+11.0769%{transform:translate(-0.43px,2.22px)}
+11.6923%{transform:translate(-0.43px,2.24px)}
+12.3077%{transform:translate(-0.43px,2.25px)}
+12.9231%{transform:translate(-0.44px,2.27px)}
+13.5385%{transform:translate(-0.44px,2.29px)}
+14.1538%{transform:translate(-0.45px,2.30px)}
+14.7692%{transform:translate(-0.45px,2.32px)}
+15.3846%{transform:translate(-0.45px,2.34px)}
+16.0%{transform:translate(-0.46px,2.36px)}
+16.6154%{transform:translate(-0.46px,2.38px)}
+17.2308%{transform:translate(-0.46px,2.39px)}
+17.8462%{transform:translate(-0.47px,2.41px)}
+18.4615%{transform:translate(-0.47px,2.42px)}
+19.0769%{transform:translate(-0.47px,2.43px)}
+19.6923%{transform:translate(-0.47px,2.45px)}
+20.3077%{transform:translate(-0.47px,2.45px)}
+20.9231%{transform:translate(-0.48px,2.46px)}
+21.5385%{transform:translate(-0.48px,2.47px)}
+22.1538%{transform:translate(-0.48px,2.47px)}
+22.7692%{transform:translate(-0.48px,2.47px)}
+23.3846%{transform:translate(-0.48px,2.47px)}
+24.0%{transform:translate(-0.48px,2.46px)}
+24.6154%{transform:translate(-0.47px,2.46px)}
+25.2308%{transform:translate(-0.47px,2.45px)}
+25.8462%{transform:translate(-0.47px,2.44px)}
+26.4615%{transform:translate(-0.47px,2.43px)}
+27.0769%{transform:translate(-0.47px,2.42px)}
+27.6923%{transform:translate(-0.47px,2.41px)}
+28.3077%{transform:translate(-0.46px,2.40px)}
+28.9231%{transform:translate(-0.46px,2.38px)}
+29.5385%{transform:translate(-0.46px,2.37px)}
+30.1538%{transform:translate(-0.45px,2.35px)}
+30.7692%{transform:translate(-0.45px,2.34px)}
+31.3846%{transform:translate(-0.45px,2.33px)}
+32.0%{transform:translate(-0.45px,2.32px)}
+32.6154%{transform:translate(-0.44px,2.30px)}
+33.2308%{transform:translate(-0.44px,2.29px)}
+33.8462%{transform:translate(-0.44px,2.28px)}
+34.4615%{transform:translate(-0.44px,2.28px)}
+35.0769%{transform:translate(-0.44px,2.27px)}
+35.6923%{transform:translate(-0.44px,2.26px)}
+36.3077%{transform:translate(-0.44px,2.26px)}
+36.9231%{transform:translate(-0.44px,2.26px)}
+37.5385%{transform:translate(-0.44px,2.26px)}
+38.1538%{transform:translate(-0.44px,2.26px)}
+38.7692%{transform:translate(-0.44px,2.26px)}
+39.3846%{transform:translate(-0.44px,2.27px)}
+40.0%{transform:translate(-0.44px,2.27px)}
+40.6154%{transform:translate(-0.44px,2.28px)}
+41.2308%{transform:translate(-0.44px,2.28px)}
+41.8462%{transform:translate(-0.44px,2.29px)}
+42.4615%{transform:translate(-0.44px,2.30px)}
+43.0769%{transform:translate(-0.45px,2.31px)}
+43.6923%{transform:translate(-0.45px,2.32px)}
+44.3077%{transform:translate(-0.45px,2.33px)}
+44.9231%{transform:translate(-0.45px,2.33px)}
+45.5385%{transform:translate(-0.45px,2.34px)}
+46.1538%{transform:translate(-0.45px,2.35px)}
+46.7692%{transform:translate(-0.45px,2.35px)}
+47.3846%{transform:translate(-0.46px,2.36px)}
+48.0%{transform:translate(-0.46px,2.36px)}
+48.6154%{transform:translate(-0.46px,2.37px)}
+49.2308%{transform:translate(-0.46px,2.37px)}
+49.8462%{transform:translate(-0.46px,2.37px)}
+50.4615%{transform:translate(-0.46px,2.36px)}
+51.0769%{transform:translate(-0.46px,2.36px)}
+51.6923%{transform:translate(-0.46px,2.36px)}
+52.3077%{transform:translate(-0.45px,2.35px)}
+52.9231%{transform:translate(-0.45px,2.35px)}
+53.5385%{transform:translate(-0.45px,2.34px)}
+54.1538%{transform:translate(-0.45px,2.33px)}
+54.7692%{transform:translate(-0.45px,2.32px)}
+55.3846%{transform:translate(-0.45px,2.31px)}
+56.0%{transform:translate(-0.44px,2.30px)}
+56.6154%{transform:translate(-0.44px,2.29px)}
+57.2308%{transform:translate(-0.44px,2.28px)}
+57.8462%{transform:translate(-0.44px,2.27px)}
+58.4615%{transform:translate(-0.44px,2.27px)}
+59.0769%{transform:translate(-0.44px,2.26px)}
+59.6923%{transform:translate(-0.43px,2.25px)}
+60.3077%{transform:translate(-0.43px,2.25px)}
+60.9231%{transform:translate(-0.43px,2.24px)}
+61.5385%{transform:translate(-0.43px,2.24px)}
+62.1538%{transform:translate(-0.43px,2.24px)}
+62.7692%{transform:translate(-0.43px,2.24px)}
+63.3846%{transform:translate(-0.43px,2.24px)}
+64.0%{transform:translate(-0.43px,2.25px)}
+64.6154%{transform:translate(-0.43px,2.25px)}
+65.2308%{transform:translate(-0.44px,2.26px)}
+65.8462%{transform:translate(-0.44px,2.27px)}
+66.4615%{transform:translate(-0.44px,2.28px)}
+67.0769%{transform:translate(-0.44px,2.29px)}
+67.6923%{transform:translate(-0.45px,2.30px)}
+68.3077%{transform:translate(-0.45px,2.32px)}
+68.9231%{transform:translate(-0.45px,2.33px)}
+69.5385%{transform:translate(-0.45px,2.35px)}
+70.1538%{transform:translate(-0.46px,2.36px)}
+70.7692%{transform:translate(-0.46px,2.38px)}
+71.3846%{transform:translate(-0.46px,2.39px)}
+72.0%{transform:translate(-0.47px,2.41px)}
+72.6154%{transform:translate(-0.47px,2.42px)}
+73.2308%{transform:translate(-0.47px,2.44px)}
+73.8462%{transform:translate(-0.47px,2.45px)}
+74.4615%{transform:translate(-0.47px,2.46px)}
+75.0769%{transform:translate(-0.48px,2.47px)}
+75.6923%{transform:translate(-0.48px,2.47px)}
+76.3077%{transform:translate(-0.48px,2.48px)}
+76.9231%{transform:translate(-0.48px,2.48px)}
+77.5385%{transform:translate(-0.48px,2.48px)}
+78.1538%{transform:translate(-0.47px,2.44px)}
+78.7692%{transform:translate(-0.42px,2.17px)}
+79.3846%{transform:translate(-0.33px,1.73px)}
+80.0%{transform:translate(-0.23px,1.20px)}
+80.6154%{transform:translate(-0.13px,0.68px)}
+81.2308%{transform:translate(-0.05px,0.25px)}
+81.8462%{transform:translate(-0.00px,0.02px)}
+82.4615%{transform:translate(-0.00px,0.00px)}
+83.0769%{transform:translate(-0.00px,0.00px)}
+83.6923%{transform:translate(-0.00px,0.00px)}
+84.3077%{transform:translate(-0.00px,0.00px)}
+84.9231%{transform:translate(-0.00px,0.00px)}
+85.5385%{transform:translate(-0.00px,0.00px)}
+86.1538%{transform:translate(-0.00px,0.00px)}
+86.7692%{transform:translate(-0.00px,0.00px)}
+87.3846%{transform:translate(-0.00px,0.00px)}
+88.0%{transform:translate(-0.00px,0.00px)}
+88.6154%{transform:translate(-0.00px,0.00px)}
+89.2308%{transform:translate(-0.00px,0.00px)}
+89.8462%{transform:translate(-0.00px,0.00px)}
+90.4615%{transform:translate(-0.00px,0.00px)}
+91.0769%{transform:translate(-0.00px,0.00px)}
+91.6923%{transform:translate(-0.00px,0.00px)}
+92.3077%{transform:translate(-0.00px,0.00px)}
+92.9231%{transform:translate(-0.00px,0.00px)}
+93.5385%{transform:translate(-0.00px,0.00px)}
+94.1538%{transform:translate(-0.00px,0.00px)}
+94.7692%{transform:translate(-0.00px,0.00px)}
+95.3846%{transform:translate(-0.00px,0.00px)}
+96.0%{transform:translate(-0.00px,0.00px)}
+96.6154%{transform:translate(-0.00px,0.00px)}
+97.2308%{transform:translate(-0.00px,0.00px)}
+97.8462%{transform:translate(-0.00px,0.00px)}
+98.4615%{transform:translate(-0.00px,0.00px)}
+99.0769%{transform:translate(-0.00px,0.00px)}
+99.6923%{transform:translate(-0.00px,0.00px)}
+100.0%{transform:translate(-0.00px,0.00px)}
+}
+.herorow{display:grid;grid-template-columns:398px minmax(0,1fr);column-gap:72px;align-items:center}
+.heroname{font-size:min(170px,calc((100vw - 554px) / 4.5033))}
+@media (max-width:1040px){.herorow{grid-template-columns:minmax(0,1fr);row-gap:40px}.heroname{font-size:clamp(42px,10.7vw,157px)}}
+@media (prefers-reduced-motion:reduce){
+.gkhead,.gkeyes,.gkhand,.reveal,.scat,.zoom,.marq,.drawer,.scrim{animation:none}
+
+.fr .ph,.dark,.ico,.navpill a,.navpill button,.navpill a,.lnk{transition:none}
+}
+
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scroll-padding-top:96px}
