@@ -561,12 +561,21 @@ footer#contact{padding-bottom:118px!important}
 
    The cap is written as the space genuinely left over rather than as a
    percentage, because a percentage has to be guessed per device and gets it
-   wrong on the next one. 360px is the furniture above and below the figure:
-   76 header lead-in, 32 row gap, 106 down to the name's baseline, 82 for the
-   pill and its offset, and ~64 of clear air under the name. Whatever remains
-   is the figure's, so it only shrinks when there is genuinely no room.
+   wrong on the next one. 372px is the furniture above and below the figure:
+   76 header lead-in, 24 to drop the figure clear of the top scrim, 32 row
+   gap, 106 down to the name's baseline, 82 for the pill and its offset, and
+   ~52 of clear air under the name. Whatever remains is the figure's, so it
+   only shrinks when there is genuinely no room.
+
+   The 24 is measured, not taste. .topscrim is fixed, 92px tall, solid to 72%
+   and fading to nothing at 92. The artwork carries 27px of empty rows above
+   the hair, so at a 76px lead-in the hair landed at 83px -- inside the fade.
+   Dropping the box 24px puts the hair at ~107 and clear of it. Only 12 of
+   that comes back off the cap, so the name below settles about 12px lower
+   too, which is what was asked for. Done here rather than in the header's
+   padding, which stays where it is.
    svh, not vh, so the browser's own chrome is counted from the start. */
-.gkchar{width:min(78vw,calc((100svh - 360px) * .6667))!important;height:min(117vw,calc(100svh - 360px))!important;margin-left:auto!important;margin-right:auto!important}
+.gkchar{width:min(78vw,calc((100svh - 372px) * .6667))!important;height:min(117vw,calc(100svh - 372px))!important;margin-top:24px!important;margin-left:auto!important;margin-right:auto!important}
 }
 
 /* The nav pill is fixed 26px off the bottom, so on a phone nothing may land
