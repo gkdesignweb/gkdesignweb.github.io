@@ -144,20 +144,12 @@
   (function () {
     var box = document.querySelector('.gkchar');
     var vid = box && box.querySelector('.gkvid');
-    if (!vid || !vid.dataset.src) return;
+    if (!vid || !vid.querySelector('source')) return;
 
     var mq = window.matchMedia;
     if (mq && mq('(prefers-reduced-motion: reduce)').matches) return;
     var conn = navigator.connection || navigator.webkitConnection;
     if (conn && conn.saveData) return;
-
-    /* WebKit decodes VP9 but discards its alpha, so the clip is unusable there.
-       The canvas check below would catch that, but only after the whole 2.6 MB
-       had already been pulled down and thrown away -- which on a phone is
-       somebody's mobile data spent on nothing. Every browser on iOS is WebKit
-       underneath, and all of them report Apple as the vendor, so this skips the
-       download outright rather than discovering the problem afterwards. */
-    if (navigator.vendor === 'Apple Computer, Inc.') return;
 
     function alphaSurvives() {
       try {
@@ -175,13 +167,20 @@
 
     function start() {
       vid.addEventListener('loadeddata', function () {
-        if (!alphaSurvives()) return;   /* leave the layered figure in place */
+        /* The HEVC file is only ever chosen by a decoder that composites its
+           alpha, so probing it would risk rejecting a clip that is perfectly
+           fine. The canvas check is for the WebM path, where a browser may
+           play the video and quietly drop its transparency. */
+        var isHevc = /\.mov($|\?)/.test(vid.currentSrc || '');
+        if (!isHevc && !alphaSurvives()) return;
         var p = vid.play();
         if (p && p.then) p.then(function () { box.classList.add('vid-on'); }, function () {});
         else box.classList.add('vid-on');
       }, { once: true });
+      var srcs = vid.querySelectorAll('source'), i;
+      for (i = 0; i < srcs.length; i++) srcs[i].src = srcs[i].dataset.src;
       vid.preload = 'auto';
-      vid.src = vid.dataset.src;
+      vid.load();
     }
 
     if (document.readyState === 'complete') setTimeout(start, 700);
