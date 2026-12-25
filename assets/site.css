@@ -563,5 +563,13 @@ footer#contact{padding-bottom:118px!important}
 .herotext .heroname{margin-bottom:22px}
 }
 
+/* The hero loop. It sits over the layered figure rather than replacing it, so
+   a browser that will not show it -- WebKit drops the alpha channel in WebM --
+   is left with the figure that was always there, not a black box. Revealed by
+   script only once a frame has been drawn and its transparency checked. */
+.gkvid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1);z-index:4;pointer-events:none}
+.gkchar.vid-on .gkvid{opacity:1}
+.gkchar.vid-on>img,.gkchar.vid-on .gkhead{opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1)}
+
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html{scroll-padding-top:96px}

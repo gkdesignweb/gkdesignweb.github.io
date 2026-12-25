@@ -132,4 +132,51 @@
       step(dx < 0 ? 1 : -1);
     }, { passive: true });
   })();
+  /* ---- hero loop ------------------------------------------------------
+     The clip is 2.6 MB against the 311 KB the still figure costs, so it is
+     never on the critical path: it is fetched after load, and only then.
+     Two gates before it is shown at all:
+       - Save-Data, or reduced motion, means we leave the still figure alone.
+       - WebKit plays VP9 but drops its alpha, which would paint a black
+         rectangle where the figure should be. There is no query for that,
+         so we draw one frame to a canvas and read a corner pixel: if it
+         came back opaque, the alpha was dropped and we keep the stills. */
+  (function () {
+    var box = document.querySelector('.gkchar');
+    var vid = box && box.querySelector('.gkvid');
+    if (!vid || !vid.dataset.src) return;
+
+    var mq = window.matchMedia;
+    if (mq && mq('(prefers-reduced-motion: reduce)').matches) return;
+    var conn = navigator.connection || navigator.webkitConnection;
+    if (conn && conn.saveData) return;
+
+    function alphaSurvives() {
+      try {
+        var c = document.createElement('canvas');
+        c.width = c.height = 24;
+        var x = c.getContext('2d');
+        x.clearRect(0, 0, 24, 24);
+        x.drawImage(vid, 0, 0, 24, 24);
+        /* the top-left corner is empty in every frame of the source */
+        return x.getImageData(1, 1, 1, 1).data[3] < 200;
+      } catch (e) {
+        return false;                   /* tainted or unreadable: do not risk it */
+      }
+    }
+
+    function start() {
+      vid.addEventListener('loadeddata', function () {
+        if (!alphaSurvives()) return;   /* leave the layered figure in place */
+        var p = vid.play();
+        if (p && p.then) p.then(function () { box.classList.add('vid-on'); }, function () {});
+        else box.classList.add('vid-on');
+      }, { once: true });
+      vid.preload = 'auto';
+      vid.src = vid.dataset.src;
+    }
+
+    if (document.readyState === 'complete') setTimeout(start, 700);
+    else window.addEventListener('load', function () { setTimeout(start, 700); });
+  })();
 })();
