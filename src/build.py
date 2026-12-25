@@ -59,9 +59,6 @@ BLOB = {
     # flattened onto #F4F3F0 and shipped as JPEG, 831 KB -> 161 KB. The head,
     # eyes and hand stay PNG; they overlay this and animate.
     'f72236d600ab7733132733a42dd014e0': 'figure-body.jpg',
-    'a8b093bd7479390565bfd4c16e087aab': 'figure-head.png',
-    '74d5a0d562d11dffb1892df868302cea': 'figure-eyes.png',
-    'e0548ceecb11f9fbfb6903f7912ea8a9': 'figure-hand.png',
     'ebdd949be8985ccd2fa2b50df41fb3df': 'xp-1-studio.jpg',
     '408a062cd984d190c7fcd20447527a2e': 'xp-2-enterprise.jpg',
     '7e5d6ed91a58c2b4ac005a18692dd9ed': 'xp-3-product.jpg',
