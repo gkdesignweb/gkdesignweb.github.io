@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gerrard Kok — Portfolio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F3F0;color:#141414;font-family:"Inter",system-ui,sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
+a{color:#141414;text-decoration:none}
+h1,h2,h3,p{margin:0}
+.ar{font-family:"Archivo","Inter",system-ui,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.86}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.meta{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B6861}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px;position:relative}
+.ph{display:block;width:100%;height:100%;object-fit:cover}
+.fr{overflow:hidden;border-radius:18px;background:#E6E4DF}
+.fr .ph{transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.proj:hover .fr .ph{transform:scale(1.04)}
+.pill{display:inline-flex;align-items:center;gap:9px;border-radius:999px;min-height:44px;padding:11px 22px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.dark{background:#141414;color:#F4F3F0;transition:background .5s cubic-bezier(.22,1,.36,1)}
+.dark:hover{background:#2F4DD0}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:#141414;color:#F4F3F0;transition:background .5s cubic-bezier(.22,1,.36,1)}
+.ico:hover{background:#2F4DD0}
+.topscrim{position:fixed;top:0;left:0;right:0;height:92px;z-index:59;pointer-events:none;background:linear-gradient(180deg,#F4F3F0 0%,#F4F3F0 72%,rgba(244,243,240,.8) 84%,rgba(244,243,240,0) 100%)}
+.navpill{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:2px;padding:6px;border-radius:999px;background:rgba(58,56,50,.5);border:1px solid rgba(244,243,240,.16);backdrop-filter:blur(12px) brightness(.55)}
+.navpill a,.navpill button{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-size:11px;letter-spacing:.1em;color:#F4F3F0;font-weight:500;transition:background .45s cubic-bezier(.22,1,.36,1)}
+.navpill a:hover,.navpill button:hover{background:rgba(244,243,240,.18)}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:30px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:500;font-family:"JetBrains Mono",ui-monospace,monospace}
+.scat{position:absolute;display:inline-flex;align-items:center;border-radius:999px;padding:13px 28px;font-family:"Archivo",sans-serif;font-weight:600;font-size:clamp(15px,1.5vw,22px);letter-spacing:-.01em;white-space:nowrap;z-index:4}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;text-align:left}
+.t th,.t td{padding:20px 16px 20px 0;vertical-align:top;border-top:1px solid rgba(20,20,20,.14)}
+.t thead th{border-top:0;border-bottom:1px solid rgba(20,20,20,.3);padding-bottom:12px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 40px 18px;-webkit-overflow-scrolling:touch}
+.rail div.fr{flex:none;width:400px;scroll-snap-align:center}
+.lnk{border-bottom:1px solid rgba(20,20,20,.26);transition:border-color .45s cubic-bezier(.22,1,.36,1)}
+.lnk:hover{border-color:#2F4DD0;color:#2F4DD0}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes drift{from{opacity:0;transform:translateY(46px) rotate(0deg)}}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes zoomout{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes slidein{from{transform:translateX(100%)}}
+@keyframes fadein{from{opacity:0}}
+.drawer{animation:slidein .62s cubic-bezier(.22,1,.36,1) both}
+.scrim{animation:fadein .4s ease both}
+@supports (animation-timeline:view()){
+.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 2% entry 42%}
+.scat{animation:drift linear both;animation-timeline:view();animation-range:entry 0% entry 56%}
+.zoom{animation:zoomout linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+}
+@supports (animation-timeline:scroll()){.marq{animation:marq linear both;animation-timeline:scroll(root block)}}
+@media (max-width:900px){
+.wrap{padding:0 22px}
+.disc,.two,.heroPad{flex-direction:column!important;display:block!important}
+.dLeft,.dRight{width:100%!important}
+.dLeft{margin-bottom:32px}
+.two>div{width:100%!important}
+.two>div:first-child{margin-bottom:32px}
+.gridlines{display:none}
+.drawerPad{padding:40px 22px 72px!important}
+.drawerHead{padding:12px 20px!important}
+.rail div.fr{width:260px}
+}
+.gkhand{position:absolute;inset:0;transform-origin:58.85% 41.49%;animation:gkTap 13.0s linear infinite;will-change:transform}
+@keyframes gkTap{
+0.0%{transform:rotate(0.000deg) translateY(-0.00px)}
+0.7846%{transform:rotate(0.338deg) translateY(-0.06px)}
+1.3077%{transform:rotate(-0.450deg) translateY(0.08px)}
+2.0923%{transform:rotate(2.780deg) translateY(-0.50px)}
+2.6154%{transform:rotate(-0.649deg) translateY(0.12px)}
+3.4%{transform:rotate(2.188deg) translateY(-0.39px)}
+3.9231%{transform:rotate(-0.961deg) translateY(0.17px)}
+4.7077%{transform:rotate(3.045deg) translateY(-0.55px)}
+5.2308%{transform:rotate(-0.862deg) translateY(0.16px)}
+6.0154%{transform:rotate(2.729deg) translateY(-0.49px)}
+6.5385%{transform:rotate(-0.905deg) translateY(0.16px)}
+7.3231%{transform:rotate(2.865deg) translateY(-0.52px)}
+7.8462%{transform:rotate(-0.998deg) translateY(0.18px)}
+8.6308%{transform:rotate(3.161deg) translateY(-0.57px)}
+9.1538%{transform:rotate(-0.749deg) translateY(0.13px)}
+9.9385%{transform:rotate(2.373deg) translateY(-0.43px)}
+10.4615%{transform:rotate(-0.838deg) translateY(0.15px)}
+11.2462%{transform:rotate(2.653deg) translateY(-0.48px)}
+11.7692%{transform:rotate(-0.951deg) translateY(0.17px)}
+12.5538%{transform:rotate(3.013deg) translateY(-0.54px)}
+13.0769%{transform:rotate(-1.185deg) translateY(0.21px)}
+13.8615%{transform:rotate(3.751deg) translateY(-0.68px)}
+14.3846%{transform:rotate(-1.103deg) translateY(0.20px)}
+15.1692%{transform:rotate(3.494deg) translateY(-0.63px)}
+15.6923%{transform:rotate(-0.757deg) translateY(0.14px)}
+16.4769%{transform:rotate(2.396deg) translateY(-0.43px)}
+17.0%{transform:rotate(-1.197deg) translateY(0.22px)}
+17.7846%{transform:rotate(3.792deg) translateY(-0.68px)}
+18.3077%{transform:rotate(-1.101deg) translateY(0.20px)}
+19.0923%{transform:rotate(3.485deg) translateY(-0.63px)}
+19.6154%{transform:rotate(-0.899deg) translateY(0.16px)}
+20.4%{transform:rotate(2.846deg) translateY(-0.51px)}
+20.9231%{transform:rotate(-1.161deg) translateY(0.21px)}
+21.7077%{transform:rotate(3.675deg) translateY(-0.66px)}
+22.2308%{transform:rotate(-0.894deg) translateY(0.16px)}
+23.0154%{transform:rotate(2.832deg) translateY(-0.51px)}
+23.5385%{transform:rotate(-1.008deg) translateY(0.18px)}
+24.3231%{transform:rotate(3.192deg) translateY(-0.57px)}
+24.8462%{transform:rotate(-0.834deg) translateY(0.15px)}
+25.6308%{transform:rotate(2.642deg) translateY(-0.48px)}
+26.1538%{transform:rotate(-1.071deg) translateY(0.19px)}
+26.9385%{transform:rotate(3.390deg) translateY(-0.61px)}
+27.4615%{transform:rotate(-0.960deg) translateY(0.17px)}
+28.2462%{transform:rotate(3.041deg) translateY(-0.55px)}
+28.7692%{transform:rotate(-1.017deg) translateY(0.18px)}
+29.5538%{transform:rotate(3.220deg) translateY(-0.58px)}
+30.0769%{transform:rotate(-0.886deg) translateY(0.16px)}
+30.8615%{transform:rotate(2.807deg) translateY(-0.51px)}
+31.3846%{transform:rotate(-0.733deg) translateY(0.13px)}
+32.1692%{transform:rotate(2.322deg) translateY(-0.42px)}
+32.6923%{transform:rotate(-0.838deg) translateY(0.15px)}
+33.4769%{transform:rotate(2.655deg) translateY(-0.48px)}
+34.0%{transform:rotate(-0.927deg) translateY(0.17px)}
+34.7846%{transform:rotate(2.937deg) translateY(-0.53px)}
+35.3077%{transform:rotate(-0.660deg) translateY(0.12px)}
+36.0923%{transform:rotate(2.091deg) translateY(-0.38px)}
+36.6154%{transform:rotate(-0.747deg) translateY(0.13px)}
+37.4%{transform:rotate(2.367deg) translateY(-0.43px)}
+37.9231%{transform:rotate(-0.887deg) translateY(0.16px)}
+38.7077%{transform:rotate(2.809deg) translateY(-0.51px)}
+39.2308%{transform:rotate(-1.192deg) translateY(0.21px)}
+40.0154%{transform:rotate(3.774deg) translateY(-0.68px)}
+40.5385%{transform:rotate(-1.051deg) translateY(0.19px)}
+41.3231%{transform:rotate(3.327deg) translateY(-0.60px)}
+41.8462%{transform:rotate(-0.814deg) translateY(0.15px)}
+42.6308%{transform:rotate(2.579deg) translateY(-0.46px)}
+43.1538%{transform:rotate(-0.886deg) translateY(0.16px)}
+43.9385%{transform:rotate(2.805deg) translateY(-0.50px)}
+44.4615%{transform:rotate(-0.768deg) translateY(0.14px)}
+45.2462%{transform:rotate(2.433deg) translateY(-0.44px)}
+45.7692%{transform:rotate(-0.971deg) translateY(0.17px)}
+46.5538%{transform:rotate(3.075deg) translateY(-0.55px)}
+47.0769%{transform:rotate(-1.190deg) translateY(0.21px)}
+47.8615%{transform:rotate(3.768deg) translateY(-0.68px)}
+48.3846%{transform:rotate(-1.157deg) translateY(0.21px)}
+49.1692%{transform:rotate(3.664deg) translateY(-0.66px)}
+49.6923%{transform:rotate(-0.914deg) translateY(0.16px)}
+50.4769%{transform:rotate(2.894deg) translateY(-0.52px)}
+51.0%{transform:rotate(-1.075deg) translateY(0.19px)}
+51.7846%{transform:rotate(3.404deg) translateY(-0.61px)}
+52.3077%{transform:rotate(-0.982deg) translateY(0.18px)}
+53.0923%{transform:rotate(3.110deg) translateY(-0.56px)}
+53.6154%{transform:rotate(-1.165deg) translateY(0.21px)}
+54.4%{transform:rotate(3.688deg) translateY(-0.66px)}
+54.9231%{transform:rotate(-0.905deg) translateY(0.16px)}
+55.7077%{transform:rotate(2.865deg) translateY(-0.52px)}
+56.2308%{transform:rotate(-0.776deg) translateY(0.14px)}
+57.0154%{transform:rotate(2.458deg) translateY(-0.44px)}
+57.5385%{transform:rotate(-1.035deg) translateY(0.19px)}
+58.3231%{transform:rotate(3.278deg) translateY(-0.59px)}
+58.8462%{transform:rotate(-1.090deg) translateY(0.20px)}
+59.6308%{transform:rotate(3.451deg) translateY(-0.62px)}
+60.1538%{transform:rotate(-0.813deg) translateY(0.15px)}
+60.9385%{transform:rotate(2.574deg) translateY(-0.46px)}
+61.4615%{transform:rotate(-0.938deg) translateY(0.17px)}
+62.2462%{transform:rotate(2.969deg) translateY(-0.53px)}
+62.7692%{transform:rotate(-0.737deg) translateY(0.13px)}
+63.5538%{transform:rotate(2.334deg) translateY(-0.42px)}
+64.0769%{transform:rotate(-0.722deg) translateY(0.13px)}
+64.8615%{transform:rotate(2.286deg) translateY(-0.41px)}
+65.3846%{transform:rotate(-0.823deg) translateY(0.15px)}
+66.1692%{transform:rotate(2.607deg) translateY(-0.47px)}
+66.6923%{transform:rotate(-0.723deg) translateY(0.13px)}
+67.4769%{transform:rotate(2.288deg) translateY(-0.41px)}
+68.0%{transform:rotate(-1.098deg) translateY(0.20px)}
+68.7846%{transform:rotate(3.479deg) translateY(-0.63px)}
+69.3077%{transform:rotate(-0.959deg) translateY(0.17px)}
+70.0923%{transform:rotate(3.037deg) translateY(-0.55px)}
+70.6154%{transform:rotate(-0.879deg) translateY(0.16px)}
+71.4%{transform:rotate(2.782deg) translateY(-0.50px)}
+71.9231%{transform:rotate(-1.131deg) translateY(0.20px)}
+72.7077%{transform:rotate(3.583deg) translateY(-0.64px)}
+73.2308%{transform:rotate(-0.916deg) translateY(0.16px)}
+74.0154%{transform:rotate(2.902deg) translateY(-0.52px)}
+74.5385%{transform:rotate(-0.781deg) translateY(0.14px)}
+75.3231%{transform:rotate(2.475deg) translateY(-0.45px)}
+75.8462%{transform:rotate(-0.827deg) translateY(0.15px)}
+76.6308%{transform:rotate(2.619deg) translateY(-0.47px)}
+77.1538%{transform:rotate(-0.748deg) translateY(0.13px)}
+77.9385%{transform:rotate(2.042deg) translateY(-0.37px)}
+78.4615%{transform:rotate(-0.526deg) translateY(0.09px)}
+79.2462%{transform:rotate(1.015deg) translateY(-0.18px)}
+79.7692%{transform:rotate(-0.177deg) translateY(0.03px)}
+80.5538%{transform:rotate(0.122deg) translateY(-0.02px)}
+81.0769%{transform:rotate(-0.001deg) translateY(0.00px)}
+81.1538%{transform:rotate(0.000deg) translateY(-0.00px)}
+81.8615%{transform:rotate(0.000deg) translateY(-0.00px)}
+100.0%{transform:rotate(0.000deg) translateY(-0.00px)}
+}
+.gkhead{position:absolute;inset:0;transform-origin:55.99% 21.27%;animation:gkHead 13.0s linear infinite;will-change:transform;backface-visibility:hidden}
+@keyframes gkHead{
+0.0%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+0.6154%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+1.2308%{transform:translate(-0.07px,0.18px) scale(0.9983) rotate(-0.093deg) perspective(820px) rotateX(-0.704deg)}
+1.8462%{transform:translate(-0.54px,1.39px) scale(0.9870) rotate(-0.713deg) perspective(820px) rotateX(-5.390deg)}
+2.4615%{transform:translate(-1.25px,3.22px) scale(0.9700) rotate(-1.640deg) perspective(820px) rotateX(-12.397deg)}
+3.0769%{transform:translate(-1.96px,5.04px) scale(0.9530) rotate(-2.555deg) perspective(820px) rotateX(-19.326deg)}
+3.6923%{transform:translate(-2.43px,6.23px) scale(0.9417) rotate(-3.150deg) perspective(820px) rotateX(-23.836deg)}
+4.3077%{transform:translate(-2.50px,6.38px) scale(0.9400) rotate(-3.226deg) perspective(820px) rotateX(-24.415deg)}
+4.9231%{transform:translate(-2.50px,6.35px) scale(0.9400) rotate(-3.215deg) perspective(820px) rotateX(-24.329deg)}
+5.5385%{transform:translate(-2.50px,6.32px) scale(0.9400) rotate(-3.206deg) perspective(820px) rotateX(-24.266deg)}
+6.1538%{transform:translate(-2.50px,6.28px) scale(0.9400) rotate(-3.202deg) perspective(820px) rotateX(-24.227deg)}
+6.7692%{transform:translate(-2.50px,6.24px) scale(0.9400) rotate(-3.200deg) perspective(820px) rotateX(-24.213deg)}
+7.3846%{transform:translate(-2.50px,6.19px) scale(0.9400) rotate(-3.202deg) perspective(820px) rotateX(-24.224deg)}
+8.0%{transform:translate(-2.50px,6.14px) scale(0.9400) rotate(-3.207deg) perspective(820px) rotateX(-24.260deg)}
+8.6154%{transform:translate(-2.50px,6.09px) scale(0.9400) rotate(-3.216deg) perspective(820px) rotateX(-24.321deg)}
+9.2308%{transform:translate(-2.50px,6.04px) scale(0.9400) rotate(-3.228deg) perspective(820px) rotateX(-24.406deg)}
+9.8462%{transform:translate(-2.50px,5.99px) scale(0.9400) rotate(-3.243deg) perspective(820px) rotateX(-24.513deg)}
+10.4615%{transform:translate(-2.50px,5.93px) scale(0.9400) rotate(-3.261deg) perspective(820px) rotateX(-24.641deg)}
+11.0769%{transform:translate(-2.50px,5.88px) scale(0.9400) rotate(-3.281deg) perspective(820px) rotateX(-24.788deg)}
+11.6923%{transform:translate(-2.50px,5.83px) scale(0.9400) rotate(-3.305deg) perspective(820px) rotateX(-24.952deg)}
+12.3077%{transform:translate(-2.50px,5.79px) scale(0.9400) rotate(-3.330deg) perspective(820px) rotateX(-25.130deg)}
+12.9231%{transform:translate(-2.50px,5.74px) scale(0.9400) rotate(-3.357deg) perspective(820px) rotateX(-25.319deg)}
+13.5385%{transform:translate(-2.50px,5.70px) scale(0.9400) rotate(-3.386deg) perspective(820px) rotateX(-25.517deg)}
+14.1538%{transform:translate(-2.50px,5.66px) scale(0.9400) rotate(-3.417deg) perspective(820px) rotateX(-25.720deg)}
+14.7692%{transform:translate(-2.50px,5.63px) scale(0.9400) rotate(-3.448deg) perspective(820px) rotateX(-25.926deg)}
+15.3846%{transform:translate(-2.50px,5.60px) scale(0.9400) rotate(-3.480deg) perspective(820px) rotateX(-26.130deg)}
+16.0%{transform:translate(-2.50px,5.58px) scale(0.9400) rotate(-3.512deg) perspective(820px) rotateX(-26.330deg)}
+16.6154%{transform:translate(-2.50px,5.56px) scale(0.9400) rotate(-3.544deg) perspective(820px) rotateX(-26.524deg)}
+17.2308%{transform:translate(-2.50px,5.55px) scale(0.9400) rotate(-3.575deg) perspective(820px) rotateX(-26.707deg)}
+17.8462%{transform:translate(-2.50px,5.55px) scale(0.9400) rotate(-3.606deg) perspective(820px) rotateX(-26.878deg)}
+18.4615%{transform:translate(-2.50px,5.55px) scale(0.9400) rotate(-3.635deg) perspective(820px) rotateX(-27.033deg)}
+19.0769%{transform:translate(-2.50px,5.56px) scale(0.9400) rotate(-3.663deg) perspective(820px) rotateX(-27.171deg)}
+19.6923%{transform:translate(-2.50px,5.57px) scale(0.9400) rotate(-3.689deg) perspective(820px) rotateX(-27.290deg)}
+20.3077%{transform:translate(-2.50px,5.59px) scale(0.9400) rotate(-3.713deg) perspective(820px) rotateX(-27.388deg)}
+20.9231%{transform:translate(-2.50px,5.62px) scale(0.9400) rotate(-3.734deg) perspective(820px) rotateX(-27.464deg)}
+21.5385%{transform:translate(-2.50px,5.65px) scale(0.9400) rotate(-3.753deg) perspective(820px) rotateX(-27.517deg)}
+22.1538%{transform:translate(-2.50px,5.69px) scale(0.9400) rotate(-3.769deg) perspective(820px) rotateX(-27.547deg)}
+22.7692%{transform:translate(-2.50px,5.72px) scale(0.9400) rotate(-3.781deg) perspective(820px) rotateX(-27.553deg)}
+23.3846%{transform:translate(-2.50px,5.77px) scale(0.9400) rotate(-3.791deg) perspective(820px) rotateX(-27.537deg)}
+24.0%{transform:translate(-2.50px,5.81px) scale(0.9400) rotate(-3.797deg) perspective(820px) rotateX(-27.498deg)}
+24.6154%{transform:translate(-2.50px,5.86px) scale(0.9400) rotate(-3.800deg) perspective(820px) rotateX(-27.439deg)}
+25.2308%{transform:translate(-2.50px,5.91px) scale(0.9400) rotate(-3.799deg) perspective(820px) rotateX(-27.359deg)}
+25.8462%{transform:translate(-2.50px,5.97px) scale(0.9400) rotate(-3.795deg) perspective(820px) rotateX(-27.262deg)}
+26.4615%{transform:translate(-2.50px,6.02px) scale(0.9400) rotate(-3.788deg) perspective(820px) rotateX(-27.148deg)}
+27.0769%{transform:translate(-2.50px,6.07px) scale(0.9400) rotate(-3.777deg) perspective(820px) rotateX(-27.022deg)}
+27.6923%{transform:translate(-2.50px,6.12px) scale(0.9400) rotate(-3.763deg) perspective(820px) rotateX(-26.884deg)}
+28.3077%{transform:translate(-2.50px,6.17px) scale(0.9400) rotate(-3.746deg) perspective(820px) rotateX(-26.737deg)}
+28.9231%{transform:translate(-2.50px,6.22px) scale(0.9400) rotate(-3.727deg) perspective(820px) rotateX(-26.585deg)}
+29.5385%{transform:translate(-2.50px,6.26px) scale(0.9400) rotate(-3.704deg) perspective(820px) rotateX(-26.430deg)}
+30.1538%{transform:translate(-2.50px,6.31px) scale(0.9400) rotate(-3.680deg) perspective(820px) rotateX(-26.275deg)}
+30.7692%{transform:translate(-2.50px,6.34px) scale(0.9400) rotate(-3.653deg) perspective(820px) rotateX(-26.122deg)}
+31.3846%{transform:translate(-2.50px,6.37px) scale(0.9400) rotate(-3.625deg) perspective(820px) rotateX(-25.974deg)}
+32.0%{transform:translate(-2.50px,6.40px) scale(0.9400) rotate(-3.595deg) perspective(820px) rotateX(-25.834deg)}
+32.6154%{transform:translate(-2.50px,6.42px) scale(0.9400) rotate(-3.564deg) perspective(820px) rotateX(-25.703deg)}
+33.2308%{transform:translate(-2.50px,6.44px) scale(0.9400) rotate(-3.532deg) perspective(820px) rotateX(-25.585deg)}
+33.8462%{transform:translate(-2.50px,6.45px) scale(0.9400) rotate(-3.500deg) perspective(820px) rotateX(-25.480deg)}
+34.4615%{transform:translate(-2.50px,6.45px) scale(0.9400) rotate(-3.468deg) perspective(820px) rotateX(-25.391deg)}
+35.0769%{transform:translate(-2.50px,6.45px) scale(0.9400) rotate(-3.437deg) perspective(820px) rotateX(-25.317deg)}
+35.6923%{transform:translate(-2.50px,6.44px) scale(0.9400) rotate(-3.406deg) perspective(820px) rotateX(-25.261deg)}
+36.3077%{transform:translate(-2.50px,6.42px) scale(0.9400) rotate(-3.376deg) perspective(820px) rotateX(-25.223deg)}
+36.9231%{transform:translate(-2.50px,6.40px) scale(0.9400) rotate(-3.347deg) perspective(820px) rotateX(-25.202deg)}
+37.5385%{transform:translate(-2.50px,6.38px) scale(0.9400) rotate(-3.321deg) perspective(820px) rotateX(-25.199deg)}
+38.1538%{transform:translate(-2.50px,6.35px) scale(0.9400) rotate(-3.296deg) perspective(820px) rotateX(-25.213deg)}
+38.7692%{transform:translate(-2.50px,6.31px) scale(0.9400) rotate(-3.274deg) perspective(820px) rotateX(-25.243deg)}
+39.3846%{transform:translate(-2.50px,6.27px) scale(0.9400) rotate(-3.254deg) perspective(820px) rotateX(-25.288deg)}
+40.0%{transform:translate(-2.50px,6.23px) scale(0.9400) rotate(-3.237deg) perspective(820px) rotateX(-25.346deg)}
+40.6154%{transform:translate(-2.50px,6.18px) scale(0.9400) rotate(-3.223deg) perspective(820px) rotateX(-25.416deg)}
+41.2308%{transform:translate(-2.50px,6.13px) scale(0.9400) rotate(-3.212deg) perspective(820px) rotateX(-25.495deg)}
+41.8462%{transform:translate(-2.50px,6.08px) scale(0.9400) rotate(-3.205deg) perspective(820px) rotateX(-25.582deg)}
+42.4615%{transform:translate(-2.50px,6.03px) scale(0.9400) rotate(-3.201deg) perspective(820px) rotateX(-25.674deg)}
+43.0769%{transform:translate(-2.50px,5.97px) scale(0.9400) rotate(-3.200deg) perspective(820px) rotateX(-25.770deg)}
+43.6923%{transform:translate(-2.50px,5.92px) scale(0.9400) rotate(-3.203deg) perspective(820px) rotateX(-25.866deg)}
+44.3077%{transform:translate(-2.50px,5.87px) scale(0.9400) rotate(-3.209deg) perspective(820px) rotateX(-25.960deg)}
+44.9231%{transform:translate(-2.50px,5.82px) scale(0.9400) rotate(-3.219deg) perspective(820px) rotateX(-26.050deg)}
+45.5385%{transform:translate(-2.50px,5.77px) scale(0.9400) rotate(-3.231deg) perspective(820px) rotateX(-26.134deg)}
+46.1538%{transform:translate(-2.50px,5.73px) scale(0.9400) rotate(-3.247deg) perspective(820px) rotateX(-26.210deg)}
+46.7692%{transform:translate(-2.50px,5.69px) scale(0.9400) rotate(-3.266deg) perspective(820px) rotateX(-26.276deg)}
+47.3846%{transform:translate(-2.50px,5.65px) scale(0.9400) rotate(-3.287deg) perspective(820px) rotateX(-26.330deg)}
+48.0%{transform:translate(-2.50px,5.62px) scale(0.9400) rotate(-3.311deg) perspective(820px) rotateX(-26.371deg)}
+48.6154%{transform:translate(-2.50px,5.60px) scale(0.9400) rotate(-3.337deg) perspective(820px) rotateX(-26.398deg)}
+49.2308%{transform:translate(-2.50px,5.58px) scale(0.9400) rotate(-3.364deg) perspective(820px) rotateX(-26.411deg)}
+49.8462%{transform:translate(-2.50px,5.56px) scale(0.9400) rotate(-3.394deg) perspective(820px) rotateX(-26.408deg)}
+50.4615%{transform:translate(-2.50px,5.55px) scale(0.9400) rotate(-3.424deg) perspective(820px) rotateX(-26.390deg)}
+51.0769%{transform:translate(-2.50px,5.55px) scale(0.9400) rotate(-3.456deg) perspective(820px) rotateX(-26.357deg)}
+51.6923%{transform:translate(-2.50px,5.55px) scale(0.9400) rotate(-3.488deg) perspective(820px) rotateX(-26.310deg)}
+52.3077%{transform:translate(-2.50px,5.56px) scale(0.9400) rotate(-3.520deg) perspective(820px) rotateX(-26.249deg)}
+52.9231%{transform:translate(-2.50px,5.58px) scale(0.9400) rotate(-3.552deg) perspective(820px) rotateX(-26.176deg)}
+53.5385%{transform:translate(-2.50px,5.60px) scale(0.9400) rotate(-3.583deg) perspective(820px) rotateX(-26.092deg)}
+54.1538%{transform:translate(-2.50px,5.63px) scale(0.9400) rotate(-3.613deg) perspective(820px) rotateX(-25.999deg)}
+54.7692%{transform:translate(-2.50px,5.66px) scale(0.9400) rotate(-3.642deg) perspective(820px) rotateX(-25.899deg)}
+55.3846%{transform:translate(-2.50px,5.69px) scale(0.9400) rotate(-3.670deg) perspective(820px) rotateX(-25.794deg)}
+56.0%{transform:translate(-2.50px,5.74px) scale(0.9400) rotate(-3.695deg) perspective(820px) rotateX(-25.687deg)}
+56.6154%{transform:translate(-2.50px,5.78px) scale(0.9400) rotate(-3.718deg) perspective(820px) rotateX(-25.579deg)}
+57.2308%{transform:translate(-2.50px,5.83px) scale(0.9400) rotate(-3.739deg) perspective(820px) rotateX(-25.474deg)}
+57.8462%{transform:translate(-2.50px,5.88px) scale(0.9400) rotate(-3.757deg) perspective(820px) rotateX(-25.373deg)}
+58.4615%{transform:translate(-2.50px,5.93px) scale(0.9400) rotate(-3.772deg) perspective(820px) rotateX(-25.279deg)}
+59.0769%{transform:translate(-2.50px,5.98px) scale(0.9400) rotate(-3.784deg) perspective(820px) rotateX(-25.195deg)}
+59.6923%{transform:translate(-2.50px,6.03px) scale(0.9400) rotate(-3.793deg) perspective(820px) rotateX(-25.122deg)}
+60.3077%{transform:translate(-2.50px,6.08px) scale(0.9400) rotate(-3.798deg) perspective(820px) rotateX(-25.062deg)}
+60.9231%{transform:translate(-2.50px,6.14px) scale(0.9400) rotate(-3.800deg) perspective(820px) rotateX(-25.018deg)}
+61.5385%{transform:translate(-2.50px,6.18px) scale(0.9400) rotate(-3.799deg) perspective(820px) rotateX(-24.990deg)}
+62.1538%{transform:translate(-2.50px,6.23px) scale(0.9400) rotate(-3.794deg) perspective(820px) rotateX(-24.980deg)}
+62.7692%{transform:translate(-2.50px,6.27px) scale(0.9400) rotate(-3.785deg) perspective(820px) rotateX(-24.988deg)}
+63.3846%{transform:translate(-2.50px,6.31px) scale(0.9400) rotate(-3.774deg) perspective(820px) rotateX(-25.016deg)}
+64.0%{transform:translate(-2.50px,6.35px) scale(0.9400) rotate(-3.759deg) perspective(820px) rotateX(-25.063deg)}
+64.6154%{transform:translate(-2.50px,6.38px) scale(0.9400) rotate(-3.742deg) perspective(820px) rotateX(-25.130deg)}
+65.2308%{transform:translate(-2.50px,6.41px) scale(0.9400) rotate(-3.721deg) perspective(820px) rotateX(-25.214deg)}
+65.8462%{transform:translate(-2.50px,6.43px) scale(0.9400) rotate(-3.698deg) perspective(820px) rotateX(-25.317deg)}
+66.4615%{transform:translate(-2.50px,6.44px) scale(0.9400) rotate(-3.673deg) perspective(820px) rotateX(-25.435deg)}
+67.0769%{transform:translate(-2.50px,6.45px) scale(0.9400) rotate(-3.646deg) perspective(820px) rotateX(-25.568deg)}
+67.6923%{transform:translate(-2.50px,6.45px) scale(0.9400) rotate(-3.617deg) perspective(820px) rotateX(-25.714deg)}
+68.3077%{transform:translate(-2.50px,6.45px) scale(0.9400) rotate(-3.587deg) perspective(820px) rotateX(-25.871deg)}
+68.9231%{transform:translate(-2.50px,6.44px) scale(0.9400) rotate(-3.556deg) perspective(820px) rotateX(-26.036deg)}
+69.5385%{transform:translate(-2.50px,6.42px) scale(0.9400) rotate(-3.524deg) perspective(820px) rotateX(-26.206deg)}
+70.1538%{transform:translate(-2.50px,6.40px) scale(0.9400) rotate(-3.492deg) perspective(820px) rotateX(-26.379deg)}
+70.7692%{transform:translate(-2.50px,6.37px) scale(0.9400) rotate(-3.460deg) perspective(820px) rotateX(-26.552deg)}
+71.3846%{transform:translate(-2.50px,6.34px) scale(0.9400) rotate(-3.429deg) perspective(820px) rotateX(-26.722deg)}
+72.0%{transform:translate(-2.50px,6.30px) scale(0.9400) rotate(-3.398deg) perspective(820px) rotateX(-26.886deg)}
+72.6154%{transform:translate(-2.50px,6.26px) scale(0.9400) rotate(-3.369deg) perspective(820px) rotateX(-27.042deg)}
+73.2308%{transform:translate(-2.50px,6.21px) scale(0.9400) rotate(-3.341deg) perspective(820px) rotateX(-27.186deg)}
+73.8462%{transform:translate(-2.50px,6.17px) scale(0.9400) rotate(-3.314deg) perspective(820px) rotateX(-27.316deg)}
+74.4615%{transform:translate(-2.50px,6.12px) scale(0.9400) rotate(-3.290deg) perspective(820px) rotateX(-27.429deg)}
+75.0769%{transform:translate(-2.50px,6.07px) scale(0.9400) rotate(-3.269deg) perspective(820px) rotateX(-27.524deg)}
+75.6923%{transform:translate(-2.50px,6.01px) scale(0.9400) rotate(-3.249deg) perspective(820px) rotateX(-27.599deg)}
+76.3077%{transform:translate(-2.50px,5.96px) scale(0.9400) rotate(-3.233deg) perspective(820px) rotateX(-27.651deg)}
+76.9231%{transform:translate(-2.50px,5.91px) scale(0.9400) rotate(-3.220deg) perspective(820px) rotateX(-27.681deg)}
+77.5385%{transform:translate(-2.50px,5.86px) scale(0.9400) rotate(-3.210deg) perspective(820px) rotateX(-27.686deg)}
+78.1538%{transform:translate(-2.46px,5.72px) scale(0.9409) rotate(-3.155deg) perspective(820px) rotateX(-27.250deg)}
+78.7692%{transform:translate(-2.19px,5.06px) scale(0.9473) rotate(-2.810deg) perspective(820px) rotateX(-24.253deg)}
+79.3846%{transform:translate(-1.75px,4.00px) scale(0.9580) rotate(-2.239deg) perspective(820px) rotateX(-19.276deg)}
+80.0%{transform:translate(-1.22px,2.76px) scale(0.9708) rotate(-1.558deg) perspective(820px) rotateX(-13.359deg)}
+80.6154%{transform:translate(-0.69px,1.56px) scale(0.9835) rotate(-0.885deg) perspective(820px) rotateX(-7.538deg)}
+81.2308%{transform:translate(-0.26px,0.58px) scale(0.9938) rotate(-0.335deg) perspective(820px) rotateX(-2.831deg)}
+81.8462%{transform:translate(-0.02px,0.05px) scale(0.9995) rotate(-0.028deg) perspective(820px) rotateX(-0.233deg)}
+82.4615%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+83.0769%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+83.6923%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+84.3077%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+84.9231%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+85.5385%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+86.1538%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+86.7692%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+87.3846%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+88.0%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+88.6154%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+89.2308%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+89.8462%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+90.4615%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+91.0769%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+91.6923%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+92.3077%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+92.9231%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+93.5385%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+94.1538%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+94.7692%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+95.3846%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+96.0%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+96.6154%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+97.2308%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+97.8462%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+98.4615%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+99.0769%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+99.6923%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+100.0%{transform:translate(-0.00px,0.00px) scale(1.0000) rotate(-0.000deg) perspective(820px) rotateX(-0.000deg)}
+}
+.gkeyes{position:absolute;inset:0;animation:gkEyes 13.0s linear infinite;will-change:transform}
+@keyframes gkEyes{
+0.0%{transform:translate(-0.00px,0.00px)}
+0.6154%{transform:translate(-0.00px,0.00px)}
+1.2308%{transform:translate(-0.01px,0.06px)}
+1.8462%{transform:translate(-0.09px,0.48px)}
+2.4615%{transform:translate(-0.21px,1.11px)}
+3.0769%{transform:translate(-0.33px,1.73px)}
+3.6923%{transform:translate(-0.41px,2.14px)}
+4.3077%{transform:translate(-0.42px,2.19px)}
+4.9231%{transform:translate(-0.42px,2.18px)}
+5.5385%{transform:translate(-0.42px,2.17px)}
+6.1538%{transform:translate(-0.42px,2.17px)}
+6.7692%{transform:translate(-0.42px,2.17px)}
+7.3846%{transform:translate(-0.42px,2.17px)}
+8.0%{transform:translate(-0.42px,2.17px)}
+8.6154%{transform:translate(-0.42px,2.18px)}
+9.2308%{transform:translate(-0.42px,2.19px)}
+9.8462%{transform:translate(-0.42px,2.20px)}
+10.4615%{transform:translate(-0.43px,2.21px)}
+11.0769%{transform:translate(-0.43px,2.22px)}
+11.6923%{transform:translate(-0.43px,2.24px)}
+12.3077%{transform:translate(-0.43px,2.25px)}
+12.9231%{transform:translate(-0.44px,2.27px)}
+13.5385%{transform:translate(-0.44px,2.29px)}
+14.1538%{transform:translate(-0.45px,2.30px)}
+14.7692%{transform:translate(-0.45px,2.32px)}
+15.3846%{transform:translate(-0.45px,2.34px)}
+16.0%{transform:translate(-0.46px,2.36px)}
+16.6154%{transform:translate(-0.46px,2.38px)}
+17.2308%{transform:translate(-0.46px,2.39px)}
+17.8462%{transform:translate(-0.47px,2.41px)}
+18.4615%{transform:translate(-0.47px,2.42px)}
+19.0769%{transform:translate(-0.47px,2.43px)}
+19.6923%{transform:translate(-0.47px,2.45px)}
+20.3077%{transform:translate(-0.47px,2.45px)}
+20.9231%{transform:translate(-0.48px,2.46px)}
+21.5385%{transform:translate(-0.48px,2.47px)}
+22.1538%{transform:translate(-0.48px,2.47px)}
+22.7692%{transform:translate(-0.48px,2.47px)}
+23.3846%{transform:translate(-0.48px,2.47px)}
+24.0%{transform:translate(-0.48px,2.46px)}
+24.6154%{transform:translate(-0.47px,2.46px)}
+25.2308%{transform:translate(-0.47px,2.45px)}
+25.8462%{transform:translate(-0.47px,2.44px)}
+26.4615%{transform:translate(-0.47px,2.43px)}
+27.0769%{transform:translate(-0.47px,2.42px)}
+27.6923%{transform:translate(-0.47px,2.41px)}
+28.3077%{transform:translate(-0.46px,2.40px)}
+28.9231%{transform:translate(-0.46px,2.38px)}
+29.5385%{transform:translate(-0.46px,2.37px)}
+30.1538%{transform:translate(-0.45px,2.35px)}
+30.7692%{transform:translate(-0.45px,2.34px)}
+31.3846%{transform:translate(-0.45px,2.33px)}
+32.0%{transform:translate(-0.45px,2.32px)}
+32.6154%{transform:translate(-0.44px,2.30px)}
+33.2308%{transform:translate(-0.44px,2.29px)}
+33.8462%{transform:translate(-0.44px,2.28px)}
+34.4615%{transform:translate(-0.44px,2.28px)}
+35.0769%{transform:translate(-0.44px,2.27px)}
+35.6923%{transform:translate(-0.44px,2.26px)}
+36.3077%{transform:translate(-0.44px,2.26px)}
+36.9231%{transform:translate(-0.44px,2.26px)}
+37.5385%{transform:translate(-0.44px,2.26px)}
+38.1538%{transform:translate(-0.44px,2.26px)}
+38.7692%{transform:translate(-0.44px,2.26px)}
+39.3846%{transform:translate(-0.44px,2.27px)}
+40.0%{transform:translate(-0.44px,2.27px)}
+40.6154%{transform:translate(-0.44px,2.28px)}
+41.2308%{transform:translate(-0.44px,2.28px)}
+41.8462%{transform:translate(-0.44px,2.29px)}
+42.4615%{transform:translate(-0.44px,2.30px)}
+43.0769%{transform:translate(-0.45px,2.31px)}
+43.6923%{transform:translate(-0.45px,2.32px)}
+44.3077%{transform:translate(-0.45px,2.33px)}
+44.9231%{transform:translate(-0.45px,2.33px)}
+45.5385%{transform:translate(-0.45px,2.34px)}
+46.1538%{transform:translate(-0.45px,2.35px)}
+46.7692%{transform:translate(-0.45px,2.35px)}
+47.3846%{transform:translate(-0.46px,2.36px)}
+48.0%{transform:translate(-0.46px,2.36px)}
+48.6154%{transform:translate(-0.46px,2.37px)}
+49.2308%{transform:translate(-0.46px,2.37px)}
+49.8462%{transform:translate(-0.46px,2.37px)}
+50.4615%{transform:translate(-0.46px,2.36px)}
+51.0769%{transform:translate(-0.46px,2.36px)}
+51.6923%{transform:translate(-0.46px,2.36px)}
+52.3077%{transform:translate(-0.45px,2.35px)}
+52.9231%{transform:translate(-0.45px,2.35px)}
+53.5385%{transform:translate(-0.45px,2.34px)}
+54.1538%{transform:translate(-0.45px,2.33px)}
+54.7692%{transform:translate(-0.45px,2.32px)}
+55.3846%{transform:translate(-0.45px,2.31px)}
+56.0%{transform:translate(-0.44px,2.30px)}
+56.6154%{transform:translate(-0.44px,2.29px)}
+57.2308%{transform:translate(-0.44px,2.28px)}
+57.8462%{transform:translate(-0.44px,2.27px)}
+58.4615%{transform:translate(-0.44px,2.27px)}
+59.0769%{transform:translate(-0.44px,2.26px)}
+59.6923%{transform:translate(-0.43px,2.25px)}
+60.3077%{transform:translate(-0.43px,2.25px)}
+60.9231%{transform:translate(-0.43px,2.24px)}
+61.5385%{transform:translate(-0.43px,2.24px)}
+62.1538%{transform:translate(-0.43px,2.24px)}
+62.7692%{transform:translate(-0.43px,2.24px)}
+63.3846%{transform:translate(-0.43px,2.24px)}
+64.0%{transform:translate(-0.43px,2.25px)}
+64.6154%{transform:translate(-0.43px,2.25px)}
+65.2308%{transform:translate(-0.44px,2.26px)}
+65.8462%{transform:translate(-0.44px,2.27px)}
+66.4615%{transform:translate(-0.44px,2.28px)}
+67.0769%{transform:translate(-0.44px,2.29px)}
+67.6923%{transform:translate(-0.45px,2.30px)}
+68.3077%{transform:translate(-0.45px,2.32px)}
+68.9231%{transform:translate(-0.45px,2.33px)}
+69.5385%{transform:translate(-0.45px,2.35px)}
+70.1538%{transform:translate(-0.46px,2.36px)}
+70.7692%{transform:translate(-0.46px,2.38px)}
+71.3846%{transform:translate(-0.46px,2.39px)}
+72.0%{transform:translate(-0.47px,2.41px)}
+72.6154%{transform:translate(-0.47px,2.42px)}
+73.2308%{transform:translate(-0.47px,2.44px)}
+73.8462%{transform:translate(-0.47px,2.45px)}
+74.4615%{transform:translate(-0.47px,2.46px)}
+75.0769%{transform:translate(-0.48px,2.47px)}
+75.6923%{transform:translate(-0.48px,2.47px)}
+76.3077%{transform:translate(-0.48px,2.48px)}
+76.9231%{transform:translate(-0.48px,2.48px)}
+77.5385%{transform:translate(-0.48px,2.48px)}
+78.1538%{transform:translate(-0.47px,2.44px)}
+78.7692%{transform:translate(-0.42px,2.17px)}
+79.3846%{transform:translate(-0.33px,1.73px)}
+80.0%{transform:translate(-0.23px,1.20px)}
+80.6154%{transform:translate(-0.13px,0.68px)}
+81.2308%{transform:translate(-0.05px,0.25px)}
+81.8462%{transform:translate(-0.00px,0.02px)}
+82.4615%{transform:translate(-0.00px,0.00px)}
+83.0769%{transform:translate(-0.00px,0.00px)}
+83.6923%{transform:translate(-0.00px,0.00px)}
+84.3077%{transform:translate(-0.00px,0.00px)}
+84.9231%{transform:translate(-0.00px,0.00px)}
+85.5385%{transform:translate(-0.00px,0.00px)}
+86.1538%{transform:translate(-0.00px,0.00px)}
+86.7692%{transform:translate(-0.00px,0.00px)}
+87.3846%{transform:translate(-0.00px,0.00px)}
+88.0%{transform:translate(-0.00px,0.00px)}
+88.6154%{transform:translate(-0.00px,0.00px)}
+89.2308%{transform:translate(-0.00px,0.00px)}
+89.8462%{transform:translate(-0.00px,0.00px)}
+90.4615%{transform:translate(-0.00px,0.00px)}
+91.0769%{transform:translate(-0.00px,0.00px)}
+91.6923%{transform:translate(-0.00px,0.00px)}
+92.3077%{transform:translate(-0.00px,0.00px)}
+92.9231%{transform:translate(-0.00px,0.00px)}
+93.5385%{transform:translate(-0.00px,0.00px)}
+94.1538%{transform:translate(-0.00px,0.00px)}
+94.7692%{transform:translate(-0.00px,0.00px)}
+95.3846%{transform:translate(-0.00px,0.00px)}
+96.0%{transform:translate(-0.00px,0.00px)}
+96.6154%{transform:translate(-0.00px,0.00px)}
+97.2308%{transform:translate(-0.00px,0.00px)}
+97.8462%{transform:translate(-0.00px,0.00px)}
+98.4615%{transform:translate(-0.00px,0.00px)}
+99.0769%{transform:translate(-0.00px,0.00px)}
+99.6923%{transform:translate(-0.00px,0.00px)}
+100.0%{transform:translate(-0.00px,0.00px)}
+}
+.herorow{display:grid;grid-template-columns:398px minmax(0,1fr);column-gap:72px;align-items:center}
+.heroname{font-size:min(170px,calc((100vw - 554px) / 4.5033))}
+@media (max-width:1040px){.herorow{grid-template-columns:minmax(0,1fr);row-gap:40px}.heroname{font-size:clamp(42px,10.7vw,157px)}}
+@media (prefers-reduced-motion:reduce){
+.gkhead,.gkeyes,.gkhand,.reveal,.scat,.zoom,.marq,.drawer,.scrim{animation:none}
+
+.fr .ph,.dark,.ico,.navpill a,.navpill button,.lnk{transition:none}
+}
+
+@media (max-width:560px){
+.navpill{gap:0;padding:5px;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
+.navpill::-webkit-scrollbar{display:none}
+.navpill a,.navpill button{padding:0 9px;font-size:10px;letter-spacing:.03em;flex:none}
+}
+
+/* the floating nav is fixed at every width, so the page must end above it */
+footer#contact{padding-bottom:118px!important}
+@media (max-width:560px){
+.disc.wrap{padding-left:22px!important;padding-right:22px!important}
+.drawer{width:100%!important}
+.escHint{display:none}
+.gkchar{width:78vw!important;height:117vw!important;margin-left:auto!important;margin-right:auto!important}
+}
+
+/* Experience rail: make it obvious the photos continue sideways */
+.railWrap{position:relative}
+.railWrap::after{content:"";position:absolute;top:0;right:0;bottom:18px;width:48px;pointer-events:none;background:linear-gradient(to right,rgba(244,243,240,0),#F4F3F0)}
+@keyframes railNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:no-preference){
+.railArrow{display:inline-block;animation:railNudge 1.9s ease-in-out infinite}
+}
+@media (max-width:560px){
+.rail{padding-left:22px!important;padding-right:22px!important}
+}
+</style>
+</helmet>
+
+<div style="position:relative;overflow-x:hidden">
+
+  <div class="gridlines" aria-hidden="true" style="position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(20,20,20,.07) 0 1px,transparent 1px 25%)"></div>
+
+  <div class="topscrim" aria-hidden="true"></div>
+
+  <div style="position:fixed;top:18px;left:0;right:0;z-index:60;pointer-events:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 22px">
+      <button onClick="{{nav.top}}" class="ar" style="pointer-events:auto;font-size:21px;letter-spacing:-.05em;line-height:1">GK</button>
+      <div style="display:flex;gap:8px;pointer-events:auto">
+        <button class="pill dark" onClick="{{copy}}">{{copyLabel}}</button>
+        <a class="ico" href="https://www.linkedin.com/in/gerrardkok/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.6c0-1.33-.03-3.05-1.9-3.05-1.9 0-2.2 1.46-2.2 2.96V21h-3.9z"></path></svg>
+        </a>
+        <button class="ico" onClick="{{nav.contact}}" aria-label="Go to contact">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navpill" aria-label="Sections">
+    <button onClick="{{nav.work}}">WORK</button><button onClick="{{nav.disciplines}}">DISCIPLINES</button><button onClick="{{nav.studio}}">STUDIO</button><button onClick="{{nav.ecosaver}}">ECOSAVER</button><button onClick="{{nav.contact}}">CONTACT</button>
+  </nav>
+
+  <header id="top" style="position:relative;z-index:2;padding-top:96px;padding-bottom:40px;overflow:clip">
+    <div class="herorow wrap">
+      <div class="gkchar" style="position:relative;z-index:3;width:398px;height:597px">
+        <img src="/_blob/f72236d600ab7733132733a42dd014e0" alt="A 3D illustration of Gerrard Kok sitting at a round wooden table, typing on a laptop beside a coffee, a notebook and a potted plant" style="width:100%;height:100%;object-fit:contain;display:block">
+        <div class="gkhead">
+          <img src="/_blob/a8b093bd7479390565bfd4c16e087aab" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:contain;display:block">
+          <img class="gkeyes" src="/_blob/74d5a0d562d11dffb1892df868302cea" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:contain;display:block">
+        </div>
+        <img class="gkhand" src="/_blob/e0548ceecb11f9fbfb6903f7912ea8a9" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:contain;display:block">
+      </div>
+
+      <div style="position:relative;z-index:3">
+        <p style="max-width:42ch;font-size:16px;line-height:1.55;color:#141414">I'm a supply chain and global operations professional based in Malaysia, passionate about business, technology and continuous improvement.</p>
+        <h1 class="ar heroname" aria-label="Gerrard Kok" style="margin-top:34px;color:#8B8A82">Gerrard<br>Kok</h1>
+      </div>
+    </div>
+  </header>
+
+  <section id="work" style="position:relative;z-index:2;padding:168px 0 72px">
+    <div class="wrap" style="min-height:376px">
+      <h2 class="ar" style="font-size:clamp(40px,10.6vw,152px)">Multidisciplinary<br>Mind</h2>
+      <div aria-hidden="true" style="position:absolute;left:40px;right:40px;top:0;bottom:0;min-height:376px;pointer-events:none">
+        <span class="scat" style="left:51%;top:-14px;transform:rotate(-8deg);background:#C3E560;color:#141414;animation-range:entry 0% entry 44%">Sourcing</span>
+        <span class="scat" style="left:67%;top:84px;transform:rotate(7deg);background:#BFB4E8;color:#141414;animation-range:entry 2% entry 52%">Systems</span>
+        <span class="scat" style="left:43%;top:188px;transform:rotate(-4deg);background:#F2B33D;color:#141414;animation-range:entry 4% entry 60%">Operations</span>
+        <span class="scat" style="left:70%;top:228px;transform:rotate(10deg);background:#E85C3F;color:#141414;animation-range:entry 1% entry 48%">Design</span>
+        <span class="scat" style="left:55%;top:312px;transform:rotate(-6deg);background:#2F4DD0;color:#FFFFFF;animation-range:entry 6% entry 66%">E-commerce</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="disciplines" style="position:relative;z-index:2">
+    <sc-for list="{{sectors}}" as="s" hint-placeholder-count="5">
+      <article class="disc wrap" style="display:flex;flex-direction:{{s.dir}};gap:56px;align-items:flex-start;padding:52px 40px;border-top:1px solid rgba(20,20,20,.14)">
+        <div class="dLeft reveal" style="width:38%;flex:none">
+          <h3 class="ar" style="font-size:clamp(32px,4.2vw,58px);line-height:.95">{{s.lineA}}<br>{{s.lineB}}</h3>
+          <span class="badge" style="margin-top:18px;background:{{s.fill}};color:{{s.on}}">{{s.no}}</span>
+          <p style="margin-top:22px;font-size:15px;line-height:1.65;color:#3A3832;max-width:40ch">{{s.desc}}</p>
+        </div>
+        <div class="dRight reveal" style="flex:1;min-width:0">
+          <button class="proj" onClick="{{s.open}}" style="display:block;width:100%">
+            <div class="fr" style="height:306px"><img class="ph" src="{{s.img}}" alt="{{s.alt}}" loading="lazy"></div>
+            <p class="meta" style="margin-top:22px;color:{{s.ink}}">{{s.cat}}</p>
+            <p style="margin-top:10px;font-size:clamp(20px,2.1vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.2">{{s.title}} <span style="color:#6B6861">—</span></p>
+            <p style="margin-top:8px;font-size:15px;line-height:1.6;color:#3A3832;max-width:46ch">{{s.short}}</p>
+          </button>
+        </div>
+      </article>
+    </sc-for>
+  </div>
+
+  <section aria-hidden="true" style="position:relative;z-index:2;overflow:hidden;padding:64px 0;border-top:1px solid rgba(20,20,20,.14);border-bottom:1px solid rgba(20,20,20,.14);margin-top:52px">
+    <div class="marq" style="display:flex;align-items:center;gap:40px;width:max-content">
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#8A5A00">OPERATIONS</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#8B8A82">DESIGN</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#2F4DD0">SUPPLY CHAIN</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#8B8A82">COMMERCE</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#4F6B0C">SYSTEMS</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#8B8A82">OPERATIONS</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#B23A20">DESIGN</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#8B8A82">SUPPLY CHAIN</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#5A42A8">COMMERCE</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#8B8A82">SYSTEMS</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#8A5A00">OPERATIONS</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#8B8A82">DESIGN</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#2F4DD0">SUPPLY CHAIN</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#8B8A82">COMMERCE</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#4F6B0C">SYSTEMS</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#8B8A82">OPERATIONS</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#B23A20">DESIGN</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#8B8A82">SUPPLY CHAIN</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#5A42A8">COMMERCE</span>
+      <span class="ar" style="font-size:clamp(40px,6vw,88px);color:#8B8A82">SYSTEMS</span>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:2;padding:84px 0 92px">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:26px">
+      <p style="font-size:clamp(19px,1.9vw,26px);font-weight:500;letter-spacing:-.01em;max-width:36ch"><span style="font-weight:800">Experience —</span> the things that happened and are happening.</p>
+      <span class="meta" style="white-space:nowrap">← Scroll <span class="railArrow">→</span></span>
+    </div>
+    <div class="railWrap"><div class="rail">
+      <div class="fr" style="height:272px"><img class="ph" style="object-position:left center" src="/_blob/ebdd949be8985ccd2fa2b50df41fb3df" alt="Two people recording a podcast episode at studio microphones, an audio editing timeline on the monitor behind them" loading="lazy"></div>
+      <div class="fr" style="height:272px"><img class="ph" src="/_blob/408a062cd984d190c7fcd20447527a2e" alt="Four people holding an EcoSaver sign in front of the backdrop at a social enterprise week event" loading="lazy"></div>
+      <div class="fr" style="height:272px"><img class="ph" src="/_blob/7e5d6ed91a58c2b4ac005a18692dd9ed" alt="Two people presenting a reusable lunchbox and wooden utensils at an exhibition stand" loading="lazy"></div>
+      <div class="fr" style="height:272px"><img class="ph" src="/_blob/15cfc654b1968647eb04049fca6d675f" alt="A pop-up tasting cafe built inside a glass-walled studio, six people gathered at the counter" loading="lazy"></div>
+      <div class="fr" style="height:272px"><img class="ph" src="/_blob/4cc368bbd09108d2c023da5993d05271" alt="A cover mockup for an independent magazine, photographed flat on a pale green ground" loading="lazy"></div>
+    </div></div>
+  </section>
+
+  <section id="studio" class="wrap" style="position:relative;z-index:2;padding:92px 0 100px;border-top:1px solid rgba(20,20,20,.14)">
+    <div class="two" style="display:flex;gap:64px;align-items:flex-start">
+      <div class="reveal" style="width:42%;flex:none">
+        <div class="fr" style="height:420px"><img class="ph" src="/_blob/a6979ca08c7a5a49896389f5389c712f" alt="A spiral notebook with handwritten dates open on a wooden desk beside a tablet" loading="lazy"></div>
+      </div>
+      <div class="reveal" style="flex:1;min-width:0">
+        <p class="meta" style="color:#5A42A8">Studio</p>
+        <h2 class="ar" style="margin-top:18px;font-size:clamp(30px,3.6vw,50px);line-height:1">GK Design</h2>
+        <p style="margin-top:26px;font-size:16px;line-height:1.75;color:#3A3832;max-width:52ch">GK Design is an independent creative and digital solutions practice focused on turning ideas into practical, meaningful outcomes.</p>
+        <p style="margin-top:18px;font-size:16px;line-height:1.75;color:#3A3832;max-width:52ch">Working across creative design, digital experiences and business operations, I bring together different disciplines to help individuals and businesses communicate better, work smarter and bring their ideas to life.</p>
+        <p style="margin-top:18px;font-size:16px;line-height:1.75;color:#3A3832;max-width:52ch">From event concepts, graphic design and website development to workflow automation, process improvement and digital solutions, I enjoy exploring different challenges and finding the right approach for each project.</p>
+        <p style="margin-top:18px;font-size:16px;line-height:1.75;color:#3A3832;max-width:52ch">I believe good design goes beyond appearance, technology should solve real problems, and efficient processes create room for better ideas.</p>
+        <p style="margin-top:18px;font-size:16px;line-height:1.75;color:#3A3832;max-width:52ch">Whether it's designing a visual experience, developing a website, streamlining a workflow or building a more efficient way of working, GK Design is about making ideas work.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:34px">
+          <span class="badge" style="background:#E6EAFB;color:#2F4DD0">Think creatively</span>
+          <span class="badge" style="background:#EEF6D8;color:#4F6B0C">Build practically</span>
+          <span class="badge" style="background:#FCE7E1;color:#B23A20">Make things better</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="ecosaver" class="wrap" style="position:relative;z-index:2;padding:92px 0 100px;border-top:1px solid rgba(20,20,20,.14)">
+    <div class="two" style="display:flex;flex-direction:row-reverse;gap:64px;align-items:flex-start">
+      <div class="reveal" style="width:42%;flex:none">
+        <div class="fr" style="height:420px"><img class="ph" src="/_blob/9686205de5645b97dab22991b6aaa6bb" alt="Rows of white reusable EcoSaver containers filled with rice, chicken and vegetables on a wooden table" loading="lazy"></div>
+      </div>
+      <div class="reveal" style="flex:1;min-width:0">
+        <p class="meta" style="color:#4F6B0C">Brand</p>
+        <h2 class="ar" style="margin-top:18px;font-size:clamp(30px,3.6vw,50px);line-height:1">EcoSaver</h2>
+        <p style="margin-top:26px;font-size:16px;line-height:1.75;color:#3A3832;max-width:52ch">EcoSaver is a reusable food-container and tableware rental service for events, which I co-founded as an alternative to single-use packaging.</p>
+        <p style="margin-top:18px;font-size:16px;line-height:1.75;color:#3A3832;max-width:52ch">Events create a great deal of packaging waste in a very short time. Renting out containers and utensils, then taking them back for the next event, keeps them in use — and the goal throughout was to make reuse the practical choice rather than the inconvenient one.</p>
+        <p style="margin-top:18px;font-size:16px;line-height:1.75;color:#3A3832;max-width:52ch">Much of the work went into the materials themselves: what the containers and utensils are made from, which is what decides whether a reusable product is genuinely better than the thing it replaces.</p>
+        <p style="margin-top:18px;font-size:16px;line-height:1.75;color:#3A3832;max-width:52ch">Getting it adopted mattered as much as building it. We worked with private companies and restaurants to bring the service to more people, and the city government backed it with support and orders.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:34px">
+          <span class="badge" style="background:#EEF6D8;color:#4F6B0C">Replace single-use</span>
+          <span class="badge" style="background:#E6EAFB;color:#2F4DD0">Choose better materials</span>
+          <span class="badge" style="background:#FBEBCB;color:#8A5A00">Make reuse practical</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="wrap" style="position:relative;z-index:2;padding:88px 0 96px;border-top:1px solid rgba(20,20,20,.14)">
+    <p class="meta reveal" style="margin-bottom:26px;color:#8A5A00">Selected experience</p>
+    <table class="t reveal">
+      <thead>
+        <tr>
+          <th scope="col" class="meta" style="width:22%">Years</th>
+          <th scope="col" class="meta" style="width:46%">Role</th>
+          <th scope="col" class="meta" style="width:32%">Organisation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" class="mono" style="font-size:12px;font-weight:400;color:#6B6861">Sep 2026 — Present</th>
+          <td style="font-size:16px;font-weight:500">Project &amp; Digital Commerce Executive III</td>
+          <td style="font-size:16px;color:#3A3832">Cranberry International</td>
+        </tr>
+        <tr>
+          <th scope="row" class="mono" style="font-size:12px;font-weight:400;color:#6B6861">Apr 2025 — Aug 2026</th>
+          <td style="font-size:16px;font-weight:500">Supply Chain Executive III</td>
+          <td style="font-size:16px;color:#3A3832">Cranberry International</td>
+        </tr>
+        <tr>
+          <th scope="row" class="mono" style="font-size:12px;font-weight:400;color:#6B6861">May 2024 — Mar 2025</th>
+          <td style="font-size:16px;font-weight:500">Supply Chain Executive II</td>
+          <td style="font-size:16px;color:#3A3832">Cranberry International</td>
+        </tr>
+        <tr>
+          <th scope="row" class="mono" style="font-size:12px;font-weight:400;color:#6B6861">Jun 2023 — Mar 2024</th>
+          <td style="font-size:16px;font-weight:500">Strategy &amp; Process Improvement Specialist</td>
+          <td style="font-size:16px;color:#3A3832">ShiSei International Limited</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer id="contact" style="position:relative;z-index:2;border-top:1px solid rgba(20,20,20,.14);padding:104px 0 40px">
+    <div class="wrap">
+      <h2 class="ar reveal" style="font-size:clamp(36px,5.6vw,80px);line-height:.98;max-width:18ch">Let's talk about the work.</h2>
+      <div class="two" style="display:flex;gap:56px;align-items:flex-start;margin-top:46px">
+        <div style="flex:1;min-width:0">
+          <p style="font-size:16px;line-height:1.7;color:#3A3832;max-width:44ch">A role, a project, or a process costing more than it should — tell me where it breaks and I'll tell you what I'd do about it.</p>
+          <a class="pill dark" href="mailto:kok_gerrard@hotmail.com" style="margin-top:28px">Contact
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(20,20,20,.14);padding:18px 0">
+            <span class="meta">Email</span><a class="lnk" href="mailto:kok_gerrard@hotmail.com" style="font-size:15px">kok_gerrard@hotmail.com</a>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(20,20,20,.14);padding:18px 0">
+            <span class="meta">LinkedIn</span><a class="lnk" href="https://www.linkedin.com/in/gerrardkok/" target="_blank" rel="noopener" style="font-size:15px">in/gerrardkok</a>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(20,20,20,.14);border-bottom:1px solid rgba(20,20,20,.14);padding:18px 0">
+            <span class="meta">Based in</span><span style="font-size:15px;color:#3A3832">Kuala Lumpur, Malaysia</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:72px">
+        <span class="meta">© 2026 Gerrard Kok</span>
+      </div>
+    </div>
+  </footer>
+
+  <sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:70">
+      <button class="scrim" aria-label="Close case study" onClick="{{close}}" style="position:absolute;inset:0;width:100%;height:100%;background:rgba(20,20,20,.38);cursor:default"></button>
+      <div class="drawer" role="dialog" aria-modal="true" aria-label="Case study" tabindex="-1" ref="{{drawerRef}}" onKeyDown="{{onKey}}" style="position:absolute;top:0;right:0;height:100%;width:min(780px,95vw);background:#F4F3F0;overflow-y:auto;outline:none">
+        <div class="drawerHead" style="position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;background:{{c.fill}};color:{{c.on}};padding:14px 44px">
+          <span class="mono" style="font-size:11px;letter-spacing:.14em">{{c.no}} / {{total}}</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <button onClick="{{prev}}" aria-label="Previous project" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:999px;border:1.5px solid {{c.line}};font-size:14px">←</button>
+            <button onClick="{{next}}" aria-label="Next project" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:999px;border:1.5px solid {{c.line}};font-size:14px">→</button>
+            <button style="display:inline-flex;align-items:center;min-height:44px;margin-left:6px;padding:0 20px;border-radius:999px;border:1.5px solid {{c.line}};font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500" onClick="{{close}}">Close<span class="escHint"> · Esc</span></button>
+          </div>
+        </div>
+        <div class="drawerPad" style="padding:52px 44px 88px">
+          <p class="meta" style="color:{{c.ink}}">{{c.discipline}}</p>
+          <h3 class="ar" style="margin-top:18px;font-size:clamp(30px,4vw,50px);line-height:.98">{{c.title}}</h3>
+          <p style="margin-top:22px;font-size:16px;line-height:1.75;color:#3A3832;max-width:54ch">{{c.summary}}</p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 40px">
+            <span class="badge" style="background:{{c.tint}};color:{{c.ink}}">{{c.role}}</span>
+          </div>
+
+          <div class="fr" style="height:330px"><img class="ph" src="{{c.img}}" alt="{{c.alt}}"></div>
+
+          <p class="meta" style="margin:48px 0 12px;color:{{c.ink}}">{{c.problemLabel}}</p>
+          <sc-if value="{{c.hasProse}}" hint-placeholder-val="{{ true }}">
+            <p style="font-size:17px;line-height:1.7;max-width:54ch">{{c.problem}}</p>
+          </sc-if>
+          <sc-for list="{{c.bullets}}" as="b" hint-placeholder-count="6">
+            <div style="display:grid;grid-template-columns:36px 1fr;gap:16px;border-top:1px solid rgba(20,20,20,.14);padding:16px 0">
+              <span class="mono" style="font-size:11px;color:{{b.color}}">{{b.n}}</span>
+              <span style="font-size:16px;line-height:1.65;color:#3A3832">{{b.text}}</span>
+            </div>
+          </sc-for>
+
+          <div class="fr" style="height:290px;margin-top:46px"><img class="ph" src="{{c.img2}}" alt="{{c.alt2}}"></div>
+
+          <div style="display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(20,20,20,.14);margin-top:56px;padding-top:20px">
+            <button class="meta" onClick="{{prev}}" style="min-height:44px;max-width:45%">← {{prevTitle}}</button>
+            <button class="meta" onClick="{{next}}" style="min-height:44px;max-width:45%;text-align:right">{{nextTitle}} →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: null, copied: false };
+    this.focused = false;
+  }
+
+  get projects() {
+    return [
+      {
+        id: 'p1', no: '01',
+        fill: '#2F4DD0', on: '#FFFFFF', ink: '#2F4DD0', tint: '#E6EAFB', line: 'rgba(255,255,255,.6)',
+        lineA: 'Supply Chain', lineB: '& Sourcing',
+        cat: 'Sourcing strategy',
+        title: 'Strategic Supplier Network & Cost Optimization',
+        discipline: 'Supply Chain · Sourcing',
+        short: 'Suppliers chosen on landed cost and lead time, not list price.',
+        desc: 'Connecting global suppliers, commercial strategy and logistics into a more efficient and resilient supply chain. From supplier evaluation and price negotiation to landed cost, lead time and shipment planning, every decision contributes to a stronger procurement strategy.',
+        img: '/_blob/eae75e3e666ff49408eb2035b117f662',
+        alt: 'Cargo containers stacked in rows at a port',
+        img2: '/_blob/d5603728ac224fd55daaf347b5a0cb89',
+        alt2: 'Cardboard boxes shelved on white metal warehouse racking',
+        role: 'Sourcing & vendor strategy',
+        summary: 'Building reliable supplier partnerships through strategic sourcing, commercial negotiation and supplier evaluation. Balancing landed cost, production capabilities, quality requirements and delivery lead times to create a sourcing network that supports sustainable business growth.',
+        problem: '',
+        bullets: [
+          { n: 'i',   text: 'Global Supplier Sourcing & Evaluation' },
+          { n: 'ii',  text: 'Cost Analysis & Commercial Negotiation' },
+          { n: 'iii', text: 'Supplier Relationship Management' },
+          { n: 'iv',  text: 'Product Development & Specification Alignment' },
+          { n: 'v',   text: 'Supply Continuity & Risk Mitigation' },
+          { n: 'vi',  text: 'Import & Export Operations' }
+        ]
+      },
+      {
+        id: 'p2', no: '02',
+        fill: '#C3E560', on: '#141414', ink: '#4F6B0C', tint: '#EEF6D8', line: 'rgba(20,20,20,.45)',
+        lineA: 'Digital', lineB: 'Transformation',
+        cat: 'Digital innovation',
+        title: 'Building Smarter Systems & Digital Workflows',
+        discipline: 'Digital Transformation',
+        short: 'Integration, automation and AI, pointed at the work still done by hand.',
+        desc: 'Turning operational challenges into digital opportunities. Exploring how AI, automation and connected systems can simplify complex workflows, improve data visibility and empower teams to work smarter. Bridging business requirements with technology to create practical solutions that drive efficiency and scalability.',
+        img: '/_blob/5f66c57dc17efd615553bcfcce33f8a1',
+        alt: 'A wall of monitors showing live operational dashboards',
+        img2: '/_blob/cc331ddd507060922695ab006af273ca',
+        alt2: 'Printed sticky notes grouped across a planning board',
+        role: 'Programme lead',
+        summary: 'Transforming traditional business processes through system integration, workflow automation and AI-powered solutions. From ERP and warehouse management concepts to intelligent document processing and operational dashboards, focusing on building connected systems that reduce manual work and enable better decision-making.',
+        problem: '',
+        bullets: [
+          { n: 'i',   text: 'Business Process Optimization' },
+          { n: 'ii',  text: 'AI & Intelligent Automation' },
+          { n: 'iii', text: 'ERP, WMS & System Integration' },
+          { n: 'iv',  text: 'Data Analytics & Business Intelligence' },
+          { n: 'v',   text: 'Digital Workflow & Solution Development' }
+        ]
+      },
+      {
+        id: 'p3', no: '03',
+        fill: '#F2B33D', on: '#141414', ink: '#8A5A00', tint: '#FBEBCB', line: 'rgba(20,20,20,.45)',
+        lineA: 'Operation', lineB: 'Management',
+        cat: 'Operational excellence',
+        title: 'Driving Efficiency Through Operational Excellence',
+        discipline: 'Operation Management',
+        short: 'Daily operations held steady while the long-term improvements land.',
+        desc: 'Turning business objectives into coordinated execution. Managing people, processes and resources across multiple functions to ensure operational efficiency, service reliability and business continuity. Balancing daily operations with long-term improvements to keep the business moving forward.',
+        img: '/_blob/3127bc7a7c8cc2eae91a09e88f87db5d',
+        alt: 'Workers moving through the aisles of a high-racked distribution centre',
+        img2: '/_blob/3a513575982b643476e8635a07f46b6c',
+        alt2: 'Cardboard boxes moving along a roller conveyor',
+        role: 'Senior Operations',
+        summary: 'Overseeing day-to-day operations across logistics, procurement, administration and cross-functional teams. Identifying operational gaps, improving workflows and strengthening coordination between departments to enhance productivity, control costs and deliver consistent results.',
+        problem: '',
+        bullets: [
+          { n: 'i',   text: 'End-to-End Operations Management' },
+          { n: 'ii',  text: 'Import & Export Logistics Coordination' },
+          { n: 'iii', text: 'Cross-Functional Team Leadership' },
+          { n: 'iv',  text: 'Process Improvement & SOP Development' },
+          { n: 'v',   text: 'Cost Control & Operational Efficiency' },
+          { n: 'vi',  text: 'Project Planning & Execution' }
+        ]
+      },
+      {
+        id: 'p4', no: '04',
+        fill: '#E85C3F', on: '#141414', ink: '#B23A20', tint: '#FCE7E1', line: 'rgba(20,20,20,.45)',
+        lineA: 'Creative Design', lineB: '& Innovation',
+        cat: 'Design & creative innovation',
+        title: 'Turning Ideas Into Creative Experiences',
+        discipline: 'Creative Design & Innovation',
+        short: 'Ideas made visible, from packaging through to interface.',
+        desc: 'Exploring the intersection of creativity, design and technology. Transforming ideas into meaningful visual experiences through innovative thinking, design experimentation and digital creativity. Combining aesthetics with functionality to create solutions that are engaging, intuitive and purposeful.',
+        img: '/_blob/0239c8a0c53423078ade50125d21c6c8',
+        alt: 'Fabric swatches and a colour palette laid out on a wooden floor',
+        img2: '/_blob/319cb0345c7136fec648a48afb0c4852',
+        alt2: 'A photography studio set with a pink backdrop and a yellow chair',
+        role: 'Creative direction & design',
+        summary: 'Bringing concepts to life through visual design, product presentation and digital experiences. From packaging and product design to website interfaces, interactive elements and creative content, exploring new ways to communicate ideas, solve problems and enhance user experiences.',
+        problem: '',
+        bullets: [
+          { n: 'i',   text: 'Visual & Graphic Design' },
+          { n: 'ii',  text: 'UI/UX & Digital Experience Design' },
+          { n: 'iii', text: 'Creative Concept Development' },
+          { n: 'iv',  text: 'Product & Packaging Design' },
+          { n: 'v',   text: 'E-commerce Design & Interaction' },
+          { n: 'vi',  text: 'AI-Assisted Design & Creative Exploration' }
+        ]
+      },
+      {
+        id: 'p5', no: '05',
+        fill: '#BFB4E8', on: '#141414', ink: '#5A42A8', tint: '#EAE5F8', line: 'rgba(20,20,20,.45)',
+        lineA: 'Digital', lineB: 'Commerce',
+        cat: 'E-commerce & digital business',
+        title: 'Creating Smarter Digital Commerce Experiences',
+        discipline: 'Digital Commerce',
+        short: 'Storefronts built to convert, and to run without hand-work.',
+        desc: 'Connecting technology, commerce and customer experience to create better digital buying journeys. Exploring how e-commerce platforms, digital tools and customer-centric experiences can transform traditional business models, streamline online operations and unlock new growth opportunities.',
+        img: '/_blob/c8c5f06750a280e2c4699f90382a7047',
+        alt: 'A point-of-sale terminal on a marble counter',
+        img2: '/_blob/1577adfb14f3d284c99ccdde521d3740',
+        alt2: 'Interior of a store with a wooden arched ceiling',
+        role: 'Commerce & project lead',
+        summary: 'Developing and optimizing e-commerce platforms through thoughtful website architecture, product organization, user experience design and digital commerce strategies. Combining platform capabilities, automation and customer insights to build seamless shopping experiences and more efficient online business operations.',
+        problem: '',
+        bullets: [
+          { n: 'i',   text: 'E-commerce Platform Development & Optimization' },
+          { n: 'ii',  text: 'Website Architecture & User Experience' },
+          { n: 'iii', text: 'Product Catalog & Collection Management' },
+          { n: 'iv',  text: 'Online Merchandising & Conversion Optimization' },
+          { n: 'v',   text: 'E-commerce Automation & Platform Integration' },
+          { n: 'vi',  text: 'Digital Sales & Customer Experience' }
+        ]
+      }
+    ];
+  }
+
+  renderVals() {
+    const self = this;
+    const all = this.projects;
+    const n = all.length;
+
+    const sectors = all.map(function (p, k) {
+      return {
+        no: p.no, lineA: p.lineA, lineB: p.lineB, desc: p.desc, cat: p.cat,
+        title: p.title, short: p.short, img: p.img, alt: p.alt,
+        fill: p.fill, on: p.on, ink: p.ink,
+        dir: k % 2 === 0 ? 'row' : 'row-reverse',
+        open: function () { self.focused = false; self.setState({ open: k }); }
+      };
+    });
+
+    const i = this.state.open;
+    const base = (i === null || i === undefined) ? null : all[i];
+    const c = base
+      ? {
+        no: base.no, title: base.title, discipline: base.discipline,
+        role: base.role, summary: base.summary, problem: base.problem,
+        problemLabel: base.problemLabel || 'Key focus areas', hasProse: !!base.problem,
+        bullets: (base.bullets || []).map(function (b) { return { n: b.n, text: b.text, color: base.ink }; }),
+        img: base.img, alt: base.alt, img2: base.img2, alt2: base.alt2,
+        fill: base.fill, on: base.on, ink: base.ink, tint: base.tint, line: base.line
+      }
+      : { bullets: [], problemLabel: 'Key focus areas', hasProse: false, fill: '#141414', on: '#F4F3F0', ink: '#141414', tint: '#E6E4DF', line: 'rgba(255,255,255,.6)' };
+
+    const pi = (i === null || i === undefined) ? 0 : (i - 1 + n) % n;
+    const ni = (i === null || i === undefined) ? 0 : (i + 1) % n;
+    const step = function (d) {
+      return function () { self.focused = false; self.setState(function (s) { return { open: ((s.open || 0) + d + n) % n }; }); };
+    };
+    const close = function () { self.focused = false; self.setState({ open: null }); };
+
+    const goTo = function (id) {
+      return function () {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      };
+    };
+    const nav = { top: goTo('top'), work: goTo('work'), disciplines: goTo('disciplines'),
+                  studio: goTo('studio'), ecosaver: goTo('ecosaver'), contact: goTo('contact') };
+
+    return {
+      sectors: sectors,
+      nav: nav,
+      total: String(n).padStart(2, '0'),
+      isOpen: i !== null && i !== undefined,
+      c: c,
+      prev: step(-1),
+      next: step(1),
+      close: close,
+      prevTitle: all[pi].title,
+      nextTitle: all[ni].title,
+      onKey: function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); close(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); step(1)(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1)(); }
+      },
+      drawerRef: function (el) {
+        if (el && !self.focused) { self.focused = true; try { el.focus(); } catch (err) { } }
+      },
+      copyLabel: this.state.copied ? 'Email copied' : 'Contact me',
+      copy: function () {
+        try { navigator.clipboard.writeText('kok_gerrard@hotmail.com'); } catch (err) { }
+        self.setState({ copied: true });
+        setTimeout(function () { self.setState({ copied: false }); }, 1800);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

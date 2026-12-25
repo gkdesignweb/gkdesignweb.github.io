@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gerrard Kok — Portfolio, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F3F0;color:#141414;font-family:"Inter",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left}
+a{color:#141414;text-decoration:none}
+h1,h2,h3,p{margin:0}
+.ar{font-family:"Archivo","Inter",system-ui,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.88}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.meta{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6B6861}
+.w{padding:0 22px;position:relative}
+.ph{display:block;width:100%;height:100%;object-fit:cover}
+.fr{overflow:hidden;border-radius:16px;background:#E6E4DF}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;min-height:44px;padding:11px 20px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.dark{background:#141414;color:#F4F3F0}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:#141414;color:#F4F3F0}
+.topscrim{position:fixed;top:0;left:0;right:0;height:84px;z-index:59;pointer-events:none;background:linear-gradient(180deg,#F4F3F0 0%,#F4F3F0 70%,rgba(244,243,240,.8) 83%,rgba(244,243,240,0) 100%)}
+.navpill{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:0;padding:5px;max-width:calc(100% - 20px);overflow-x:auto;border-radius:999px;background:rgba(58,56,50,.5);border:1px solid rgba(244,243,240,.16);backdrop-filter:blur(12px) brightness(.55)}
+.navpill a{display:flex;align-items:center;min-height:44px;padding:0 8px;border-radius:999px;font-size:10px;letter-spacing:.03em;flex:none;color:#F4F3F0;font-weight:500}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;padding:0 13px;border-radius:999px;font-size:12px;font-weight:500;font-family:"JetBrains Mono",ui-monospace,monospace}
+.chip{display:inline-flex;align-items:center;border-radius:999px;padding:9px 18px;font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 22px 16px}
+.rail div.fr{flex:none;width:250px;height:200px;scroll-snap-align:center}
+.xp{border-top:1px solid rgba(20,20,20,.14);padding:18px 0}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes zoomout{from{transform:scale(1.12)}to{transform:scale(1)}}
+@supports (animation-timeline:view()){
+.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 2% entry 44%}
+.zoom{animation:zoomout linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+}
+@supports (animation-timeline:scroll()){.marq{animation:marq linear both;animation-timeline:scroll(root block)}}
+@media (prefers-reduced-motion:reduce){.reveal,.zoom,.marq{animation:none}}
+
+/* the floating nav is fixed at every width, so the page must end above it */
+footer#contact{padding-bottom:118px!important}
+@media (max-width:560px){
+.disc.wrap{padding-left:22px!important;padding-right:22px!important}
+.drawer{width:100%!important}
+.escHint{display:none}
+.gkchar{width:78vw!important;height:117vw!important;margin-left:auto!important;margin-right:auto!important}
+}
+
+/* Experience rail: make it obvious the photos continue sideways */
+.railWrap{position:relative}
+.railWrap::after{content:"";position:absolute;top:0;right:0;bottom:18px;width:48px;pointer-events:none;background:linear-gradient(to right,rgba(244,243,240,0),#F4F3F0)}
+@keyframes railNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:no-preference){
+.railArrow{display:inline-block;animation:railNudge 1.9s ease-in-out infinite}
+}
+@media (max-width:560px){
+.rail{padding-left:22px!important;padding-right:22px!important}
+}
+</style>
+</helmet>
+
+<div style="position:relative;overflow-x:hidden">
+
+  <div aria-hidden="true" style="position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(20,20,20,.07) 0 1px,transparent 1px 50%)"></div>
+
+  <div class="topscrim" aria-hidden="true"></div>
+
+  <div style="position:fixed;top:12px;left:0;right:0;z-index:60">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 14px">
+      <span class="ar" style="font-size:18px;letter-spacing:-.05em;line-height:1">GK</span>
+      <div style="display:flex;gap:6px">
+        <span class="pill dark">Contact me</span>
+        <span class="ico" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.6c0-1.33-.03-3.05-1.9-3.05-1.9 0-2.2 1.46-2.2 2.96V21h-3.9z"></path></svg>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navpill" aria-label="Sections">
+    <a href="#work">WORK</a><a href="#disciplines">DISCIPLINES</a><a href="#studio">STUDIO</a><a href="#ecosaver">ECOSAVER</a><a href="#contact">CONTACT</a>
+  </nav>
+
+  <header style="position:relative;z-index:2;padding-top:74px">
+    <div style="position:relative;height:400px;display:flex;justify-content:center;align-items:flex-start">
+      <div aria-hidden="true" style="position:absolute;left:14px;top:40px;width:120px;height:120px;border-radius:999px;background:#C3E560;z-index:2"></div>
+      <div aria-hidden="true" style="position:absolute;right:10px;top:250px;width:110px;height:52px;border-radius:999px;background:#2F4DD0;z-index:2"></div>
+      <div style="position:relative;z-index:3;width:236px;height:354px">
+        <img src="/_blob/3d4e4d2481ceb9fbc5f7abff58748724" alt="A 3D illustration of Gerrard Kok sitting at a round wooden table, typing on a laptop beside a coffee, a notebook and a potted plant" style="width:100%;height:100%;object-fit:contain;display:block">
+      </div>
+    </div>
+    <div class="w" style="margin-top:4px">
+      <p style="font-size:15px;line-height:1.5">I'm a supply chain and global operations professional based in Malaysia, passionate about business, technology and continuous improvement.</p>
+      <h1 class="ar" aria-label="Gerrard Kok" style="margin-top:22px;font-size:50px;color:#8B8A82">Gerrard<br>Kok</h1>
+    </div>
+  </header>
+
+  <section id="work" class="w" style="position:relative;z-index:2;padding-top:88px;padding-bottom:44px">
+    <h2 class="ar" style="font-size:42px">Multidisciplinary<br>Mind</h2>
+    <div aria-hidden="true" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px">
+      <span class="chip" style="background:#C3E560;color:#141414">Sourcing</span>
+      <span class="chip" style="background:#BFB4E8;color:#141414">Systems</span>
+      <span class="chip" style="background:#F2B33D;color:#141414">Operations</span>
+      <span class="chip" style="background:#E85C3F;color:#141414">Brand</span>
+      <span class="chip" style="background:#2F4DD0;color:#FFFFFF">E-commerce</span>
+    </div>
+  </section>
+
+  <div id="disciplines" style="position:relative;z-index:2">
+
+    <article class="w reveal" style="padding-top:36px;padding-bottom:36px;border-top:1px solid rgba(20,20,20,.14)">
+      <h3 class="ar" style="font-size:34px">Supply Chain<br>&amp; Sourcing</h3>
+      <span class="badge" style="margin-top:14px;background:#2F4DD0;color:#FFFFFF">01</span>
+      <p style="margin-top:16px;font-size:15px;line-height:1.6;color:#3A3832">Connecting global suppliers, commercial strategy and logistics into a more efficient and resilient supply chain. From supplier evaluation and price negotiation to landed cost, lead time and shipment planning, every decision contributes to a stronger procurement strategy.</p>
+      <div class="fr" style="height:208px;margin-top:22px"><img class="ph" src="/_blob/eae75e3e666ff49408eb2035b117f662" alt="Cargo containers stacked in rows at a port" loading="lazy"></div>
+      <p class="meta" style="margin-top:18px;color:#2F4DD0">Sourcing strategy</p>
+      <p style="margin-top:8px;font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.22">Strategic Supplier Network &amp; Cost Optimization <span style="color:#6B6861">—</span></p>
+      <p style="margin-top:8px;font-size:15px;line-height:1.55;color:#3A3832">Suppliers chosen on landed cost and lead time, not list price.</p>
+    </article>
+
+    <article class="w reveal" style="padding-top:36px;padding-bottom:36px;border-top:1px solid rgba(20,20,20,.14)">
+      <h3 class="ar" style="font-size:34px">Digital<br>Transformation</h3>
+      <span class="badge" style="margin-top:14px;background:#C3E560;color:#141414">02</span>
+      <p style="margin-top:16px;font-size:15px;line-height:1.6;color:#3A3832">Turning operational challenges into digital opportunities. Exploring how AI, automation and connected systems can simplify complex workflows, improve data visibility and empower teams to work smarter. Bridging business requirements with technology to create practical solutions that drive efficiency and scalability.</p>
+      <div class="fr" style="height:208px;margin-top:22px"><img class="ph" src="/_blob/5f66c57dc17efd615553bcfcce33f8a1" alt="A wall of monitors showing live operational dashboards" loading="lazy"></div>
+      <p class="meta" style="margin-top:18px;color:#4F6B0C">Digital innovation</p>
+      <p style="margin-top:8px;font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.22">Building Smarter Systems &amp; Digital Workflows <span style="color:#6B6861">—</span></p>
+      <p style="margin-top:8px;font-size:15px;line-height:1.55;color:#3A3832">Integration, automation and AI, pointed at the work still done by hand.</p>
+    </article>
+
+    <article class="w reveal" style="padding-top:36px;padding-bottom:36px;border-top:1px solid rgba(20,20,20,.14)">
+      <h3 class="ar" style="font-size:34px">Operation<br>Management</h3>
+      <span class="badge" style="margin-top:14px;background:#F2B33D;color:#141414">03</span>
+      <p style="margin-top:16px;font-size:15px;line-height:1.6;color:#3A3832">Turning business objectives into coordinated execution. Managing people, processes and resources across multiple functions to ensure operational efficiency, service reliability and business continuity. Balancing daily operations with long-term improvements to keep the business moving forward.</p>
+      <div class="fr" style="height:208px;margin-top:22px"><img class="ph" src="/_blob/3127bc7a7c8cc2eae91a09e88f87db5d" alt="Workers moving through the aisles of a high-racked distribution centre" loading="lazy"></div>
+      <p class="meta" style="margin-top:18px;color:#8A5A00">Operational excellence</p>
+      <p style="margin-top:8px;font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.22">Driving Efficiency Through Operational Excellence <span style="color:#6B6861">—</span></p>
+      <p style="margin-top:8px;font-size:15px;line-height:1.55;color:#3A3832">Daily operations held steady while the long-term improvements land.</p>
+    </article>
+
+    <article class="w reveal" style="padding-top:36px;padding-bottom:36px;border-top:1px solid rgba(20,20,20,.14)">
+      <h3 class="ar" style="font-size:34px">Creative Design<br>&amp; Innovation</h3>
+      <span class="badge" style="margin-top:14px;background:#E85C3F;color:#141414">04</span>
+      <p style="margin-top:16px;font-size:15px;line-height:1.6;color:#3A3832">Exploring the intersection of creativity, design and technology. Transforming ideas into meaningful visual experiences through innovative thinking, design experimentation and digital creativity. Combining aesthetics with functionality to create solutions that are engaging, intuitive and purposeful.</p>
+      <div class="fr" style="height:208px;margin-top:22px"><img class="ph" src="/_blob/0239c8a0c53423078ade50125d21c6c8" alt="Fabric swatches and a colour palette laid out on a wooden floor" loading="lazy"></div>
+      <p class="meta" style="margin-top:18px;color:#B23A20">Design &amp; creative innovation</p>
+      <p style="margin-top:8px;font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.22">Turning Ideas Into Creative Experiences <span style="color:#6B6861">—</span></p>
+      <p style="margin-top:8px;font-size:15px;line-height:1.55;color:#3A3832">Ideas made visible, from packaging through to interface.</p>
+    </article>
+
+    <article class="w reveal" style="padding-top:36px;padding-bottom:36px;border-top:1px solid rgba(20,20,20,.14)">
+      <h3 class="ar" style="font-size:34px">Digital<br>Commerce</h3>
+      <span class="badge" style="margin-top:14px;background:#BFB4E8;color:#141414">05</span>
+      <p style="margin-top:16px;font-size:15px;line-height:1.6;color:#3A3832">Connecting technology, commerce and customer experience to create better digital buying journeys. Exploring how e-commerce platforms, digital tools and customer-centric experiences can transform traditional business models, streamline online operations and unlock new growth opportunities.</p>
+      <div class="fr" style="height:208px;margin-top:22px"><img class="ph" src="/_blob/c8c5f06750a280e2c4699f90382a7047" alt="A point-of-sale terminal on a marble counter" loading="lazy"></div>
+      <p class="meta" style="margin-top:18px;color:#5A42A8">E-commerce &amp; digital business</p>
+      <p style="margin-top:8px;font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.22">Creating Smarter Digital Commerce Experiences <span style="color:#6B6861">—</span></p>
+      <p style="margin-top:8px;font-size:15px;line-height:1.55;color:#3A3832">Storefronts built to convert, and to run without hand-work.</p>
+    </article>
+
+  </div>
+
+  <section aria-hidden="true" style="position:relative;z-index:2;overflow:hidden;padding:34px 0;border-top:1px solid rgba(20,20,20,.14);border-bottom:1px solid rgba(20,20,20,.14)">
+    <div class="marq" style="display:flex;align-items:center;gap:22px;width:max-content">
+      <span class="ar" style="font-size:42px;color:#8A5A00">OPERATIONS</span>
+      <span class="ar" style="font-size:42px;color:#8B8A82">DESIGN</span>
+      <span class="ar" style="font-size:42px;color:#2F4DD0">SUPPLY CHAIN</span>
+      <span class="ar" style="font-size:42px;color:#8B8A82">COMMERCE</span>
+      <span class="ar" style="font-size:42px;color:#4F6B0C">SYSTEMS</span>
+      <span class="ar" style="font-size:42px;color:#8B8A82">OPERATIONS</span>
+      <span class="ar" style="font-size:42px;color:#B23A20">DESIGN</span>
+      <span class="ar" style="font-size:42px;color:#8B8A82">SUPPLY CHAIN</span>
+      <span class="ar" style="font-size:42px;color:#5A42A8">COMMERCE</span>
+      <span class="ar" style="font-size:42px;color:#8B8A82">SYSTEMS</span>
+      <span class="ar" style="font-size:42px;color:#8A5A00">OPERATIONS</span>
+      <span class="ar" style="font-size:42px;color:#8B8A82">DESIGN</span>
+      <span class="ar" style="font-size:42px;color:#2F4DD0">SUPPLY CHAIN</span>
+      <span class="ar" style="font-size:42px;color:#8B8A82">COMMERCE</span>
+      <span class="ar" style="font-size:42px;color:#4F6B0C">SYSTEMS</span>
+      <span class="ar" style="font-size:42px;color:#8B8A82">OPERATIONS</span>
+      <span class="ar" style="font-size:42px;color:#B23A20">DESIGN</span>
+      <span class="ar" style="font-size:42px;color:#8B8A82">SUPPLY CHAIN</span>
+      <span class="ar" style="font-size:42px;color:#5A42A8">COMMERCE</span>
+      <span class="ar" style="font-size:42px;color:#8B8A82">SYSTEMS</span>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:2;padding:48px 0 52px">
+    <div class="w" style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding-bottom:20px">
+      <p style="font-size:19px;font-weight:500;letter-spacing:-.01em"><span style="font-weight:800">Experience —</span> the things that happened and are happening.</p>
+      <span class="meta" style="white-space:nowrap">← Scroll <span class="railArrow">→</span></span>
+    </div>
+    <div class="railWrap"><div class="rail">
+      <div class="fr"><img class="ph" style="object-position:left center" src="/_blob/ebdd949be8985ccd2fa2b50df41fb3df" alt="Two people recording a podcast episode at studio microphones, an audio editing timeline on the monitor behind them" loading="lazy"></div>
+      <div class="fr"><img class="ph" src="/_blob/408a062cd984d190c7fcd20447527a2e" alt="Four people holding an EcoSaver sign in front of the backdrop at a social enterprise week event" loading="lazy"></div>
+      <div class="fr"><img class="ph" src="/_blob/7e5d6ed91a58c2b4ac005a18692dd9ed" alt="Two people presenting a reusable lunchbox and wooden utensils at an exhibition stand" loading="lazy"></div>
+      <div class="fr"><img class="ph" src="/_blob/15cfc654b1968647eb04049fca6d675f" alt="A pop-up tasting cafe built inside a glass-walled studio, six people gathered at the counter" loading="lazy"></div>
+      <div class="fr"><img class="ph" src="/_blob/4cc368bbd09108d2c023da5993d05271" alt="A cover mockup for an independent magazine, photographed flat on a pale green ground" loading="lazy"></div>
+    </div></div>
+  </section>
+
+  <section id="studio" class="w reveal" style="position:relative;z-index:2;padding-top:52px;padding-bottom:56px;border-top:1px solid rgba(20,20,20,.14)">
+    <div class="fr" style="height:280px"><img class="ph" src="/_blob/a6979ca08c7a5a49896389f5389c712f" alt="A spiral notebook with handwritten dates open on a wooden desk beside a tablet" loading="lazy"></div>
+    <p class="meta" style="margin-top:26px;color:#5A42A8">Studio</p>
+    <h2 class="ar" style="margin-top:14px;font-size:32px;line-height:1.02">GK Design</h2>
+    <p style="margin-top:20px;font-size:15px;line-height:1.7;color:#3A3832">GK Design is an independent creative and digital solutions practice focused on turning ideas into practical, meaningful outcomes.</p>
+    <p style="margin-top:16px;font-size:15px;line-height:1.7;color:#3A3832">Working across creative design, digital experiences and business operations, I bring together different disciplines to help individuals and businesses communicate better, work smarter and bring their ideas to life.</p>
+    <p style="margin-top:16px;font-size:15px;line-height:1.7;color:#3A3832">From event concepts, graphic design and website development to workflow automation, process improvement and digital solutions, I enjoy exploring different challenges and finding the right approach for each project.</p>
+    <p style="margin-top:16px;font-size:15px;line-height:1.7;color:#3A3832">I believe good design goes beyond appearance, technology should solve real problems, and efficient processes create room for better ideas.</p>
+    <p style="margin-top:16px;font-size:15px;line-height:1.7;color:#3A3832">Whether it's designing a visual experience, developing a website, streamlining a workflow or building a more efficient way of working, GK Design is about making ideas work.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:26px">
+      <span class="badge" style="background:#E6EAFB;color:#2F4DD0">Think creatively</span>
+      <span class="badge" style="background:#EEF6D8;color:#4F6B0C">Build practically</span>
+      <span class="badge" style="background:#FCE7E1;color:#B23A20">Make things better</span>
+    </div>
+  </section>
+  <section id="ecosaver" class="w reveal" style="position:relative;z-index:2;padding-top:52px;padding-bottom:56px;border-top:1px solid rgba(20,20,20,.14)">
+    <div class="fr" style="height:280px"><img class="ph" src="/_blob/9686205de5645b97dab22991b6aaa6bb" alt="Rows of white reusable EcoSaver containers filled with rice, chicken and vegetables on a wooden table" loading="lazy"></div>
+    <p class="meta" style="margin-top:26px;color:#4F6B0C">Brand</p>
+    <h2 class="ar" style="margin-top:14px;font-size:32px;line-height:1.02">EcoSaver</h2>
+    <p style="margin-top:20px;font-size:15px;line-height:1.7;color:#3A3832">EcoSaver is a reusable food-container and tableware rental service for events, which I co-founded as an alternative to single-use packaging.</p>
+    <p style="margin-top:16px;font-size:15px;line-height:1.7;color:#3A3832">Events create a great deal of packaging waste in a very short time. Renting out containers and utensils, then taking them back for the next event, keeps them in use — and the goal throughout was to make reuse the practical choice rather than the inconvenient one.</p>
+    <p style="margin-top:16px;font-size:15px;line-height:1.7;color:#3A3832">Much of the work went into the materials themselves: what the containers and utensils are made from, which is what decides whether a reusable product is genuinely better than the thing it replaces.</p>
+    <p style="margin-top:16px;font-size:15px;line-height:1.7;color:#3A3832">Getting it adopted mattered as much as building it. We worked with private companies and restaurants to bring the service to more people, and the city government backed it with support and orders.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:26px">
+      <span class="badge" style="background:#EEF6D8;color:#4F6B0C">Replace single-use</span>
+      <span class="badge" style="background:#E6EAFB;color:#2F4DD0">Choose better materials</span>
+      <span class="badge" style="background:#FBEBCB;color:#8A5A00">Make reuse practical</span>
+    </div>
+  </section>
+
+
+  <section class="w" style="position:relative;z-index:2;padding-top:52px;padding-bottom:56px;border-top:1px solid rgba(20,20,20,.14)">
+    <p class="meta reveal" style="margin-bottom:8px;color:#8A5A00">Selected experience</p>
+    <div class="xp reveal">
+      <span class="mono" style="font-size:11px;color:#6B6861">Sep 2026 — Present</span>
+      <p style="margin-top:7px;font-size:17px;font-weight:500">Project &amp; Digital Commerce Executive III</p>
+      <p style="margin-top:3px;font-size:15px;color:#3A3832">Cranberry International</p>
+    </div>
+    <div class="xp reveal">
+      <span class="mono" style="font-size:11px;color:#6B6861">Apr 2025 — Aug 2026</span>
+      <p style="margin-top:7px;font-size:17px;font-weight:500">Supply Chain Executive III</p>
+      <p style="margin-top:3px;font-size:15px;color:#3A3832">Cranberry International</p>
+    </div>
+    <div class="xp reveal">
+      <span class="mono" style="font-size:11px;color:#6B6861">May 2024 — Mar 2025</span>
+      <p style="margin-top:7px;font-size:17px;font-weight:500">Supply Chain Executive II</p>
+      <p style="margin-top:3px;font-size:15px;color:#3A3832">Cranberry International</p>
+    </div>
+    <div class="xp reveal" style="border-bottom:1px solid rgba(20,20,20,.14)">
+      <span class="mono" style="font-size:11px;color:#6B6861">Jun 2023 — Mar 2024</span>
+      <p style="margin-top:7px;font-size:17px;font-weight:500">Strategy &amp; Process Improvement Specialist</p>
+      <p style="margin-top:3px;font-size:15px;color:#3A3832">ShiSei International Limited</p>
+    </div>
+  </section>
+
+  <footer id="contact" class="w" style="position:relative;z-index:2;border-top:1px solid rgba(20,20,20,.14);padding-top:60px;padding-bottom:104px">
+    <h2 class="ar reveal" style="font-size:40px;line-height:1">Let's talk about the work.</h2>
+    <p style="margin-top:26px;font-size:15px;line-height:1.7;color:#3A3832">A role, a project, or a process costing more than it should — tell me where it breaks and I'll tell you what I'd do about it.</p>
+    <a class="pill dark" href="mailto:kok_gerrard@hotmail.com" style="margin-top:24px">Contact
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6"></path></svg>
+    </a>
+    <div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(20,20,20,.14);padding:16px 0;margin-top:32px">
+      <span class="meta">Email</span><a href="mailto:kok_gerrard@hotmail.com" style="font-size:14px">kok_gerrard@hotmail.com</a>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(20,20,20,.14);padding:16px 0">
+      <span class="meta">LinkedIn</span><a href="https://www.linkedin.com/in/gerrardkok/" target="_blank" rel="noopener" style="font-size:14px">in/gerrardkok</a>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(20,20,20,.14);border-bottom:1px solid rgba(20,20,20,.14);padding:16px 0">
+      <span class="meta">Based in</span><span style="font-size:14px;color:#3A3832">Kuala Lumpur, Malaysia</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:7px;padding-top:36px">
+      <span class="meta">© 2026 Gerrard Kok</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":7500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

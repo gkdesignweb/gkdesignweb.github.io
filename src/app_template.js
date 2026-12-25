@@ -1,0 +1,135 @@
+/* Gerrard Kok — portfolio. Case-study drawer, keyboard navigation, copy email. */
+(function () {
+  'use strict';
+
+  var PROJECTS = /*__PROJECTS__*/;
+  var EMAIL = 'kok_gerrard@hotmail.com';
+  var mount = document.getElementById('drawerMount');
+  var open = null;
+  var lastFocus = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function drawerHTML(i) {
+    var c = PROJECTS[i];
+    var n = PROJECTS.length;
+    var prev = PROJECTS[(i - 1 + n) % n];
+    var next = PROJECTS[(i + 1) % n];
+    var label = c.problemLabel || 'Key focus areas';
+    var bullets = (c.bullets || []).map(function (b) {
+      return '<div style="display:grid;grid-template-columns:36px 1fr;gap:16px;border-top:1px solid rgba(20,20,20,.14);padding:16px 0">'
+           +   '<span class="mono" style="font-size:11px;color:' + c.ink + '">' + esc(b.n) + '</span>'
+           +   '<span style="font-size:16px;line-height:1.65;color:#3A3832">' + esc(b.text) + '</span>'
+           + '</div>';
+    }).join('');
+    var prose = c.problem
+      ? '<p style="font-size:17px;line-height:1.7;max-width:54ch">' + esc(c.problem) + '</p>' : '';
+
+    return '<div style="position:fixed;inset:0;z-index:70">'
+      + '<button class="scrim" type="button" aria-label="Close case study" data-close style="position:absolute;inset:0;width:100%;height:100%;background:rgba(20,20,20,.38);cursor:default"></button>'
+      + '<div class="drawer" role="dialog" aria-modal="true" aria-label="' + esc(c.title) + '" tabindex="-1" style="position:absolute;top:0;right:0;height:100%;width:min(780px,95vw);background:#F4F3F0;overflow-y:auto;outline:none">'
+      +   '<div class="drawerHead" style="position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;background:' + c.fill + ';color:' + c.on + ';padding:14px 44px">'
+      +     '<span class="mono" style="font-size:11px;letter-spacing:.14em">' + esc(c.no) + ' / ' + n + '</span>'
+      +     '<div style="display:flex;align-items:center;gap:8px">'
+      +       '<button type="button" data-step="-1" aria-label="Previous project" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:999px;border:1.5px solid ' + c.line + ';font-size:14px">&#8592;</button>'
+      +       '<button type="button" data-step="1" aria-label="Next project" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:999px;border:1.5px solid ' + c.line + ';font-size:14px">&#8594;</button>'
+      +       '<button type="button" data-close style="display:inline-flex;align-items:center;min-height:44px;margin-left:6px;padding:0 20px;border-radius:999px;border:1.5px solid ' + c.line + ';font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500">Close<span class="escHint"> &middot; Esc</span></button>'
+      +     '</div>'
+      +   '</div>'
+      +   '<div class="drawerPad" style="padding:52px 44px 88px">'
+      +     '<p class="meta" style="color:' + c.ink + '">' + esc(c.discipline) + '</p>'
+      +     '<h3 class="ar" style="margin-top:18px;font-size:clamp(30px,4vw,50px);line-height:.98">' + esc(c.title) + '</h3>'
+      +     '<p style="margin-top:22px;font-size:16px;line-height:1.75;color:#3A3832;max-width:54ch">' + esc(c.summary) + '</p>'
+      +     '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 40px">'
+      +       '<span class="badge" style="background:' + c.tint + ';color:' + c.ink + '">' + esc(c.role) + '</span>'
+      +     '</div>'
+      +     '<div class="fr" style="height:330px"><img class="ph" src="' + esc(c.img) + '" alt="' + esc(c.alt) + '"></div>'
+      +     '<p class="meta" style="margin:48px 0 12px;color:' + c.ink + '">' + esc(label) + '</p>'
+      +     prose + bullets
+      +     '<div class="fr" style="height:290px;margin-top:46px"><img class="ph" src="' + esc(c.img2) + '" alt="' + esc(c.alt2) + '"></div>'
+      +     '<div style="display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(20,20,20,.14);margin-top:56px;padding-top:20px">'
+      +       '<button class="meta" type="button" data-step="-1" style="min-height:44px;max-width:45%">&#8592; ' + esc(prev.title) + '</button>'
+      +       '<button class="meta" type="button" data-step="1" style="min-height:44px;max-width:45%;text-align:right">' + esc(next.title) + ' &#8594;</button>'
+      +     '</div>'
+      +   '</div>'
+      + '</div></div>';
+  }
+
+  function render() {
+    if (open === null) {
+      mount.innerHTML = '';
+      document.body.style.overflow = '';
+      if (lastFocus) { lastFocus.focus(); lastFocus = null; }
+      return;
+    }
+    mount.innerHTML = drawerHTML(open);
+    document.body.style.overflow = 'hidden';
+    var d = mount.querySelector('.drawer');
+    if (d) { d.scrollTop = 0; d.focus(); }
+  }
+
+  function show(i) {
+    if (open === null) lastFocus = document.activeElement;
+    open = i;
+    render();
+  }
+  function close() { open = null; render(); }
+  function step(d) {
+    if (open === null) return;
+    show((open + d + PROJECTS.length) % PROJECTS.length);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-case],[data-close],[data-step],#copyBtn') : null;
+    if (!t) return;
+    if (t.id === 'copyBtn') {
+      e.preventDefault();
+      var done = function () {
+        t.textContent = 'Email copied';
+        setTimeout(function () { t.textContent = 'Contact me'; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL).then(done, function () {
+          window.location.href = 'mailto:' + EMAIL;
+        });
+      } else {
+        window.location.href = 'mailto:' + EMAIL;
+      }
+      return;
+    }
+    if (t.hasAttribute('data-case')) { e.preventDefault(); show(parseInt(t.getAttribute('data-case'), 10)); return; }
+    if (t.hasAttribute('data-close')) { e.preventDefault(); close(); return; }
+    if (t.hasAttribute('data-step')) { e.preventDefault(); step(parseInt(t.getAttribute('data-step'), 10)); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (open === null) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  });
+
+  /* Swiping sideways moves between cases. The guards matter: the drawer
+     scrolls vertically, so only a clearly horizontal gesture counts. */
+  (function () {
+    var x0 = null, y0 = 0, t0 = 0;
+    document.addEventListener('touchstart', function (e) {
+      if (open === null || e.touches.length !== 1) { x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (open === null || x0 === null) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - x0, dy = t.clientY - y0;
+      x0 = null;
+      if (Date.now() - t0 > 700) return;              /* a slow drag is not a swipe */
+      if (Math.abs(dx) < 60) return;                  /* too short to be deliberate */
+      if (Math.abs(dx) < Math.abs(dy) * 1.6) return;  /* mostly vertical: let it scroll */
+      step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  })();
+})();
