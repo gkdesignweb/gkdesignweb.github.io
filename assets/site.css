@@ -571,5 +571,28 @@ footer#contact{padding-bottom:118px!important}
 .gkchar.vid-on .gkvid{opacity:1}
 .gkchar.vid-on>img{opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1)}
 
+/* Custom cursor, after yourcreative.com.au: a soft grey disc tracking the
+   pointer that collapses to a dot inside a ring over anything clickable.
+   Their version recolours to white over links, which works on their dark
+   theme; on this near-white ground it would vanish, so the hover state is
+   carried by shape -- ring plus dot -- which reads on the page ground and on
+   the black nav pill alike.
+   Pointer devices wider than 1024px only. A touch screen has no cursor to
+   replace, and hiding the real one there would leave nothing at all. */
+@media (hover:hover) and (pointer:fine) and (min-width:1025px){
+html.gkcur,html.gkcur *{cursor:none}
+.gkcursor{position:fixed;top:-15px;left:-15px;width:30px;height:30px;border-radius:50%;
+  border:1px solid rgba(100,100,100,0);pointer-events:none;z-index:10000;opacity:0;
+  transition:opacity .25s ease,border-color .2s ease;will-change:transform}
+.gkcursor.on{opacity:1}
+.gkcursor i{position:absolute;inset:0;border-radius:inherit;background:rgba(100,100,100,.55);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  transition:transform .4s cubic-bezier(.22,1,.36,1),background .4s ease}
+.gkcursor.link{border-color:rgba(100,100,100,.55)}
+.gkcursor.link i{transform:scale(.32);background:rgba(100,100,100,.85)}
+.gkcursor.down i{transform:scale(.78)}
+}
+@media (prefers-reduced-motion:reduce){.gkcursor{display:none}}
+
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html{scroll-padding-top:96px}

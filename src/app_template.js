@@ -186,4 +186,45 @@
     if (document.readyState === 'complete') setTimeout(start, 700);
     else window.addEventListener('load', function () { setTimeout(start, 700); });
   })();
+  /* ---- custom cursor --------------------------------------------------
+     Built in script, not markup, so a browser with JS off keeps its own
+     pointer rather than losing it to the cursor:none rule -- that rule is
+     only applied once this element exists to replace it. */
+  (function () {
+    if (!window.matchMedia) return;
+    if (!matchMedia('(hover:hover) and (pointer:fine) and (min-width:1025px)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var el = document.createElement('div');
+    el.className = 'gkcursor';
+    el.setAttribute('aria-hidden', 'true');
+    el.appendChild(document.createElement('i'));
+    document.body.appendChild(el);
+    document.documentElement.classList.add('gkcur');
+
+    var x = 0, y = 0, frame = null;
+    function paint() {
+      frame = null;
+      el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    }
+    document.addEventListener('mousemove', function (e) {
+      x = e.clientX; y = e.clientY;
+      if (el.className.indexOf(' on') === -1) el.classList.add('on');
+      /* one paint per frame however fast the pointer reports */
+      if (!frame) frame = requestAnimationFrame(paint);
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', function () { el.classList.remove('on'); });
+    document.addEventListener('mouseenter', function () { el.classList.add('on'); });
+    document.addEventListener('mousedown', function () { el.classList.add('down'); }, { passive: true });
+    document.addEventListener('mouseup', function () { el.classList.remove('down'); }, { passive: true });
+
+    var SEL = 'a,button,[role="button"],input,textarea,select,summary,label';
+    document.addEventListener('mouseover', function (e) {
+      if (e.target.closest && e.target.closest(SEL)) el.classList.add('link');
+    }, { passive: true });
+    document.addEventListener('mouseout', function (e) {
+      if (e.target.closest && e.target.closest(SEL)) el.classList.remove('link');
+    }, { passive: true });
+  })();
 })();
