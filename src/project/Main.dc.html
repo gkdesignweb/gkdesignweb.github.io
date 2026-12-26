@@ -80,16 +80,15 @@ h1,h2,h3,p{margin:0}
 /* The share button sits over the front face, so it is a SIBLING of the
    hit area, never inside it: a button inside a button is invalid and the
    inner one stops being clickable. */
-/* No z-index and no backface-visibility of its own. Either one makes this
-   a stacking context, and a stacking context inside a face is not culled
-   with it in WebKit -- which is how the icon came to paint through the
-   back of the card, mirrored. position:absolute already puts it above
-   the hit area, which is a static block, so the z-index bought nothing. */
+/* This button is a sibling of .cardInner, not a child of a face, so it is
+   not in the rotating 3D subtree at all -- nothing here depends on WebKit
+   culling a backface. It comes after .cardInner in the markup and both are
+   absolutely positioned, so it paints on top without a z-index. */
 .cardShare{position:absolute;top:13px;right:13px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:#141414;color:#F4F3F0;transition:background .5s cubic-bezier(.22,1,.36,1),visibility 0s linear .09s}
-/* And it is hidden outright as the card passes edge-on, rather than
-   waiting for the face's own .41s. The easing is heavily front-loaded,
-   so 90deg falls at about .09s -- the one moment the card is zero pixels
-   wide, which makes the switch invisible in both directions. */
+/* It still goes as the card passes edge-on: the back has its own Share in
+   the footer, and this one would land on "GET IN TOUCH". The easing is
+   heavily front-loaded, so 90deg falls at about .09s -- the one moment the
+   card is zero pixels wide, which hides the switch in both directions. */
 .cardFrame.flipped .cardShare{visibility:hidden}
 /* The front button has no room for a word, so it reports a copied link
    by swapping the arrow for a tick. The one on the back has a label. */
@@ -1009,9 +1008,6 @@ html.gkcur,html.gkcur *{cursor:none}
                 </div>
               </div>
             </button>
-            <button class="cardShare" onClick="{{share}}" aria-label="Share this page">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="arrow"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick"><path d="m5 13 4 4L19 7"></path></svg>
-            </button>
           </div>
 
           <div class="cardFace back">
@@ -1046,6 +1042,14 @@ html.gkcur,html.gkcur *{cursor:none}
           </div>
 
         </div>
+
+        <!-- Outside .cardInner on purpose. Inside it, this button sat in a 3D
+             subtree and Safari kept painting it through the back of the card,
+             mirrored, however it was culled or hidden. Out here it is an
+             ordinary flat button over the card and cannot rotate at all. -->
+        <button class="cardShare" onClick="{{share}}" aria-label="Share this page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="arrow"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick"><path d="m5 13 4 4L19 7"></path></svg>
+        </button>
       </div>
     </div>
   </sc-if>

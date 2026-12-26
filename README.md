@@ -209,15 +209,18 @@ Three things about it are easy to break:
 - **pointer-events switch with the flip, not just the paint.** A hidden
   backface still takes clicks in Safari, which would leave an invisible
   e-mail link sitting over the front of the card.
-- **Give the Share icon no stacking context, and no timing of its own that
-  outlasts the edge-on moment.** A stacking context inside a face is not
-  culled with it in WebKit, so the icon painted straight through the back of
-  the card, mirrored, across the name. It carries neither `z-index` nor its
-  own `backface-visibility` now -- `position:absolute` already puts it above
-  the hit area, which is a static block -- and on top of that it is hidden
-  outright from `.09s`, which is where the front-loaded easing puts 90deg.
-  The card is zero pixels wide at that instant, so the switch cannot be seen
-  going either way.
+- **The Share icon lives OUTSIDE `.cardInner`,** as its sibling, not inside
+  a face. Inside, it was in the rotating 3D subtree and Safari painted it
+  through the back of the card, mirrored, across the name -- first at rest,
+  then for a third of a second during the flip. Removing its `z-index` and
+  its own `backface-visibility` was not enough; nothing that relies on WebKit
+  culling a backface is. Out here it has no transform at all, so there is no
+  backface to cull. It comes after `.cardInner` in the markup and both are
+  absolutely positioned, so it still paints on top without a `z-index`, and
+  it is still the topmost element at its own centre on both widths.
+  It is hidden from `.09s` anyway, where the front-loaded easing puts 90deg,
+  because the back has its own Share in the footer and this one would land
+  on "GET IN TOUCH".
 - **Each face is also hidden with `visibility`,** delayed by half the flip so
   it only goes once it has turned away. Both delays are zeroed under reduced
   motion, where there is no flip to wait for.
