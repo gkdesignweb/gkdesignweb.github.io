@@ -83,7 +83,8 @@ DEFRINGE='[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2]
 # edge pixels against 109,269, at a mean luma of 32 against 138.
 #
 # src/compose.py does two things the master needs: drops its first 12 frames
-# and pads the canvas 128px to the left. src/decon.py then lifts the black
+# and pads the canvas 128px to the left. src/cutgap.py then opens the one
+# patch of backdrop that can be cut safely, and src/decon.py lifts the black
 # ring off the silhouette. See the notes below.
 
 MASTER=~/Downloads/creator_transparent_background.mov
@@ -93,21 +94,21 @@ RAW="-f rawvideo -pix_fmt rgba -s 896x1344 -r 24"
 # Chrome and Firefox. crf 48, not the 40 the webm derivative needed: the
 # master carries real detail, so 40 lands at 1.97 MB for no visible gain.
 ffmpeg -i $MASTER -vf "$TRIM" -f rawvideo -pix_fmt rgba - \
-  | python3 -I src/compose.py | python3 -I src/decon.py \
+  | python3 -I src/compose.py | python3 -I src/cutgap.py | python3 -I src/decon.py \
   | ffmpeg -y $RAW -i - -an \
       -c:v libvpx-vp9 -pix_fmt yuva420p -crf 48 -b:v 0 -row-mt 1 -cpu-used 4 assets/figure.webm
 
 # Safari and iOS. hvc1 is what makes Safari accept it, and the premultiply is
 # not optional -- see the note further down.
 ffmpeg -i $MASTER -vf "$TRIM" -f rawvideo -pix_fmt rgba - \
-  | python3 -I src/compose.py | python3 -I src/decon.py \
+  | python3 -I src/compose.py | python3 -I src/cutgap.py | python3 -I src/decon.py \
   | ffmpeg -y $RAW -i - -vf premultiply=inplace=1 -an \
       -c:v hevc_videotoolbox -alpha_quality 0.4 -tag:v hvc1 -pix_fmt bgra -q:v 45 assets/figure.mov
 
 # The still MUST be the first frame of the finished clip, flattened onto the
 # page ground. Any other image and you see it swap when the video fades in.
 ffmpeg -i $MASTER -vf "$TRIM" -f rawvideo -pix_fmt rgba - \
-  | python3 -I src/compose.py | python3 -I src/decon.py \
+  | python3 -I src/compose.py | python3 -I src/cutgap.py | python3 -I src/decon.py \
   | ffmpeg -y -f rawvideo -pix_fmt rgba -s 896x1344 -i - -filter_complex \
       "color=c=0xF5F3F0:s=896x1344[bg];[bg][0:v]overlay=format=auto,scale=768:1152:flags=area" \
       -frames:v 1 -pix_fmt yuvj444p -q:v 2 assets/figure-body.jpg
@@ -207,11 +208,40 @@ put it out of sync. Copy it in, do not composite it: the strip it lands on is
 empty, and running source-over there squares the layer's own alpha, turning a
 leaf edge at 200 into 157 and costing about 270 of its 3,454 solid pixels.
 
+## The wedge between the plant and the laptop
+
+The matte left a solid black wedge of backdrop there, about 1,900px, where
+the page should show through. src/cutgap.py opens it.
+
+It is NAMED, not detected, from one seed inside it, because detection does
+not work on this material: a whole-frame scan for near-black opaque regions
+returns the coat at 46,502px, the hair at 29,199 and the chair at 15,041
+alongside it. Two of its near neighbours look just like it to any rule and
+are artwork -- the dark between the plant stems (916px) and the laptop's
+contact shadow (1,202px). Cutting either punches a white hole through the
+picture; both were rendered and looked at before being ruled out.
+
+The threshold is 60 and that matters. The plant animates -- only the 128px
+strip painted in on the left is a still -- so its stems sway, and at a
+cut-off of 90 the dark between them touches the wedge on 58 of the 231
+frames and the fill escapes into the plant, at 2,500-2,810px against the
+wedge's own ~1,900, which is not far enough off to catch by size. Anywhere
+from 30 to 70 never leaks: across 77 sampled frames the size varies by 14 to
+22px in total. 60 is the middle of that plateau.
+
+Every frame is checked against the expected size and skipped rather than
+guessed at if it does not match, and the fill is walled inside y 500-630,
+x 200-300. Verified over the whole clip: 1,898 to 1,915px cut per frame,
+with zero alpha changes outside that box on any of them.
+
 ## What is still wrong with the artwork
 
 The channel between the left shoe and the chair leg is black, and so are a few
 other narrow gaps. That is the original backdrop: the supplied matte never cut
-those gaps open, and they are fully opaque, so erosion cannot reach them.
+those gaps open, and they are fully opaque, so erosion cannot reach them. They
+are not named in cutgap.py because, unlike the wedge, they sit right against
+the shoe and the chair and there is no seed point that is unambiguously in the
+backdrop rather than in the artwork.
 
 It is in the ProRes master too, at the same pixels (rgb 3,1,0 and 10,0,0 at
 alpha 255), so no amount of re-encoding touches it, and the 12-bit alpha gives
