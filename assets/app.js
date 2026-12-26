@@ -99,6 +99,47 @@
     }
   }
 
+  /* The share button hands the page to the OS share sheet where there is
+     one, and otherwise copies the link. Either way what gets shared is the
+     canonical URL, not whatever query string the tab happens to carry. */
+  function shareSite(btn) {
+    var link = document.querySelector('link[rel="canonical"]');
+    var url = (link && link.href) || (location.origin + location.pathname);
+    var label = btn.querySelector('[data-sharelabel]');
+    function flash(t) {
+      if (!label) return;
+      var was = label.textContent;
+      label.textContent = t;
+      setTimeout(function () { label.textContent = was === t ? 'Share' : was; }, 1800);
+    }
+    if (navigator.share) {
+      // Dismissing the sheet rejects, which is not an error worth reporting.
+      navigator.share({ title: 'Gerrard Kok',
+                        text: 'Supply Chain \u00b7 Operations \u00b7 Digital Commerce',
+                        url: url }).catch(function () { });
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { flash('Link copied'); }, fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      // execCommand is gone from the spec but still works where the async
+      // clipboard is blocked, which is the only case that reaches here.
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { }
+      document.body.removeChild(ta);
+      flash(ok ? 'Link copied' : url.replace(/^https?:\/\//, ''));
+    }
+  }
+
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-case],[data-close],[data-step],#copyBtn') : null;
     if (!t) return;
@@ -147,12 +188,13 @@
 
     document.addEventListener('click', function (e) {
       var t = e.target.closest
-        ? e.target.closest('#cardOpen,[data-cardclose],[data-cardflip],#cardCopy') : null;
+        ? e.target.closest('#cardOpen,[data-cardclose],[data-cardflip],#cardCopy,#cardShare') : null;
       if (!t) return;
       e.preventDefault();
       if (t.id === 'cardOpen') { openCard(); return; }
       if (t.hasAttribute('data-cardclose')) { closeCard(); return; }
       if (t.id === 'cardCopy') { copyEmail(t); return; }
+      if (t.id === 'cardShare') { shareSite(t); return; }
       frame.classList.toggle('flipped');
     });
 

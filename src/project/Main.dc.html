@@ -68,6 +68,11 @@ h1,h2,h3,p{margin:0}
 .cardFrame.flipped .cardFace.back{pointer-events:auto}
 .cardFrame.flipped .cardFace.front{pointer-events:none}
 .cardHit{display:block;width:100%;height:100%;text-align:left;cursor:pointer}
+/* The share button sits over the front face, so it is a SIBLING of the
+   hit area, never inside it: a button inside a button is invalid and the
+   inner one stops being clickable. */
+.cardShare{position:absolute;top:13px;right:13px;z-index:2;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:9px 15px;border-radius:999px;background:#141414;color:#F4F3F0;font-size:10px;letter-spacing:.11em;text-transform:uppercase;font-weight:500;transition:background .5s cubic-bezier(.22,1,.36,1)}
+.cardShare:hover{background:#2F4DD0}
 .cardName{font-size:40px}
 .cardTag{font-size:14px;line-height:1.45;color:#3A3832}
 .cardRow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-top:1px solid rgba(20,20,20,.14);padding:10px 0}
@@ -566,7 +571,7 @@ h1,h2,h3,p{margin:0}
    stops being a 3D sweep. */
 .cardInner{transition:none}
 
-.fr .ph,.dark,.ico,.navpill a,.navpill button,.lnk{transition:none}
+.fr .ph,.dark,.ico,.navpill a,.navpill button,.lnk,.cardShare{transition:none}
 }
 
 @media (max-width:560px){
@@ -588,10 +593,13 @@ footer#contact{padding-bottom:118px!important}
    only needs room for the figure over three lines of type. */
 .cardFrame{aspect-ratio:1/1}
 .cardFront{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:16px 20px}
-.cardFigure{height:auto;width:62%;max-height:48%;align-self:center}
+/* Left, not centred: centred, the character's head came within 10px of the
+   share button on a 320px screen. Left also echoes the desktop face. */
+.cardFigure{height:auto;width:58%;max-height:46%;align-self:flex-start;margin-left:-2%}
 .cardName{font-size:29px}
 .cardTag{font-size:12.5px}
 .cardRow{padding:9px 0}
+.cardShare{top:10px;right:10px;padding:8px 12px;font-size:9.5px;min-height:32px}
 /* kok_gerrard@hotmail.com is the widest thing on the back, and at 14px it
    runs past the edge of a 320px phone. */
 .cardRow a,.cardRow span:last-child{font-size:13px!important}
@@ -976,6 +984,10 @@ html.gkcur,html.gkcur *{cursor:none}
                 </div>
               </div>
             </button>
+            <button class="cardShare" onClick="{{share}}" aria-label="Share this page">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg>
+              <span data-sharelabel>{{shareLabel}}</span>
+            </button>
           </div>
 
           <div class="cardFace back">
@@ -1019,7 +1031,7 @@ html.gkcur,html.gkcur *{cursor:none}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { open: null, copied: false, card: false, flip: false };
+    this.state = { open: null, copied: false, card: false, flip: false, shared: false };
     this.focused = false;
     this.cardFocused = false;
   }
@@ -1232,6 +1244,12 @@ class Component extends DCLogic {
         self.setState({ card: false, flip: false });
       },
       flipCard: function () { self.setState({ flip: !self.state.flip }); },
+      shareLabel: this.state.shared ? 'Link copied' : 'Share',
+      share: function () {
+        try { navigator.clipboard.writeText('https://gkdesignweb.github.io/'); } catch (err) { }
+        self.setState({ shared: true });
+        setTimeout(function () { self.setState({ shared: false }); }, 1800);
+      },
       cardKey: function (e) {
         if (e.key === 'Escape') { e.preventDefault(); self.cardFocused = false; self.setState({ card: false, flip: false }); }
         else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); self.setState({ flip: !self.state.flip }); }

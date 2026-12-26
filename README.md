@@ -185,6 +185,18 @@ over to the contact rows.
 The front is rebuilt in markup rather than being the og.jpg itself, so the
 type stays crisp and selectable and the layout can stack on a phone.
 
+A Share button sits in the front's top-right corner. Where the browser has
+the Web Share API it hands the page to the OS share sheet; otherwise it
+copies the link and says so. Either way it shares the canonical URL from the
+page head, not whatever query string the tab happens to carry. That button is
+a SIBLING of the flip hit area, never inside it: a button inside a button is
+invalid and the inner one stops being clickable.
+
+The preview that appears when the link is pasted comes from the og: and
+twitter: meta in `build.py` -- og:image points at the absolute URL of
+assets/og.jpg at 1200x630, and twitter:card is summary_large_image. The
+card's front deliberately repeats that image, so the two match.
+
 Three things about it are easy to break:
 
 - **perspective sits on `.cardFrame`, preserve-3d on `.cardInner`.** A
@@ -199,7 +211,9 @@ Three things about it are easy to break:
   is pulled out, because the drawer block is found with
   `rindex('</sc-if>')` and the card would otherwise be the last match.
 
-On a phone the card turns square and the front stacks. A 1200x630 card is
+On a phone the card turns square, the front stacks, and the figure moves to
+the left -- centred, the character's head came within 10px of the Share
+button on a 320px screen. A 1200x630 card is
 181px tall on a 375px screen, which the contact rows do not fit into, and both
 faces have to share one box.
 

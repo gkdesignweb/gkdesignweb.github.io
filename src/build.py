@@ -124,6 +124,8 @@ for a, b in (
         (' ref="{{cardRef}}" onKeyDown="{{cardKey}}"', ''),
         ('onClick="{{closeCard}}"', 'type="button" data-cardclose="1"'),
         ('onClick="{{flipCard}}"', 'type="button" data-cardflip="1"'),
+        ('onClick="{{share}}"', 'type="button" id="cardShare"'),
+        ('{{shareLabel}}', 'Share'),
         # The top bar's copy button is replaced further down by a global
         # replace of this exact string, so the card's copy of it has to be
         # given its own id here or the two would share one.
