@@ -67,7 +67,17 @@ h1,h2,h3,p{margin:0}
 /* The share button sits over the front face, so it is a SIBLING of the
    hit area, never inside it: a button inside a button is invalid and the
    inner one stops being clickable. */
-.cardShare{position:absolute;top:13px;right:13px;z-index:2;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:#141414;color:#F4F3F0;transition:background .5s cubic-bezier(.22,1,.36,1)}
+/* No z-index and no backface-visibility of its own. Either one makes this
+   a stacking context, and a stacking context inside a face is not culled
+   with it in WebKit -- which is how the icon came to paint through the
+   back of the card, mirrored. position:absolute already puts it above
+   the hit area, which is a static block, so the z-index bought nothing. */
+.cardShare{position:absolute;top:13px;right:13px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:#141414;color:#F4F3F0;transition:background .5s cubic-bezier(.22,1,.36,1),visibility 0s linear .09s}
+/* And it is hidden outright as the card passes edge-on, rather than
+   waiting for the face's own .41s. The easing is heavily front-loaded,
+   so 90deg falls at about .09s -- the one moment the card is zero pixels
+   wide, which makes the switch invisible in both directions. */
+.cardFrame.flipped .cardShare{visibility:hidden}
 /* The front button has no room for a word, so it reports a copied link
    by swapping the arrow for a tick. The one on the back has a label. */
 .cardShare .tick,.cardShare.ok .arrow{display:none}

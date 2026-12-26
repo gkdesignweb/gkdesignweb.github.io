@@ -209,13 +209,18 @@ Three things about it are easy to break:
 - **pointer-events switch with the flip, not just the paint.** A hidden
   backface still takes clicks in Safari, which would leave an invisible
   e-mail link sitting over the front of the card.
-- **backface-visibility is not enough on its own.** A positioned, z-indexed
-  child is not reliably culled with the face it sits on: the Share icon
-  painted straight through the back of the card, mirrored, across the name.
-  Each face is now hidden outright with `visibility`, delayed by half the
-  flip so it only goes once it has turned away. That does not depend on the
-  culling working at all. The delay is zeroed under reduced motion, where
-  there is no flip to wait for.
+- **Give the Share icon no stacking context, and no timing of its own that
+  outlasts the edge-on moment.** A stacking context inside a face is not
+  culled with it in WebKit, so the icon painted straight through the back of
+  the card, mirrored, across the name. It carries neither `z-index` nor its
+  own `backface-visibility` now -- `position:absolute` already puts it above
+  the hit area, which is a static block -- and on top of that it is hidden
+  outright from `.09s`, which is where the front-loaded easing puts 90deg.
+  The card is zero pixels wide at that instant, so the switch cannot be seen
+  going either way.
+- **Each face is also hidden with `visibility`,** delayed by half the flip so
+  it only goes once it has turned away. Both delays are zeroed under reduced
+  motion, where there is no flip to wait for.
 - **It ships in the page hidden, not rendered at runtime.** Nothing about it
   varies, so `build.py` unwraps its `sc-if` into static markup with ids and
   `app.js` only shows and flips it. That unwrapping runs *before* the drawer
