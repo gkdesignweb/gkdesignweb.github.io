@@ -75,33 +75,23 @@ ignored. At `0.9` the output came out larger than the source.
 ```bash
 DEFRINGE='[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2];[v2][al]alphamerge[out]'
 
-# The three assets all run the same two-stage clean-up: erosion on the alpha
-# plane for the soft fringe, then src/defringe.py for the opaque black that
-# erosion cannot see. See "Why defringe.py exists" below.
-
-ERODE='[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2];[v2][al]alphamerge[out]'
-RAW='-f rawvideo -pix_fmt rgba -s 896x1344'
-
 # Chrome and Firefox
-ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -filter_complex "$ERODE" -map '[out]' -f rawvideo -pix_fmt rgba - \
-  | python3 -I src/defringe.py ground \
-  | ffmpeg -y $RAW -r 24 -i - -an \
-      -c:v libvpx-vp9 -pix_fmt yuva420p -crf 50 -b:v 0 -row-mt 1 -cpu-used 4 assets/figure.webm
+ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -filter_complex "$DEFRINGE" -map '[out]' -an \
+  -c:v libvpx-vp9 -pix_fmt yuva420p -crf 40 -b:v 0 -row-mt 1 -cpu-used 4 assets/figure.webm
 
-# Safari and iOS. hvc1 is what makes Safari accept it, and the premultiply is
-# not optional -- see the note further down.
-ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -filter_complex "$ERODE" -map '[out]' -f rawvideo -pix_fmt rgba - \
-  | python3 -I src/defringe.py ground \
-  | ffmpeg -y $RAW -r 24 -i - -vf premultiply=inplace=1 -an \
-      -c:v hevc_videotoolbox -alpha_quality 0.4 -tag:v hvc1 -pix_fmt bgra -q:v 45 assets/figure.mov
+# Safari and iOS. hvc1 is what makes Safari accept it, and the premultiply
+# is not optional -- see the note below.
+ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -filter_complex \
+  "[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2];[v2][al]alphamerge[m];[m]premultiply=inplace=1[out]" \
+  -map '[out]' -an \
+  -c:v hevc_videotoolbox -alpha_quality 0.4 -tag:v hvc1 -pix_fmt bgra -q:v 45 assets/figure.mov
 
 # The still MUST be frame 0 of the finished clip, flattened onto the page
 # ground. Any other image and you see it swap when the video fades in.
-ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -vframes 1 -filter_complex "$ERODE" -map '[out]' -f rawvideo -pix_fmt rgba - \
-  | python3 -I src/defringe.py ground \
-  | ffmpeg -y $RAW -i - -filter_complex \
-      "color=c=0xF5F3F0:s=896x1344[bg];[bg][0:v]overlay=format=auto,scale=768:1152:flags=area" \
-      -frames:v 1 -pix_fmt yuvj444p -q:v 2 assets/figure-body.jpg
+# Two numbers here are measured, not taste -- see the note below.
+ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -vframes 1 -filter_complex \
+  "[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2];[v2][al]alphamerge[fg];color=c=0xF5F3F0:s=896x1344[bg];[bg][fg]overlay=format=auto,scale=768:1152:flags=area" \
+  -pix_fmt yuvj444p -q:v 2 assets/figure-body.jpg
 ```
 
 Encode from the original each time, not from the copy in `assets/`, or you are
@@ -169,51 +159,3 @@ premultiplying that one would darken the edges instead.
 Commit and push to `main`. Pages redeploys within a minute or two. Check the
 result at the live URL rather than locally — a browser will serve a cached
 stylesheet long after the server has the new one.
-
-## Why defringe.py exists
-
-The supplied clip's background removal left two things behind, both of them
-the original pure-black backdrop (99.5% of its transparent pixels are 0,0,0):
-
-- a ring of near-black **opaque** pixels hugging the silhouette, and
-- narrow gaps that were never cut out at all. The channel between the shoe and
-  the chair leg is opaque for its whole length and still holds that black,
-  which is what read as a black line on the feet and the chair.
-
-Erosion only moves the alpha edge, so it cannot touch either: two passes and
-three passes left the streak in exactly the same place. The script cuts them
-on the alpha plane instead.
-
-Separating leftovers from the figure's own dark features is the whole problem.
-Darkness alone will not do it -- the left pupil is rgb 23,5,0, nearly as black
-as the backdrop. What separates them is shape: the pupil is a solid blob about
-20px across, so a 13px window centred on it sees nothing light, while the
-crevice is ~6px wide and that window always catches the wood and the shoe on
-either side. Pupils, glasses, Apple logo, watch and pen are all checked to
-survive.
-
-### Why the clip is crf 50 now, and why transparent pixels are not black
-
-These two are a pair; changing one without the other makes things worse.
-
-Cutting the crevices adds real detail to the alpha plane, so at the old crf 40
-the file went from 985 KB to 1.48 MB. Raising crf is the obvious answer, but a
-lossier alpha plane leaves faint partial-alpha noise along every edge -- and
-with black under the transparent pixels, that noise composites as new dark
-specks. Measured on frame 0, counting dark pixels that touch a light part of
-the figure:
-
-| build                       | size    | dark-on-light |
-|-----------------------------|---------|---------------|
-| crf 40, black, no crevice   |  985 KB |      592      |
-| crf 44, black, crevice cut  | 1.15 MB |     1672      |
-| crf 46, ground, crevice cut | 1.46 MB |      359      |
-| crf 50, ground, crevice cut | 1.10 MB |      377      |
-
-So the colour under transparent pixels is filled with the page ground. The
-compositor ignores it, but the encoder does not, and neither does any scaler.
-Bleeding the subject's own colour outwards was tried and is the worst of the
-three (2.54 MB): it writes streaky high-frequency colour into the transparent
-area for the encoder to pay for.
-
-The clip is lazy-loaded, so its size does not touch LCP.
