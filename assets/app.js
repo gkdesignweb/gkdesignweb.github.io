@@ -107,10 +107,16 @@
     var url = (link && link.href) || (location.origin + location.pathname);
     var label = btn.querySelector('[data-sharelabel]');
     function flash(t) {
-      if (!label) return;
-      var was = label.textContent;
-      label.textContent = t;
-      setTimeout(function () { label.textContent = was === t ? 'Share' : was; }, 1800);
+      if (label) {
+        label.textContent = t;
+        setTimeout(function () { label.textContent = 'Share'; }, 1800);
+        return;
+      }
+      // The icon on the front has no room for a word, so it swaps the arrow
+      // for a tick. Only on success -- a tick after a failed copy would lie.
+      if (t !== 'Link copied') return;
+      btn.classList.add('ok');
+      setTimeout(function () { btn.classList.remove('ok'); }, 1800);
     }
     if (navigator.share) {
       // Dismissing the sheet rejects, which is not an error worth reporting.
@@ -188,13 +194,12 @@
 
     document.addEventListener('click', function (e) {
       var t = e.target.closest
-        ? e.target.closest('#cardOpen,[data-cardclose],[data-cardflip],#cardCopy,#cardShare') : null;
+        ? e.target.closest('#cardOpen,[data-cardclose],[data-cardflip],[data-share]') : null;
       if (!t) return;
       e.preventDefault();
       if (t.id === 'cardOpen') { openCard(); return; }
       if (t.hasAttribute('data-cardclose')) { closeCard(); return; }
-      if (t.id === 'cardCopy') { copyEmail(t); return; }
-      if (t.id === 'cardShare') { shareSite(t); return; }
+      if (t.hasAttribute('data-share')) { shareSite(t); return; }
       frame.classList.toggle('flipped');
     });
 

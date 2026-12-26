@@ -124,13 +124,11 @@ for a, b in (
         (' ref="{{cardRef}}" onKeyDown="{{cardKey}}"', ''),
         ('onClick="{{closeCard}}"', 'type="button" data-cardclose="1"'),
         ('onClick="{{flipCard}}"', 'type="button" data-cardflip="1"'),
-        ('onClick="{{share}}"', 'type="button" id="cardShare"'),
-        ('{{shareLabel}}', 'Share'),
-        # The top bar's copy button is replaced further down by a global
-        # replace of this exact string, so the card's copy of it has to be
-        # given its own id here or the two would share one.
-        ('<button class="pill dark" onClick="{{copy}}">{{copyLabel}}</button>',
-         '<button class="pill dark" type="button" id="cardCopy">Contact me</button>')):
+        # Both share buttons -- the icon on the front and the labelled one on
+        # the back of the card -- get the same hook; app.js tells them apart
+        # by whether they hold a [data-sharelabel].
+        ('onClick="{{share}}"', 'type="button" data-share="1"'),
+        ('{{shareLabel}}', 'Share')):
     assert a in card, 'share card: %r not found' % a
     card = card.replace(a, b)
 markup = markup[:cs] + '<div id="cardMount" hidden>' + card + '</div>' + markup[ce:]
