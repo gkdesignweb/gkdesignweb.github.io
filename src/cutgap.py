@@ -3,12 +3,12 @@ sys.path.append('/Users/kokjared/Library/Python/3.9/lib/python/site-packages')
 import numpy as np
 from collections import deque
 
-# Cuts ONE region out of the figure: the wedge of unremoved backdrop between
-# the plant pot and the laptop. It is left solid black by the supplied matte,
-# and the page should show through it.
+# Cuts the patches of unremoved backdrop that are safe to cut: the wedge
+# between the plant pot and the laptop, and the channel between the left shoe
+# and the chair leg. Both are left solid black by the supplied matte, and the
+# page should show through them.
 #
-# This is the only black region in the artwork that is safe to cut, and it is
-# named here rather than detected, because detection does not work on this
+# They are named here rather than detected, because detection does not work on this
 # material. A whole-frame scan for near-black opaque regions returns the coat
 # (46,502 px), the hair (29,199) and the chair (15,041) alongside it, so size
 # and colour separate nothing. Two of its near neighbours were checked by eye
@@ -36,50 +36,62 @@ from collections import deque
 # wedge's own outer rim at luma 60-90, and decon.py takes that off afterwards,
 # because cutting the wedge is what makes those pixels a silhouette edge.
 
-SEED   = (545, 240)          # inside the wedge, clear of the plant's stems
+# Each entry: a seed inside the backdrop, a box the fill may not leave, and
+# the size it is expected to come to. A frame whose fill falls outside that
+# size is left alone rather than guessed at.
+REGIONS = [
+    # the wedge between the plant pot and the laptop
+    dict(name='wedge', seed=(545, 240),  box=(500, 630, 200, 300), expect=(1700, 2100)),
+    # the channel between the left shoe and the chair leg.
+    # A second fragment sits just below it, at x 418-422 y 1055-1069, but it
+    # is only ~35px and comes and goes: a fixed seed lands on black in just
+    # 55 of the 231 frames. Cutting it on those and not the rest would
+    # flicker, so it is left alone.
+    dict(name='shoe',  seed=(1022, 425), box=(1000, 1050, 415, 435), expect=(25, 220)),
+]
 TH     = 60                  # max channel; see the note on the plateau
-BOX    = (500, 630, 200, 300)  # y0,y1,x0,x1 -- a wall the fill cannot cross
-EXPECT = (1700, 2100)        # plausible size; outside this the frame is skipped
 GROUND = np.array([244, 243, 240], dtype=np.uint8)
 W, H   = 896, 1344
 
 def cut(f):
     a = f[:,:,3]; mx = f[:,:,:3].max(axis=2)
-    y0,y1,x0,x1 = BOX
-    ok = np.zeros(a.shape, dtype=bool); ok[y0:y1, x0:x1] = True
-    cand = (a >= 200) & (mx < TH) & ok
-    if not cand[SEED]:
-        return f, 0, 'seed not black'
-    seen = np.zeros(a.shape, dtype=bool)
-    q = deque([SEED]); seen[SEED] = True; px = []
-    while q:
-        y, x = q.popleft(); px.append((y, x))
-        for dy, dx in ((1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)):
-            yy, xx = y+dy, x+dx
-            if cand[yy, xx] and not seen[yy, xx]:
-                seen[yy, xx] = True; q.append((yy, xx))
-    n = len(px)
-    if not (EXPECT[0] <= n <= EXPECT[1]):
-        return f, n, 'size %d outside %s' % (n, EXPECT)
-    out = f.copy()
-    ys = np.array([p[0] for p in px]); xs = np.array([p[1] for p in px])
-    out[ys, xs, 3] = 0
-    out[ys, xs, :3] = GROUND
-    return out, n, ''
+    out = f.copy(); total = 0; skipped = []
+    for r in REGIONS:
+        y0, y1, x0, x1 = r['box']
+        ok = np.zeros(a.shape, dtype=bool); ok[y0:y1, x0:x1] = True
+        cand = (a >= 200) & (mx < TH) & ok
+        if not cand[r['seed']]:
+            skipped.append((r['name'], 'seed not black')); continue
+        seen = np.zeros(a.shape, dtype=bool)
+        q = deque([r['seed']]); seen[r['seed']] = True; px = []
+        while q:
+            y, x = q.popleft(); px.append((y, x))
+            for dy, dx in ((1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)):
+                yy, xx = y+dy, x+dx
+                if cand[yy, xx] and not seen[yy, xx]:
+                    seen[yy, xx] = True; q.append((yy, xx))
+        n = len(px); lo, hi = r['expect']
+        if not (lo <= n <= hi):
+            skipped.append((r['name'], 'size %d outside %s' % (n, r['expect']))); continue
+        ys = np.array([p[0] for p in px]); xs = np.array([p[1] for p in px])
+        out[ys, xs, 3] = 0
+        out[ys, xs, :3] = GROUND
+        total += n
+    return out, total, skipped
 
 if __name__ == '__main__':
     FS = W*H*4
-    n = 0; tot = 0; skipped = []
+    n = 0; tot = 0
+    missed = {}
     while True:
         buf = sys.stdin.buffer.read(FS)
         if len(buf) < FS: break
         f = np.frombuffer(buf, dtype=np.uint8).reshape(H, W, 4).copy()
-        out, c, why = cut(f)
-        if why: skipped.append((n, why))
-        else: tot += c
+        out, c, sk = cut(f)
+        tot += c
+        for nm, why in sk: missed.setdefault(nm, []).append((n, why))
         sys.stdout.buffer.write(out.tobytes())
         n += 1
-    sys.stderr.write('  cut the wedge on %d of %d frames, %d px average\n'
-                     % (n-len(skipped), n, tot//max(n-len(skipped),1)))
-    for i, why in skipped[:5]:
-        sys.stderr.write('    frame %d SKIPPED: %s\n' % (i, why))
+    sys.stderr.write('  cut %d px per frame over %d frames\n' % (tot//max(n,1), n))
+    for nm, lst in missed.items():
+        sys.stderr.write('    %s skipped on %d frames, first: %s\n' % (nm, len(lst), lst[0]))

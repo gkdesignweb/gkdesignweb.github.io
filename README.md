@@ -208,10 +208,11 @@ put it out of sync. Copy it in, do not composite it: the strip it lands on is
 empty, and running source-over there squares the layer's own alpha, turning a
 leaf edge at 200 into 157 and costing about 270 of its 3,454 solid pixels.
 
-## The wedge between the plant and the laptop
+## The patches of backdrop that get cut
 
-The matte left a solid black wedge of backdrop there, about 1,900px, where
-the page should show through. src/cutgap.py opens it.
+src/cutgap.py opens two: the wedge between the plant pot and the laptop
+(~1,900px) and the channel between the left shoe and the chair leg (~120px).
+Both were left solid black by the matte where the page should show through.
 
 It is NAMED, not detected, from one seed inside it, because detection does
 not work on this material: a whole-frame scan for near-black opaque regions
@@ -230,18 +231,21 @@ from 30 to 70 never leaks: across 77 sampled frames the size varies by 14 to
 22px in total. 60 is the middle of that plateau.
 
 Every frame is checked against the expected size and skipped rather than
-guessed at if it does not match, and the fill is walled inside y 500-630,
-x 200-300. Verified over the whole clip: 1,898 to 1,915px cut per frame,
-with zero alpha changes outside that box on any of them.
+guessed at if it does not match, and each fill is walled inside its own box.
+Verified over the whole clip: 1,949 to 2,043px cut per frame, with zero
+alpha changes outside those boxes on any of them.
+
+A third fragment sits just below the shoe channel, at x 418-422 y 1055-1069,
+but it is only ~35px and comes and goes -- a fixed seed lands on black in 55
+of the 231 frames. Cutting it on those and not the rest would flicker, so it
+is left alone.
 
 ## What is still wrong with the artwork
 
-The channel between the left shoe and the chair leg is black, and so are a few
-other narrow gaps. That is the original backdrop: the supplied matte never cut
-those gaps open, and they are fully opaque, so erosion cannot reach them. They
-are not named in cutgap.py because, unlike the wedge, they sit right against
-the shoe and the chair and there is no seed point that is unambiguously in the
-backdrop rather than in the artwork.
+A few narrow gaps still hold the original backdrop. The supplied matte never
+cut them open and they are fully opaque, so erosion cannot reach them. The two
+worst are named in cutgap.py; the rest are a few dozen pixels each, scattered,
+and have no stable seed.
 
 It is in the ProRes master too, at the same pixels (rgb 3,1,0 and 10,0,0 at
 alpha 255), so no amount of re-encoding touches it, and the 12-bit alpha gives
