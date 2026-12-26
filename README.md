@@ -174,6 +174,40 @@ pixels blown to white: straight 11400, premultiplied 1672.
 The WebM must NOT be premultiplied. Chrome composites VP9 alpha straight, so
 premultiplying that one would darken the edges instead.
 
+## The share card
+
+The arrow in the top bar opens a card instead of scrolling to the contact
+section. Its front repeats what `assets/og.jpg` shows -- the figure, the name,
+the three disciplines, the URL -- so what the arrow opens is recognisably the
+thing that gets shared when the page is linked somewhere. A click turns it
+over to the contact rows.
+
+The front is rebuilt in markup rather than being the og.jpg itself, so the
+type stays crisp and selectable and the layout can stack on a phone.
+
+Three things about it are easy to break:
+
+- **perspective sits on `.cardFrame`, preserve-3d on `.cardInner`.** A
+  backface-hidden face only disappears when its own parent is the 3D context.
+  Move either property and both faces paint at once.
+- **pointer-events switch with the flip, not just the paint.** A hidden
+  backface still takes clicks in Safari, which would leave an invisible
+  e-mail link sitting over the front of the card.
+- **It ships in the page hidden, not rendered at runtime.** Nothing about it
+  varies, so `build.py` unwraps its `sc-if` into static markup with ids and
+  `app.js` only shows and flips it. That unwrapping runs *before* the drawer
+  is pulled out, because the drawer block is found with
+  `rindex('</sc-if>')` and the card would otherwise be the last match.
+
+On a phone the card turns square and the front stacks. A 1200x630 card is
+181px tall on a 375px screen, which the contact rows do not fit into, and both
+faces have to share one box.
+
+Escape and the arrow keys work; the arrow keys flip. Closing returns the
+keyboard to the arrow that opened it, resets the flip so the card always opens
+on its front, and unlocks the page scroll. The card and the case-study drawer
+both lock that scroll, so opening the card closes the drawer first.
+
 ## Deploying
 
 Commit and push to `main`. Pages redeploys within a minute or two. Check the

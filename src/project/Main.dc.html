@@ -50,6 +50,30 @@ h1,h2,h3,p{margin:0}
 @keyframes fadein{from{opacity:0}}
 .drawer{animation:slidein .62s cubic-bezier(.22,1,.36,1) both}
 .scrim{animation:fadein .4s ease both}
+
+/* The share card the top-bar arrow opens. Its front repeats what the page's
+   own og:image shows, so what the arrow opens is recognisably the thing that
+   gets shared; the back carries the contact rows.
+   perspective sits on the frame and preserve-3d on the inner element, because
+   a backface-hidden face only disappears when its own parent is the 3D
+   context. pointer-events are switched with the flip as well as the paint: a
+   hidden backface still takes clicks in Safari, which would put an invisible
+   e-mail link over the front of the card. */
+@keyframes cardin{from{opacity:0;transform:translateY(14px) scale(.965)}}
+.cardFrame{position:relative;z-index:1;width:min(560px,92vw);aspect-ratio:1200/630;perspective:1800px;animation:cardin .5s cubic-bezier(.22,1,.36,1) both;outline:none}
+.cardInner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.22,1,.36,1)}
+.cardFrame.flipped .cardInner{transform:rotateY(180deg)}
+.cardFace{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;background:#F4F3F0;border:1px solid rgba(20,20,20,.13);box-shadow:0 28px 70px rgba(20,20,20,.22)}
+.cardFace.back{transform:rotateY(180deg);pointer-events:none}
+.cardFrame.flipped .cardFace.back{pointer-events:auto}
+.cardFrame.flipped .cardFace.front{pointer-events:none}
+.cardHit{display:block;width:100%;height:100%;text-align:left;cursor:pointer}
+.cardName{font-size:40px}
+.cardTag{font-size:14px;line-height:1.45;color:#3A3832}
+.cardRow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-top:1px solid rgba(20,20,20,.14);padding:10px 0}
+.cardRow:last-of-type{border-bottom:1px solid rgba(20,20,20,.14)}
+.cardFront{display:flex;align-items:center;gap:14px;height:100%;padding:0 26px 0 6px}
+.cardFigure{height:90%;width:auto;flex:none;object-fit:contain}
 @supports (animation-timeline:view()){
 .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 2% entry 42%}
 .scat{animation:drift linear both;animation-timeline:view();animation-range:entry 0% entry 56%}
@@ -537,7 +561,10 @@ h1,h2,h3,p{margin:0}
 .heroname{font-size:min(170px,calc((100vw - 554px) / 4.5033))}
 @media (max-width:1040px){.herorow{grid-template-columns:minmax(0,1fr);row-gap:40px}.heroname{font-size:clamp(42px,10.7vw,157px)}}
 @media (prefers-reduced-motion:reduce){
-.gkhead,.gkeyes,.gkhand,.reveal,.scat,.zoom,.marq,.drawer,.scrim{animation:none}
+.gkhead,.gkeyes,.gkhand,.reveal,.scat,.zoom,.marq,.drawer,.scrim,.cardFrame{animation:none}
+/* The card still turns over, because the two sides are the content; it just
+   stops being a 3D sweep. */
+.cardInner{transition:none}
 
 .fr .ph,.dark,.ico,.navpill a,.navpill button,.lnk{transition:none}
 }
@@ -554,6 +581,20 @@ footer#contact{padding-bottom:118px!important}
 .disc.wrap{padding-left:22px!important;padding-right:22px!important}
 .drawer{width:100%!important}
 .escHint{display:none}
+/* A 1200x630 card is 181px tall on a 375px phone, which the contact rows do
+   not fit into. Both faces have to share one box, so the box turns portrait
+   and the front stacks instead of sitting side by side. */
+/* Square, not 5/6: the taller box left the back half empty, and the front
+   only needs room for the figure over three lines of type. */
+.cardFrame{aspect-ratio:1/1}
+.cardFront{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:16px 20px}
+.cardFigure{height:auto;width:62%;max-height:48%;align-self:center}
+.cardName{font-size:29px}
+.cardTag{font-size:12.5px}
+.cardRow{padding:9px 0}
+/* kok_gerrard@hotmail.com is the widest thing on the back, and at 14px it
+   runs past the edge of a 320px phone. */
+.cardRow a,.cardRow span:last-child{font-size:13px!important}
 /* The figure was sized from viewport WIDTH alone -- height:117vw -- with
    nothing tying it to how tall the screen is, so on a short phone it filled
    two thirds of the display and pushed the name down under the nav pill,
@@ -664,7 +705,7 @@ html.gkcur,html.gkcur *{cursor:none}
         <a class="ico" href="https://www.linkedin.com/in/gerrardkok/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.6c0-1.33-.03-3.05-1.9-3.05-1.9 0-2.2 1.46-2.2 2.96V21h-3.9z"></path></svg>
         </a>
-        <button class="ico" onClick="{{nav.contact}}" aria-label="Go to contact">
+        <button class="ico" onClick="{{openCard}}" aria-haspopup="dialog" aria-label="Open share card">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6"></path></svg>
         </button>
       </div>
@@ -915,6 +956,62 @@ html.gkcur,html.gkcur *{cursor:none}
     </div>
   </sc-if>
 
+  <sc-if value="{{cardOn}}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:22px">
+      <button class="scrim" aria-label="Close share card" onClick="{{closeCard}}" style="position:absolute;inset:0;width:100%;height:100%;background:rgba(20,20,20,.46);cursor:default"></button>
+
+      <div class="cardFrame {{flipClass}}" role="dialog" aria-modal="true" aria-label="Share card for Gerrard Kok" tabindex="-1" ref="{{cardRef}}" onKeyDown="{{cardKey}}">
+        <div class="cardInner">
+
+          <div class="cardFace front">
+            <button class="cardHit" onClick="{{flipCard}}" aria-label="Show contact details">
+              <div class="cardFront">
+                <img class="cardFigure" src="/_blob/f72236d600ab7733132733a42dd014e0" alt="" aria-hidden="true">
+                <div style="min-width:0">
+                  <p class="ar cardName" style="color:#141414">Gerrard Kok</p>
+                  <p class="cardTag" style="margin-top:9px">Supply Chain &middot; Operations &middot; Digital Commerce</p>
+                  <div style="border-top:1px solid rgba(20,20,20,.14);margin-top:15px;padding-top:12px">
+                    <span class="mono" style="font-size:11px;letter-spacing:.12em;color:#6B6861">GKDESIGNWEB.GITHUB.IO</span>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div class="cardFace back">
+            <div style="display:flex;flex-direction:column;height:100%;padding:22px 26px">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+                <span class="ar" style="font-size:19px;color:#141414">Gerrard Kok</span>
+                <span class="meta">Get in touch</span>
+              </div>
+
+              <div style="margin-top:14px">
+                <div class="cardRow">
+                  <span class="meta">Email</span>
+                  <a class="lnk" href="mailto:kok_gerrard@hotmail.com" style="font-size:14px">kok_gerrard@hotmail.com</a>
+                </div>
+                <div class="cardRow">
+                  <span class="meta">LinkedIn</span>
+                  <a class="lnk" href="https://www.linkedin.com/in/gerrardkok/" target="_blank" rel="noopener" style="font-size:14px">in/gerrardkok</a>
+                </div>
+                <div class="cardRow">
+                  <span class="meta">Based in</span>
+                  <span style="font-size:14px;color:#3A3832">Kuala Lumpur, Malaysia</span>
+                </div>
+              </div>
+
+              <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                <button class="meta" onClick="{{flipCard}}" style="min-height:44px">&larr; Back</button>
+                <button class="pill dark" onClick="{{copy}}">{{copyLabel}}</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
 </div>
 </x-dc>
 
@@ -922,8 +1019,9 @@ html.gkcur,html.gkcur *{cursor:none}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { open: null, copied: false };
+    this.state = { open: null, copied: false, card: false, flip: false };
     this.focused = false;
+    this.cardFocused = false;
   }
 
   get projects() {
@@ -1119,6 +1217,31 @@ class Component extends DCLogic {
       },
       drawerRef: function (el) {
         if (el && !self.focused) { self.focused = true; try { el.focus(); } catch (err) { } }
+      },
+      cardOn: this.state.card,
+      flipClass: this.state.flip ? 'flipped' : '',
+      openCard: function () {
+        self.cardFocused = false;
+        self.setState({ card: true, flip: false });
+      },
+      closeCard: function () {
+        self.cardFocused = false;
+        // The flip resets with the close, so the card always opens on its
+        // front. Reopening on the back would look like the arrow had done
+        // something different the second time.
+        self.setState({ card: false, flip: false });
+      },
+      flipCard: function () { self.setState({ flip: !self.state.flip }); },
+      cardKey: function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); self.cardFocused = false; self.setState({ card: false, flip: false }); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); self.setState({ flip: !self.state.flip }); }
+      },
+      cardRef: function (el) {
+        // Focus the dialog once when it appears, so Escape reaches it and a
+        // keyboard lands inside the card rather than back at the top bar.
+        // Guarded by a flag because this runs on every render, and taking
+        // focus again on each one would fight the user's own tabbing.
+        if (el && !self.cardFocused) { self.cardFocused = true; try { el.focus(); } catch (err) { } }
       },
       copyLabel: this.state.copied ? 'Email copied' : 'Contact me',
       copy: function () {

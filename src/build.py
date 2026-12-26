@@ -108,6 +108,31 @@ for k, p in enumerate(projects):
     blocks.append(s)
 markup = markup[:m.start()] + ''.join(blocks) + markup[m.end():]
 
+# ---------------------------------------------------------------- share card -> static markup
+# The card is fixed content, so unlike the drawer it does not need rendering
+# at runtime: the sc-if wrapper comes off, the handlers become ids, and the
+# whole thing ships in the page hidden. It is handled BEFORE the drawer
+# because the drawer block is found with rindex('</sc-if>'), which the card
+# would otherwise be the last match for.
+cs = markup.index('<sc-if value="{{cardOn}}"')
+ce = markup.rindex('</sc-if>') + len('</sc-if>')
+card = markup[cs:ce]
+assert card.count('<sc-if') == 1, 'unexpected nesting in the share card'
+card = card[card.index('>', card.index('<sc-if')) + 1:card.rindex('</sc-if>')]
+for a, b in (
+        ('class="cardFrame {{flipClass}}"', 'class="cardFrame" id="shareCard"'),
+        (' ref="{{cardRef}}" onKeyDown="{{cardKey}}"', ''),
+        ('onClick="{{closeCard}}"', 'type="button" data-cardclose="1"'),
+        ('onClick="{{flipCard}}"', 'type="button" data-cardflip="1"'),
+        # The top bar's copy button is replaced further down by a global
+        # replace of this exact string, so the card's copy of it has to be
+        # given its own id here or the two would share one.
+        ('<button class="pill dark" onClick="{{copy}}">{{copyLabel}}</button>',
+         '<button class="pill dark" type="button" id="cardCopy">Contact me</button>')):
+    assert a in card, 'share card: %r not found' % a
+    card = card.replace(a, b)
+markup = markup[:cs] + '<div id="cardMount" hidden>' + card + '</div>' + markup[ce:]
+
 # ---------------------------------------------------------------- drawer -> JS mount point
 # the drawer is the last block and nests its own sc-if/sc-for, so close on the outermost tag
 start = markup.index('<sc-if value="{{isOpen}}"')
@@ -118,8 +143,8 @@ markup = markup[:start] + '<div id="drawerMount"></div>' + markup[stop:]
 # ---------------------------------------------------------------- in-page jumps become real anchors
 markup = re.sub(r'<button onClick="\{\{nav\.top\}\}" class="ar" style="([^"]*)">GK</button>',
                 r'<a href="#top" class="ar" aria-label="Back to top" style="\1">GK</a>', markup)
-markup = re.sub(r'<button class="ico" onClick="\{\{nav\.contact\}\}" aria-label="([^"]*)">(.*?)</button>',
-                lambda m: '<a class="ico" href="#contact" aria-label="%s">%s</a>' % (m.group(1), m.group(2)),
+markup = re.sub(r'<button class="ico" onClick="\{\{openCard\}\}" (aria-haspopup="dialog" aria-label="[^"]*")>(.*?)</button>',
+                lambda m: '<button class="ico" type="button" id="cardOpen" %s>%s</button>' % (m.group(1), m.group(2)),
                 markup, flags=re.S)
 markup = re.sub(r'<button onClick="\{\{nav\.(\w+)\}\}">([^<]*)</button>',
                 lambda m: '<a href="#%s">%s</a>' % (m.group(1), m.group(2)), markup)

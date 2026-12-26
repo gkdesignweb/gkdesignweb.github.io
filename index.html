@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=968309cd">
+<link rel="stylesheet" href="assets/site.css?v=d3ab6284">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "@id": "https://gkdesignweb.github.io/", "url": "https://gkdesignweb.github.io/", "name": "Gerrard Kok", "inLanguage": "en", "dateModified": "2026-12-26", "isPartOf": {"@id": "https://gkdesignweb.github.io/#website"}, "mainEntity": {"@id": "https://gkdesignweb.github.io/#gerrard-kok"}, "primaryImageOfPage": {"@id": "https://gkdesignweb.github.io/#og"}}, {"@type": "WebSite", "@id": "https://gkdesignweb.github.io/#website", "url": "https://gkdesignweb.github.io/", "name": "Gerrard Kok", "description": "Gerrard Kok — supply chain and global operations professional in Kuala Lumpur, Malaysia. Sourcing, digital transformation, operations, design, e-commerce.", "inLanguage": "en", "publisher": {"@id": "https://gkdesignweb.github.io/#gerrard-kok"}}, {"@type": "ImageObject", "@id": "https://gkdesignweb.github.io/#og", "url": "https://gkdesignweb.github.io/assets/og.jpg", "width": 1200, "height": 630, "caption": "Gerrard Kok’s name and disciplines beside a 3D illustration of him working at a laptop at a round table"}, {"@type": "Person", "@id": "https://gkdesignweb.github.io/#gerrard-kok", "name": "Gerrard Kok", "givenName": "Gerrard", "familyName": "Kok", "url": "https://gkdesignweb.github.io/", "mainEntityOfPage": {"@id": "https://gkdesignweb.github.io/"}, "email": "mailto:kok_gerrard@hotmail.com", "jobTitle": "Project & Digital Commerce Executive", "description": "Gerrard Kok — supply chain and global operations professional in Kuala Lumpur, Malaysia. Sourcing, digital transformation, operations, design, e-commerce.", "address": {"@type": "PostalAddress", "addressLocality": "Kuala Lumpur", "addressCountry": "MY"}, "worksFor": {"@type": "Organization", "name": "Cranberry International"}, "hasOccupation": {"@type": "Occupation", "name": "Project & Digital Commerce Executive", "occupationLocation": {"@type": "City", "name": "Kuala Lumpur"}}, "knowsAbout": ["Supply chain management", "Strategic sourcing", "Digital transformation", "Operations management", "Design and creative direction", "E-commerce"], "sameAs": ["https://www.linkedin.com/in/gerrardkok/"]}]}</script>
 </head>
 <body>
@@ -51,9 +51,9 @@
         <a class="ico" href="https://www.linkedin.com/in/gerrardkok/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.6c0-1.33-.03-3.05-1.9-3.05-1.9 0-2.2 1.46-2.2 2.96V21h-3.9z"></path></svg>
         </a>
-        <a class="ico" href="#contact" aria-label="Go to contact">
+        <button class="ico" type="button" id="cardOpen" aria-haspopup="dialog" aria-label="Open share card">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6"></path></svg>
-        </a>
+        </button>
       </div>
     </div>
   </div>
@@ -323,7 +323,63 @@
 
   <div id="drawerMount"></div>
 
+  <div id="cardMount" hidden>
+    <div style="position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:22px">
+      <button class="scrim" aria-label="Close share card" type="button" data-cardclose="1" style="position:absolute;inset:0;width:100%;height:100%;background:rgba(20,20,20,.46);cursor:default"></button>
+
+      <div class="cardFrame" id="shareCard" role="dialog" aria-modal="true" aria-label="Share card for Gerrard Kok" tabindex="-1">
+        <div class="cardInner">
+
+          <div class="cardFace front">
+            <button class="cardHit" type="button" data-cardflip="1" aria-label="Show contact details">
+              <div class="cardFront">
+                <img class="cardFigure" src="assets/figure-body.jpg?v=b7333b4f" alt="" aria-hidden="true">
+                <div style="min-width:0">
+                  <p class="ar cardName" style="color:#141414">Gerrard Kok</p>
+                  <p class="cardTag" style="margin-top:9px">Supply Chain &middot; Operations &middot; Digital Commerce</p>
+                  <div style="border-top:1px solid rgba(20,20,20,.14);margin-top:15px;padding-top:12px">
+                    <span class="mono" style="font-size:11px;letter-spacing:.12em;color:#6B6861">GKDESIGNWEB.GITHUB.IO</span>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div class="cardFace back">
+            <div style="display:flex;flex-direction:column;height:100%;padding:22px 26px">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+                <span class="ar" style="font-size:19px;color:#141414">Gerrard Kok</span>
+                <span class="meta">Get in touch</span>
+              </div>
+
+              <div style="margin-top:14px">
+                <div class="cardRow">
+                  <span class="meta">Email</span>
+                  <a class="lnk" href="mailto:kok_gerrard@hotmail.com" style="font-size:14px">kok_gerrard@hotmail.com</a>
+                </div>
+                <div class="cardRow">
+                  <span class="meta">LinkedIn</span>
+                  <a class="lnk" href="https://www.linkedin.com/in/gerrardkok/" target="_blank" rel="noopener" style="font-size:14px">in/gerrardkok</a>
+                </div>
+                <div class="cardRow">
+                  <span class="meta">Based in</span>
+                  <span style="font-size:14px;color:#3A3832">Kuala Lumpur, Malaysia</span>
+                </div>
+              </div>
+
+              <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                <button class="meta" type="button" data-cardflip="1" style="min-height:44px">&larr; Back</button>
+                <button class="pill dark" type="button" id="cardCopy">Contact me</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
-<script src="assets/app.js?v=3892da96" defer></script>
+<script src="assets/app.js?v=19ee712f" defer></script>
 </body>
 </html>

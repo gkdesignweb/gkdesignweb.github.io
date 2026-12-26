@@ -83,24 +83,26 @@
     show((open + d + PROJECTS.length) % PROJECTS.length);
   }
 
+  /* Two buttons carry this now -- the one in the top bar and the one on the
+     back of the share card -- so it lives in one place. */
+  function copyEmail(btn) {
+    var done = function () {
+      btn.textContent = 'Email copied';
+      setTimeout(function () { btn.textContent = 'Contact me'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(EMAIL).then(done, function () {
+        window.location.href = 'mailto:' + EMAIL;
+      });
+    } else {
+      window.location.href = 'mailto:' + EMAIL;
+    }
+  }
+
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-case],[data-close],[data-step],#copyBtn') : null;
     if (!t) return;
-    if (t.id === 'copyBtn') {
-      e.preventDefault();
-      var done = function () {
-        t.textContent = 'Email copied';
-        setTimeout(function () { t.textContent = 'Contact me'; }, 1800);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(EMAIL).then(done, function () {
-          window.location.href = 'mailto:' + EMAIL;
-        });
-      } else {
-        window.location.href = 'mailto:' + EMAIL;
-      }
-      return;
-    }
+    if (t.id === 'copyBtn') { e.preventDefault(); copyEmail(t); return; }
     if (t.hasAttribute('data-case')) { e.preventDefault(); show(parseInt(t.getAttribute('data-case'), 10)); return; }
     if (t.hasAttribute('data-close')) { e.preventDefault(); close(); return; }
     if (t.hasAttribute('data-step')) { e.preventDefault(); step(parseInt(t.getAttribute('data-step'), 10)); }
@@ -112,6 +114,56 @@
     else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
   });
+
+  /* ---------------------------------------------------------- share card
+     The arrow in the top bar opens a card: its front repeats what the page's
+     own og:image shows, its back carries the contact rows, and a click turns
+     it over. Unlike the drawer, nothing about it varies, so it ships in the
+     page hidden and this only shows and flips it. */
+  (function () {
+    var wrap = document.getElementById('cardMount');
+    var frame = document.getElementById('shareCard');
+    if (!wrap || !frame) return;
+    var returnTo = null;
+
+    function openCard() {
+      // Both this and the drawer lock the page's scroll, so they must never
+      // be open together -- otherwise whichever closes first unlocks it.
+      if (open !== null) close();
+      returnTo = document.activeElement;
+      frame.classList.remove('flipped');
+      wrap.hidden = false;
+      document.body.style.overflow = 'hidden';
+      try { frame.focus(); } catch (err) { }
+    }
+    function closeCard() {
+      wrap.hidden = true;
+      frame.classList.remove('flipped');
+      document.body.style.overflow = '';
+      // Send the keyboard back to the arrow that opened this, not to the top
+      // of the document.
+      if (returnTo) { try { returnTo.focus(); } catch (err) { } returnTo = null; }
+    }
+
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest
+        ? e.target.closest('#cardOpen,[data-cardclose],[data-cardflip],#cardCopy') : null;
+      if (!t) return;
+      e.preventDefault();
+      if (t.id === 'cardOpen') { openCard(); return; }
+      if (t.hasAttribute('data-cardclose')) { closeCard(); return; }
+      if (t.id === 'cardCopy') { copyEmail(t); return; }
+      frame.classList.toggle('flipped');
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (wrap.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeCard(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault(); frame.classList.toggle('flipped');
+      }
+    });
+  })();
 
   /* Swiping sideways moves between cases. The guards matter: the drawer
      scrolls vertically, so only a clearly horizontal gesture counts. */
