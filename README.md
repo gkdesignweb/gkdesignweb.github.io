@@ -83,7 +83,8 @@ DEFRINGE='[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2]
 # edge pixels against 109,269, at a mean luma of 32 against 138.
 #
 # src/compose.py does two things the master needs: drops its first 12 frames
-# and pads the canvas 128px to the left. See the notes below.
+# and pads the canvas 128px to the left. src/decon.py then lifts the black
+# ring off the silhouette. See the notes below.
 
 MASTER=~/Downloads/creator_transparent_background.mov
 TRIM="select='gte(n\,12)',setpts=N/24/TB"
@@ -92,21 +93,21 @@ RAW="-f rawvideo -pix_fmt rgba -s 896x1344 -r 24"
 # Chrome and Firefox. crf 48, not the 40 the webm derivative needed: the
 # master carries real detail, so 40 lands at 1.97 MB for no visible gain.
 ffmpeg -i $MASTER -vf "$TRIM" -f rawvideo -pix_fmt rgba - \
-  | python3 -I src/compose.py \
+  | python3 -I src/compose.py | python3 -I src/decon.py \
   | ffmpeg -y $RAW -i - -an \
       -c:v libvpx-vp9 -pix_fmt yuva420p -crf 48 -b:v 0 -row-mt 1 -cpu-used 4 assets/figure.webm
 
 # Safari and iOS. hvc1 is what makes Safari accept it, and the premultiply is
 # not optional -- see the note further down.
 ffmpeg -i $MASTER -vf "$TRIM" -f rawvideo -pix_fmt rgba - \
-  | python3 -I src/compose.py \
+  | python3 -I src/compose.py | python3 -I src/decon.py \
   | ffmpeg -y $RAW -i - -vf premultiply=inplace=1 -an \
       -c:v hevc_videotoolbox -alpha_quality 0.4 -tag:v hvc1 -pix_fmt bgra -q:v 45 assets/figure.mov
 
 # The still MUST be the first frame of the finished clip, flattened onto the
 # page ground. Any other image and you see it swap when the video fades in.
 ffmpeg -i $MASTER -vf "$TRIM" -f rawvideo -pix_fmt rgba - \
-  | python3 -I src/compose.py \
+  | python3 -I src/compose.py | python3 -I src/decon.py \
   | ffmpeg -y -f rawvideo -pix_fmt rgba -s 896x1344 -i - -filter_complex \
       "color=c=0xF5F3F0:s=896x1344[bg];[bg][0:v]overlay=format=auto,scale=768:1152:flags=area" \
       -frames:v 1 -pix_fmt yuvj444p -q:v 2 assets/figure-body.jpg
@@ -224,3 +225,27 @@ black: the dark edge of the chair is rgb 5,2,2, darker than the leftover
 backdrop at 14,5,2. An earlier attempt at this shipped and had to be reverted
 -- it punched 65 holes in one frame, including the shadow under the laptop and
 the folds of the coat. Fixing it properly means redoing the matte at source.
+
+## The black outline round the shoes, chair and table
+
+Every bright object carried a one-pixel ring of near-black at its silhouette:
+the key left the outermost opaque pixels holding the backdrop while still
+marking them fully opaque. Averaged over 60 edge crossings, the composited
+luma ran 243 (page) - 239 - 207 - **52** - 158 (inside the object), so the
+darkest point of the whole crossing sat INSIDE the object, which is not
+something a real edge does. src/decon.py takes it to 180.
+
+It is identified by POSITION -- opaque, and touching a pixel that is not --
+which is unambiguous. It is not identified by colour, which is what failed
+when the crevices were attempted.
+
+**It rewrites colour only and never touches alpha**, so it cannot open a hole
+in the figure. That is the whole safety argument, and it is checked: on every
+sampled frame the alpha plane comes out bit-identical. A pixel is rewritten
+only where the artwork just inside it is more than 45 luma lighter, so dark
+things keep their own dark edge -- on frame 0 the coat lost 0.00% of its
+pixels, the hair 0.53%, the glasses 0.38%, and the figure 1.11% overall.
+
+This does not touch the enclosed channels, such as the one between the left
+shoe and the chair leg: those are nowhere near transparency, so decon.py
+never sees them. See the section above for why they cannot be cut safely.
