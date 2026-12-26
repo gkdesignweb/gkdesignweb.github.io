@@ -358,6 +358,21 @@ L.append('- Based in: Kuala Lumpur, Malaysia')
 L.append('')
 llms = '\n'.join(L)
 
+# The figure clip and its poster are referenced by a fixed name too, so the
+# same ten-minute cache that hid the stylesheet changes would hide a re-cut of
+# the artwork. Stamp them from the bytes on disk, after they have been written.
+def _stamp(doc):
+    import re as _re
+    def sub(m):
+        rel = m.group(1)
+        try:
+            h = hashlib.sha256(io.open(rel, 'rb').read()).hexdigest()[:8]
+        except OSError:
+            return m.group(0)
+        return '%s?v=%s' % (rel, h)
+    return _re.sub(r'(assets/figure[A-Za-z0-9._-]*\.(?:webm|mov|jpg))(?!\?)', sub, doc)
+
+html = _stamp(html)
 print('index.html   %6d bytes' % wr('index.html', html))
 print('site.css     %6d bytes' % wr('assets/site.css', css.strip() + '\n'))
 print('app.js       %6d bytes' % wr('assets/app.js', app))
