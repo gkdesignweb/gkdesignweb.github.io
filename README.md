@@ -75,23 +75,41 @@ ignored. At `0.9` the output came out larger than the source.
 ```bash
 DEFRINGE='[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2];[v2][al]alphamerge[out]'
 
-# Chrome and Firefox
-ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -filter_complex "$DEFRINGE" -map '[out]' -an \
-  -c:v libvpx-vp9 -pix_fmt yuva420p -crf 40 -b:v 0 -row-mt 1 -cpu-used 4 assets/figure.webm
+# All three are cut from creator_transparent_background.mov, the ProRes 4444
+# master (768x1344, yuva444p12le, 243 frames). Do NOT build from the webm
+# derivatives: they are 8-bit 4:2:0 and their alpha plane has already been
+# through a lossy pass, which is what put the soft bright halo on the
+# silhouette. Measured on one frame, master vs webm: 7,542 semi-transparent
+# edge pixels against 109,269, at a mean luma of 32 against 138.
+#
+# src/compose.py does two things the master needs: drops its first 12 frames
+# and pads the canvas 128px to the left. See the notes below.
 
-# Safari and iOS. hvc1 is what makes Safari accept it, and the premultiply
-# is not optional -- see the note below.
-ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -filter_complex \
-  "[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2];[v2][al]alphamerge[m];[m]premultiply=inplace=1[out]" \
-  -map '[out]' -an \
-  -c:v hevc_videotoolbox -alpha_quality 0.4 -tag:v hvc1 -pix_fmt bgra -q:v 45 assets/figure.mov
+MASTER=~/Downloads/creator_transparent_background.mov
+TRIM="select='gte(n\,12)',setpts=N/24/TB"
+RAW="-f rawvideo -pix_fmt rgba -s 896x1344 -r 24"
 
-# The still MUST be frame 0 of the finished clip, flattened onto the page
-# ground. Any other image and you see it swap when the video fades in.
-# Two numbers here are measured, not taste -- see the note below.
-ffmpeg -c:v libvpx-vp9 -i SOURCE.webm -vframes 1 -filter_complex \
-  "[0:v]format=rgba,alphaextract,erosion,erosion[al];[0:v]format=rgba[v2];[v2][al]alphamerge[fg];color=c=0xF5F3F0:s=896x1344[bg];[bg][fg]overlay=format=auto,scale=768:1152:flags=area" \
-  -pix_fmt yuvj444p -q:v 2 assets/figure-body.jpg
+# Chrome and Firefox. crf 48, not the 40 the webm derivative needed: the
+# master carries real detail, so 40 lands at 1.97 MB for no visible gain.
+ffmpeg -i $MASTER -vf "$TRIM" -f rawvideo -pix_fmt rgba - \
+  | python3 -I src/compose.py \
+  | ffmpeg -y $RAW -i - -an \
+      -c:v libvpx-vp9 -pix_fmt yuva420p -crf 48 -b:v 0 -row-mt 1 -cpu-used 4 assets/figure.webm
+
+# Safari and iOS. hvc1 is what makes Safari accept it, and the premultiply is
+# not optional -- see the note further down.
+ffmpeg -i $MASTER -vf "$TRIM" -f rawvideo -pix_fmt rgba - \
+  | python3 -I src/compose.py \
+  | ffmpeg -y $RAW -i - -vf premultiply=inplace=1 -an \
+      -c:v hevc_videotoolbox -alpha_quality 0.4 -tag:v hvc1 -pix_fmt bgra -q:v 45 assets/figure.mov
+
+# The still MUST be the first frame of the finished clip, flattened onto the
+# page ground. Any other image and you see it swap when the video fades in.
+ffmpeg -i $MASTER -vf "$TRIM" -f rawvideo -pix_fmt rgba - \
+  | python3 -I src/compose.py \
+  | ffmpeg -y -f rawvideo -pix_fmt rgba -s 896x1344 -i - -filter_complex \
+      "color=c=0xF5F3F0:s=896x1344[bg];[bg][0:v]overlay=format=auto,scale=768:1152:flags=area" \
+      -frames:v 1 -pix_fmt yuvj444p -q:v 2 assets/figure-body.jpg
 ```
 
 Encode from the original each time, not from the copy in `assets/`, or you are
@@ -159,3 +177,50 @@ premultiplying that one would darken the edges instead.
 Commit and push to `main`. Pages redeploys within a minute or two. Check the
 result at the live URL rather than locally — a browser will serve a cached
 stylesheet long after the server has the new one.
+
+## Why the master gets trimmed and padded
+
+**The first 12 frames go.** Frame 0 is broken: its background was never keyed
+out, so it carries about 69,000 extra opaque pixels and differs from the
+settled pose by 19 grey levels where consecutive frames differ by 0.05.
+Dropping frame 0 alone would fix that, but the clip loops, and cutting to
+frame 12 also repairs the loop. The seam, measured as mean alpha difference:
+
+| loop point       | seam  |
+|------------------|-------|
+| ordinary step    |  0.05 |
+| frame 242 -> 1   |  4.07 |
+| frame 242 -> 12  |  1.10 |
+
+The old build started at frame 1 and so jumped visibly once every ten seconds.
+
+**128px is added on the left.** The master is cropped at its left edge: 283
+opaque pixels sit on column 0, which is the plant running out of frame. Those
+pixels are in no version of the master, so compose.py takes them from the
+128px strip in the webm derivative, where they were painted in.
+
+That strip is safe to reuse as a single still because it does not animate.
+Across frames 0, 60, 120 and 200 it varies by 0.02 of a grey level and its
+alpha not at all, against 17.5 for the figure. So trimming the opening cannot
+put it out of sync. Copy it in, do not composite it: the strip it lands on is
+empty, and running source-over there squares the layer's own alpha, turning a
+leaf edge at 200 into 157 and costing about 270 of its 3,454 solid pixels.
+
+## What is still wrong with the artwork
+
+The channel between the left shoe and the chair leg is black, and so are a few
+other narrow gaps. That is the original backdrop: the supplied matte never cut
+those gaps open, and they are fully opaque, so erosion cannot reach them.
+
+It is in the ProRes master too, at the same pixels (rgb 3,1,0 and 10,0,0 at
+alpha 255), so no amount of re-encoding touches it, and the 12-bit alpha gives
+nothing to separate it by: those pixels read 65520, exactly as opaque as the
+artwork.
+
+Do not try to cut it automatically. Darkness, purity, narrowness and
+connectivity to the outside were each tried against known-good and known-bad
+samples and each one failed, because the artwork itself contains near-pure
+black: the dark edge of the chair is rgb 5,2,2, darker than the leftover
+backdrop at 14,5,2. An earlier attempt at this shipped and had to be reverted
+-- it punched 65 holes in one frame, including the shadow under the laptop and
+the folds of the coat. Fixing it properly means redoing the matte at source.
